@@ -492,7 +492,7 @@ def copy_docs(T: Path) -> None:
                  "literature.md", "update_procedure.md", "external_validation.md", "restructure_plan.md",
                  "analysis_plan_addendum_4x.md", "scoping_4x.md", "roadmap_modules.md", "dirs_activations.csv", "changes_4_0_0_results.csv",
                  "external_review_2026-11-27.zip", "sensitivity_single_report_counties.csv",
-                 "manual_downloads_needed.csv", "scoping_earlier_years.md"):
+                 "manual_downloads_needed.csv", "scoping_earlier_years.md", "storm_inventory.csv", "STORM_COVERAGE.md"):
         copy(ROOT / "docs" / name, T / "docs" / name)
     # Part A (2026-11-28): the citations log, at the path Tim gave (data/raw/ is ignored in the private project)
     copy(ROOT / "data" / "raw" / "why_citations_2026-11-28.csv", T / "data" / "raw" / "why_citations_2026-11-28.csv")
