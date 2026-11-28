@@ -1181,6 +1181,7 @@ def datasheet_md(T: Path) -> None:
         "- Validation of the reports in scope: " + ", ".join(f"{n0(n)} {step11._status_label(k, n)}" for k, n in status.items())
         + " (`data/analysis/validation/`). The known FCC inconsistencies are printed figures that disagree with the report's own rows or totals, each checked against the PDF and kept as printed, with "
         "the figure computed from the rows used.",
+        reconciliation_rates(r),
         f"- External check: the FCC's own 2017 season report gives {ev['n']} county or state figures for Harvey and "
         f"Irma; {agree} of the {compared} comparable figures agree, and in the other {ev['differs']} the season report "
         "differs from the daily reports themselves (`docs/external_validation.md`).",
@@ -2011,6 +2012,20 @@ def part_c_limitations(ready) -> list:
         "read (its site's robots.txt disallows automated access; pending manual download); it should be checked before "
         "any use. Any future use of either stays a separately licensed layer.",
     ]
+
+
+def reconciliation_rates(r: dict) -> str:
+    """County-to-state reconciliation pass rates (Part F, 2026-11-28), from step 4's table and the report card."""
+    val = pd.read_csv(OUTPUT / "validation_dirs.csv", dtype=str, keep_default_na=False)
+    off = val[val.flag_reasons.str.contains("printed total", regex=False)]
+    rc = r["v2_1_1_report_card"]["all_reports"]
+    hm, miss = rc["headline_mismatch"], rc["missing_state_total"]
+    return (f"- **Reconciliation pass rates.** In {len(val) - len(off)} of {len(val)} reports, every printed state and "
+            f"overall total equals the sum of its county rows; in the other {len(off)} a printed total differs from the "
+            f"FCC's own rows ({', '.join(f'{x.storm} {x.doc_id}' for x in off.itertuples())}), each checked against the "
+            f"PDF and listed as a known FCC inconsistency. {miss['count']} of {miss['of']} reports lack a state total. "
+            f"The printed headline percent matches the county rows, at its rounding, in {hm['of'] - hm['count']} of "
+            f"{hm['of']} reports that print one (data/derived/external_headline_check.csv).")
 
 
 def why_layer():

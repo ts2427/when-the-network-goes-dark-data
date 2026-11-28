@@ -30,3 +30,4 @@ pnasnexus-pgad295,https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnex
 s44212-024-00051-x,https://link.springer.com/10.1007/s44212-024-00051-x,"Gupta et al. (2024), full article; disallowed by robots.txt on 2026-11-28, not requested; the abstract in the DOI record is used",A
 su11020516,https://www.mdpi.com/2071-1050/11/2/516,"Mitsova et al. (2019), full article; challenge page on 2026-11-28; the abstract in the DOI record is used",A
 opencellid-licence,https://opencellid.org/,"OpenCelliD licence (the datasheet licence note); robots.txt disallows automated access, not requested on 2026-11-28",C
+CRS-IF12779,https://www.congress.gov/crs-product/IF12779,"CRS IF12779, Helene state percentages for the external headline check (data/derived/external_headline_check.csv); congress.gov refused automated reads (HTTP 403, 2026-11-27)",F
