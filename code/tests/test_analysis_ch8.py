@@ -115,8 +115,8 @@ def test_best_case_is_labelled_a_sensitivity_and_its_disappearance_stated():
 
 def test_chapter_8_headline_carries_the_generated_bound():
     s = step10.ch8_headline({"value": 1.16, "ci_low": 0.91, "ci_high": 1.47})
-    assert s.startswith("In this data, counties with higher social vulnerability did not take measurably longer")
-    assert "(a rate of recovery more than 9% slower)" in s
+    assert s.startswith("Under the main model, counties with higher social vulnerability did not take measurably longer")
+    assert "excludes a rate of recovery more than 9% slower, but not a smaller slowdown" in s  # wording 2026-11-28
 
 
 

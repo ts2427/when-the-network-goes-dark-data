@@ -38,7 +38,7 @@ Laura,North Carolina,ok,no carry-over check run; no issue known
 Laura,Tennessee,ok,no carry-over check run; no issue known
 Laura,Texas,ok,no carry-over check run; no issue known
 Laura,Virginia,ok,no carry-over check run; no issue known
-Milton,Florida,ok,no carry-over check run; no issue known
+Milton,Florida,ok,"carry-over check run (Helene to Milton): 47 of its counties were also in Helene's reports, which list 78 sites out there at their last report (6 coded damage), against 1909 out (16 coded damage) in Milton's first report; no anomaly flagged (data/derived/cause_carryover_check.csv)"
 Nicholas,Louisiana,ok,no carry-over check run; no issue known
 Nicholas,Texas,ok,no carry-over check run; no issue known
 Nicole,Florida,ok,no carry-over check run; no issue known

@@ -65,6 +65,29 @@ def test_ncei_tables_match_published_when_built(built_path, published):
     assert (BUILD / built_path).read_bytes() == (PUBLISHED / published).read_bytes(), built_path
 
 
+# 4.0.0 (M2): steps 20 to 24 write to build/derived and build/docs; each file must match its published copy byte for
+# byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
+DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
+                 "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md"]
+PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
+           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
+
+
+@built
+@pytest.mark.parametrize("built_path, published", PAIRS_4, ids=[p for p, _ in PAIRS_4])
+def test_derived_and_docs_tables_match_published(built_path, published):
+    assert (BUILD / built_path).read_bytes() == published.read_bytes(), built_path
+
+
+@built
+def test_pdf_recheck_matches_published_when_built():
+    got = BUILD / "derived" / "delta_zeta_pdf_check.csv"
+    if not got.exists():
+        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read")
+    assert got.read_bytes() == (REPO / "data" / "derived" / "delta_zeta_pdf_check.csv").read_bytes()
+
+
 @built
 def test_results_json_matches_published():
     got = json.loads((BUILD / "output" / "results.json").read_text(encoding="utf-8"))

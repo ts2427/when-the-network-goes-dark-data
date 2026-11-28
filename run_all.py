@@ -39,6 +39,11 @@ STEPS = [
     ('17_cable_wireline.py', []),
     ('18_hazard_ncei.py', []),
     ('15b_external_michael_olukola.py', []),
+    ('20_overlap_sensitivity.py', []),
+    ('21_cause_quality_check.py', []),
+    ('22_single_report_sensitivity.py', []),
+    ('23_storm_inventory.py', []),
+    ('24_external_headline_check.py', []),
 ]
 
 

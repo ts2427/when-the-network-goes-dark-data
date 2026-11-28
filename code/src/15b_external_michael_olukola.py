@@ -187,7 +187,8 @@ def check_olukola(f: pd.DataFrame) -> pd.DataFrame:
             nc = int((p.state == "North Carolina").sum())
             tn = int((p.state == "Tennessee").sum())
             rec["ours"] = f"NC {nc:,}; TN {tn:,}; all six states {len(p):,} ({p.doc_id.nunique()} reports)"
-            rec["status"] = WORDS
+            # M5 (2026-11-28): scored on the two states' counts, now that every Helene report is in use
+            rec["status"] = "match" if r.theirs.startswith(f"NC {nc}; TN {tn};") else "differs"
         else:
             raise SystemExit(f"{r.id}: unknown measure {r.measure}")
         if rec["status"] not in SCORED_OK | {WORDS} and not r.explanation:

@@ -1,6 +1,6 @@
 # Storm coverage
 
-Written by `tools/storm_inventory.py` (2026-11-28) from stored files and Tim's notes only; nothing was fetched. Every event, with its columns: `docs/storm_inventory.csv`.
+Written by `src/23_storm_inventory.py` (2026-11-28; `code/src/` in the data repository) from stored files and Tim's notes only; nothing was fetched. Every event, with its columns: `docs/storm_inventory.csv`.
 
 | Status | Events |
 |---|---|

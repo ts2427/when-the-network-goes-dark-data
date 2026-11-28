@@ -1,0 +1,68 @@
+FCC "Past Response Efforts" listing (https://www.fcc.gov/past-response-efforts)
+Read in Tim's own browser (Claude desktop app browser pane) on 2026-11-27. Name | URL, in page order.
+
+2026
+Hurricane Lowell | https://www.fcc.gov/lowell
+Super Typhoon Bavi | https://www.fcc.gov/bavi
+Super Typhoon Sinlaku | https://www.fcc.gov/sinlaku
+Winter Storm Fern | https://www.fcc.gov/fern
+2025
+April 2025 Severe Weather | https://www.fcc.gov/Apr-2025-Severe-Weather
+Kentucky Floods 2025 | https://www.fcc.gov/ky_floods_2025
+2024
+Hurricane Milton | https://www.fcc.gov/milton
+Hurricane Helene | https://www.fcc.gov/helene
+Hurricane Francine | https://www.fcc.gov/francine
+Tropical Storm Ernesto | https://www.fcc.gov/ernesto
+Hurricane Debby | https://www.fcc.gov/debby
+Hurricane Beryl | https://www.fcc.gov/beryl
+New Mexico Wildfires - June 2024 | https://www.fcc.gov/nm-wildfires-june-2024
+2023
+Hurricane Lee | https://www.fcc.gov/lee
+Hurricane Idalia | https://www.fcc.gov/Idalia
+Tropical Storm Hilary | https://www.fcc.gov/hilary
+Hawaii Wildfires | https://www.fcc.gov/HawaiiWildfires
+Super Typhoon Mawar | https://www.fcc.gov/mawar
+2022
+Hurricane Nicole | https://www.fcc.gov/nicole
+Hurricane Ian | https://www.fcc.gov/ian
+Hurricane Fiona | https://www.fcc.gov/fiona
+New Mexico Wildfires - May 2022 | https://www.fcc.gov/nm-wildfires-may-2022
+PR Power Outage 2022 | https://www.fcc.gov/PR-Power-Outage-2022
+Winter Storm - January 2022 | https://www.fcc.gov/WinterStormJanuary2022
+2021
+Kentucky Tornadoes | https://www.fcc.gov/kytornadoes
+Hurricanes Ida and Nicholas | https://www.fcc.gov/ida
+Tropical Storm Henri | https://www.fcc.gov/henri
+Winter Storm Uri | https://www.fcc.gov/uri
+2020
+Hurricane Zeta | https://www.fcc.gov/zeta
+Hurricane Delta | https://www.fcc.gov/delta
+Hurricane Sally | https://www.fcc.gov/sally
+Tropical Storm Marco & Hurricane Laura - Gulf Coast Impact | https://www.fcc.gov/marco-laura
+Tropical Storm Laura - Puerto Rico, USVI Impact | https://www.fcc.gov/laura
+Midwest Derecho | https://www.fcc.gov/midwest-derecho
+Tropical Storm Isaias | https://www.fcc.gov/isaias-2020
+Puerto Rico Earthquakes | https://www.fcc.gov/PRearthquake
+2019
+California Power Shutoffs | https://www.fcc.gov/powershutoff
+Hurricane Dorian | https://www.fcc.gov/dorian
+Tropical Storm Barry | https://www.fcc.gov/barry
+2018
+Hurricane Michael | https://www.fcc.gov/michael
+Hurricane Florence | https://www.fcc.gov/florence
+Hurricane Lane | https://www.fcc.gov/lane
+2017
+Hurricane Nate | https://www.fcc.gov/nate
+Hurricane Maria | https://www.fcc.gov/maria
+Hurricane Irma | https://www.fcc.gov/irma
+Hurricane Harvey | https://www.fcc.gov/harvey
+2016
+Hurricane Matthew | https://www.fcc.gov/matthew
+Archives
+FCC Emergency Actions Regarding Hurricane Sandy | https://www.fcc.gov/general/fcc-emergency-actions-regarding-hurricane-sandy
+Derecho Reports and Recommendations | https://www.fcc.gov/document/derecho-report-and-recommendations
+Hurricane Katrina Panel | https://www.fcc.gov/katrina-panel
+
+Note: Hurricane Isaias (2026) is NOT on this listing as of 2026-11-27, although its reports and notices exist
+(DA-26-1091A1; DOC-425790A1, DOC-425794A1, DOC-425795A1). The 2020 storm's page is /isaias-2020.

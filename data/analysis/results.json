@@ -1632,11 +1632,11 @@
       ],
       "median_time_to_50pct_restored": {
         "value": 2.0,
-        "ci_low": 2.0,
-        "ci_high": null,
+        "ci_low": 1.979166667,
+        "ci_high": 3.0,
         "n": 20,
         "unit": "days since peak",
-        "method": "median across storms, censored storms above every observed time; storm bootstrap 95%",
+        "method": "median across storms, given only where censoring cannot move it; storm bootstrap 95%, with each censored storm placed above every observed time in every draw (the worst case)",
         "n_censored": 1
       },
       "drop_one_storm_median_time_to_50pct_restored": {
@@ -1667,7 +1667,7 @@
         "ci_high": null,
         "n": 20,
         "unit": "days since peak",
-        "method": "median across storms, censored storms above every observed time; storm bootstrap 95%",
+        "method": "median across storms, given only where censoring cannot move it; storm bootstrap 95%, with each censored storm placed above every observed time in every draw (the worst case)",
         "n_censored": 14
       },
       "drop_one_storm_median_time_to_90pct_restored": {
@@ -15729,7 +15729,7 @@
               ]
             }
           },
-          "headline": "In this data, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites. The estimates rule out a large delay for the most vulnerable quartile (a rate of recovery more than 4% slower), though they can't rule out a smaller one.",
+          "headline": "Under the main model, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites. For the most vulnerable quartile, the 95% interval excludes a rate of recovery more than 4% slower, but not a smaller slowdown.",
           "headline_bound": "For the most vulnerable quartile, the 95% interval for the hazard ratio runs from 0.97 to 1.55: a rate of falling below 5% more than 4% lower than the least vulnerable quartile's is outside it; a smaller shortfall, or a rate up to 55% higher, is not.",
           "svi_hazard_ratios_change_at_two_decimals": {
             "svi_Q2": true,
@@ -15995,7 +15995,7 @@
               ]
             }
           },
-          "headline": "In this data, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites. The estimates rule out a large delay for the most vulnerable quartile (a rate of recovery more than 3% slower), though they can't rule out a smaller one.",
+          "headline": "Under the main model, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites. For the most vulnerable quartile, the 95% interval excludes a rate of recovery more than 3% slower, but not a smaller slowdown.",
           "headline_bound": "For the most vulnerable quartile, the 95% interval for the hazard ratio runs from 0.97 to 1.57: a rate of falling below 5% more than 3% lower than the least vulnerable quartile's is outside it; a smaller shortfall, or a rate up to 56% higher, is not.",
           "svi_hazard_ratios_change_at_two_decimals": {
             "svi_Q2": true,
@@ -16009,7 +16009,7 @@
       }
     },
     "page_text": {
-      "headline": "In this data, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites. The estimates rule out a large delay for the most vulnerable quartile (a rate of recovery more than 5% slower), though they can't rule out a smaller one.",
+      "headline": "Under the main model, counties with higher social vulnerability did not take measurably longer for cell outages to fall below 5% of sites. For the most vulnerable quartile, the 95% interval excludes a rate of recovery more than 5% slower, but not a smaller slowdown.",
       "headline_bound": "For the most vulnerable quartile, the 95% interval for the hazard ratio runs from 0.95 to 1.53: a rate of falling below 5% more than 5% lower than the least vulnerable quartile's is outside it; a smaller shortfall, or a rate up to 53% higher, is not.",
       "best_case_sensitivity": "Sensitivity display, not a finding: if counties that leave the reports while still out are counted as having fallen below 5% at their next unreported report, the third and fourth quartiles reach it sooner (hazard ratios 1.36 [1.08, 1.72] and 1.35 [1.08, 1.68]). The difference disappears if those counties are instead kept at risk to the storm's last report (1.09 [0.88, 1.36] and 1.12 [0.89, 1.41]).",
       "wording": "Associations only: these results describe how long counties in each SVI quartile took to fall below 5% of sites out. They do not show why, and say nothing about anyone's intent.",
