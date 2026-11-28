@@ -194,7 +194,7 @@ def backup_section(r: dict) -> list:
         "power requirements in 2011\" (FCC, 2021). California adopted a 72-hour backup-power requirement for wireless sites in "
         "its Tier 2 and Tier 3 High Fire-Threat Districts in 2020 (Decision 20-07-011, as described in Public Advocates "
         "Office, 2022); in 2022 the CPUC's Public "
-        "Advocates Office reported that the three largest wireless providers had not met it by the July 16, 2021 "
+        "Advocates Office reported that major wireless providers had not met it by the July 16, 2021 "
         "deadline (Public Advocates Office, 2022). A later CPUC rulemaking reported that from 2021 to 2023 \"the "
         "percentage of wireless HFTD Tier 2 and 3 Facilities with 72 hours of backup power increased 54%\", that about "
         "28% of those wireless sites \"remain susceptible to service outages\" where backup was found infeasible, and "
