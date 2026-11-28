@@ -83,6 +83,8 @@ FCC_2025B = ("Federal Communications Commission. (2025b). *Resilient networks* (
 FCC_2026_FACT = ("Federal Communications Commission. (2026, April 29). *Disaster Information Reporting System (DIRS) "
                  "modernization report and order* (Fact sheet and draft). "
                  "https://docs.fcc.gov/public/attachments/DOC-421207A1.pdf")
+FCC_2026 = ("Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34; adopted "
+            "May 20, 2026). https://docs.fcc.gov/public/attachments/FCC-26-34A1.txt")
 BENTON = ("Andrews, J. R. (2026, July 7). Which communities go dark in a storm? *Digital Beat*. Benton Institute for "
           "Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm")
 
@@ -107,7 +109,7 @@ CTIA_2008 = ("CTIA—The Wireless Association v. Federal Communications Commissi
 
 REFERENCES = [FCC_2007, KWASINSKI, FCC_2025, NYC_2013, FCC_2019, BRUNEAU, REED, KRISHNAMURTHY, KWASINSKI_2011,
               TX_RULE, FL_RULES, GANZ, COLEMAN, MITSOVA_2018, GUPTA, MITSOVA_2019, FCC_2021, CTIA_2008, CAL_ADVOCATES,
-              CPUC_OIR, NHC_DELTA, FCC_2025B, FCC_2026_FACT, BENTON]
+              CPUC_OIR, NHC_DELTA, FCC_2025B, FCC_2026_FACT, FCC_2026, BENTON]
 
 
 # ---- the seven boxes ----
@@ -139,8 +141,8 @@ def power_box(r: dict) -> str:
         f"{power}; the order could not be determined for {o['undetermined']['count']}). Published evidence suggests a "
         "possible reason: in Bay County after Hurricane Michael, the FCC's figure shows sites out for lost power \"were "
         "restored much more quickly\" than sites out for backhaul; the report, citing a provider filing, suggests "
-        "generators, being \"easier to pre-deploy and activate\", \"could account for\" the difference (FCC, 2019); providers also deploy cells on wheels for supplemental "
-        "coverage (FCC, 2019) and portable generators at sites without fixed ones (FCC, 2025a). We found no published evidence that utilities systematically put "
+        "generators, being \"easier to pre-deploy and activate\", \"could account for the fast decline\" in power-caused outages (FCC, 2019); providers also deploy cells on wheels for supplemental "
+        "coverage (FCC, 2019) and portable generators at sites without fixed ones (FCC, 2025a). I found no published evidence that utilities systematically put "
         "cell sites at the front of the restoration queue: Texas's critical-load rule gives listed customers notice of "
         "interruptions and says designation \"does not guarantee the uninterrupted supply of electricity\" (Public "
         "Utility Commission of Texas, 2018), and Florida's continuity-of-service rule asks utilities to restore "
@@ -164,9 +166,10 @@ def recovery_box(r: dict) -> str:
         "reports end when DIRS is deactivated, so the last sites are usually not seen coming back. Engineering "
         "frameworks count \"reduced time to recovery\" among the measures of resilience (Bruneau et al., 2003), and "
         "have characterised power and telecommunications networks after Hurricane Katrina (Reed, Kapur & Christie, "
-        "2009); site-days lost here is a measure of that kind. Field studies of telecommunications sites in hurricanes "
-        "found the expected availability of their standby power \"below accepted standards in the telecom industry\" "
-        "(Krishnamurthy & Kwasinski, 2014; on lessons from on-site damage assessments, Kwasinski, 2011).")
+        "2009); site-days lost here is a measure of that kind. An availability model checked against field data from "
+        "Katrina, Ike and Sandy found the expected availability of telecommunications sites' standby power \"below "
+        "accepted standards in the telecom industry\" (Krishnamurthy & Kwasinski, 2014; on lessons from on-site damage "
+        "assessments, Kwasinski, 2011).")
 
 
 def exposure_box(r: dict) -> str:
@@ -177,9 +180,9 @@ def exposure_box(r: dict) -> str:
         "after Katrina the review panel found that \"the duration of power outages far outlasted most generator fuel "
         "reserves\" (FCC, 2007). Outside the strongest winds those failures are plausibly fewer, which would fit the "
         "smaller share there; this dataset does not test it. Wind is not the only hazard: Helene \"drove more than 400 "
-        "miles inland\", and in the mountains, as the Benton Institute describes it, \"a narrow valley routinely carries "
+        "miles inland\", and in the mountains, as Andrews (2026) describes it for the Benton Institute, \"a narrow valley routinely carries "
         "the road and the fiber along the same few miles, so when the road washes out, the lines beside it are often "
-        "left inoperable as well\" (Andrews, 2026). The wind zones here do not measure inland flooding.")
+        "left inoperable as well\". The wind zones here do not measure inland flooding.")
 
 
 def svi_box(r: dict) -> str:
@@ -192,10 +195,11 @@ def svi_box(r: dict) -> str:
         "2023); Mitsova et al. (2018) studied power restoration timelines and vulnerability in Florida after Irma. For "
         "internet service, a study of Harris County, Texas, found vulnerable communities faced worse disruptions in "
         "Harvey and Uri (Gupta et al., 2024, abstract), and a Florida household survey finds losing power and cell "
-        "phone or internet service to be significant predictors of recovery (Mitsova et al., 2019, abstract). We found no published study "
-        "of the FCC's cell-site outages by social vulnerability. The closest is the Benton Institute's index of "
-        "broadband outage risk for North Carolina and Tennessee (HABRI), which includes a community coping-capacity "
-        "component and was checked against the outages providers reported to the FCC after Helene (Andrews, 2026); it "
+        "phone or internet service to be significant predictors of recovery (Mitsova et al., 2019, abstract). I found no published study "
+        "of the FCC's cell-site outages by social vulnerability. The closest is HABRI, an index of broadband outage risk "
+        "for North Carolina and Tennessee built by Andrews and Hollman and published by the Benton Institute, which "
+        "includes a community coping-capacity component and was checked against the outages providers reported to the "
+        "FCC after Helene across North Carolina's 100 counties (Andrews, 2026); it "
         "estimates risk rather than comparing recovery by vulnerability, so this result has no direct comparison.")
 
 
@@ -251,7 +255,8 @@ def cause_sensitivity_line(r: dict) -> str:
     return (f"**Sensitivity.** Without Delta and Zeta, flagged for their damage coding (data/derived/"
             f"cause_quality_flags.csv): power {f1(x.power)}%, transport {f1(x.transport)}%, damage {f1(x.damage)}% "
             f"({int(x.n_storms)} storms, {int(x.n_reports)} reports; data/derived/cause_shares_sensitivity.csv). The "
-            "headline shares above are unchanged.\n")
+            f"headline shares above include every storm; without Delta and Zeta, damage falls from "
+            f"{f1(head['damage']['value'])}% to {f1(x.damage)}%.\n")
 
 
 def cause_field_limitations(r: dict, first_cause_storm: str, first_cause_year: int, note: str) -> str:
@@ -263,7 +268,7 @@ def cause_field_limitations(r: dict, first_cause_storm: str, first_cause_year: i
         "and from the cell sites\" (Hurricane Ida report, August 31, 2021, DOC-375367A1); damage and power are not "
         "defined. The FCC's proposed worksheet list names the fields \"Cell Sites Out Due to Cell Site Damage by "
         "County\", \"Cell Sites Out Due to Transport by County\" and \"Cell Sites Out Due to No Power at Cell Site by "
-        "County\" (FCC 25-45, Appendix E; the same list is in the draft attached to the FCC 26-34 fact sheet). We "
+        "County\" (FCC 25-45, Appendix E; the same list is in the draft attached to the FCC 26-34 fact sheet). I "
         "found no published rule for counting a site with several causes; reports for Idalia (2023) and Beryl (2024) "
         f"say \"{note}\" The public reports print no cause columns before {first_cause_year} ({first_cause_storm}); "
         "the FCC's Hurricane Michael report shows that DIRS recorded causes in 2018 (Figure 4), but the public reports "
@@ -282,7 +287,7 @@ def carryover_text() -> str:
     zeta_states = set(z.state)
     if "Georgia" in zeta_states:
         raise ValueError("Sally's reports now share Georgia counties with Zeta: reword the cause-field limitations")
-    return (f"We tested whether outages left from Laura and Sally explain the damage codes. They explain at most "
+    return (f"I tested whether outages left from Laura and Sally explain the damage codes. They explain at most "
             f"{before_out} of Delta's {after_dmg} damage-coded sites in shared counties ({before_dmg} if only "
             f"damage-coded sites carried over), and Zeta's largest damage count is in Georgia, which Sally's reports "
             f"never covered. The high damage shares remain unexplained (data/derived/cause_carryover_check.csv); Delta "

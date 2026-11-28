@@ -15,7 +15,6 @@ Every number on the page is generated here from results.json and the project's C
 """
 import importlib
 import json
-import os
 import re
 import shutil
 from pathlib import Path
@@ -42,15 +41,14 @@ MAP_SCALE = "steps"  # Tim's choice, 2026-11-23 (option B), from the panel's ove
 MAP_SCALE_TEXT = {"cap50": "the same fixed scale for every storm, from 0% to 50% and above",
                   "steps": "fixed steps for every storm: 0%, under 5%, 5–15%, 15–30%, 30–50% and 50% or more"}
 DATE = "2026-11-22"
-# M1 (review, 2026-11-28), prepared and waiting for Tim: when the 4.0.0 DOI is reserved on Zenodo, set
-# RESERVED_DOI_4_0_0 (e.g. "10.5281/zenodo.NNNNNNNN") and RELEASE_DATE_4_0_0. The page then cites 4.0.0, links tag
-# v4.0.0 everywhere, dates its update to the release, and says the context tables are from version 3.2.0. The zip's
-# byte count is read from the Zenodo record after it is published (ZENODO_BYTES_4_0_0); until then the JSON-LD gives
-# the file's URL without it.
-RESERVED_DOI_4_0_0 = ""
-RELEASE_DATE_4_0_0 = ""
-ZENODO_BYTES_4_0_0 = None
-UPDATED = RELEASE_DATE_4_0_0 if RESERVED_DOI_4_0_0 else "2026-11-25"
+# Release mechanics (round 2, 2026-11-28, replacing the reserved-DOI plan): Zenodo's GitHub integration mints the
+# version DOI only when the release is published, so nothing archived needs it. The page and every archived file cite
+# the concept DOI with "version 4.0.0"; the version DOI, once minted, is set in the site (site.yaml:
+# hurricane_version_doi), whose build adds it to the page (VERSION_DOI_TOKEN). Releasing never needs a commit to the
+# data repository after the tag (docs/update_procedure.md).
+RELEASE_DATE_4_0_0 = "2026-11-29"  # Tim to confirm
+UPDATED = RELEASE_DATE_4_0_0
+VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
 WORK_YAML = SITE / "content" / "work.yaml"
 WORK_URL = f"/analysis/{SLUG}/"
@@ -58,22 +56,18 @@ WORK_URL = f"/analysis/{SLUG}/"
 # archiving tag v2.0.0 = commit f587207; v2.1.0 is record 24480432, tag v2.1.0 = commit 0311a8b (2026-11-23);
 # v3.0.0 is record 24514963, tag v3.0.0 = commit 7d54a2b (2026-11-24); concept record 24477809 resolves to the latest.
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
-DATA_VERSION = "4.0.0" if RESERVED_DOI_4_0_0 else "3.2.1"
-# the version that added the context tables (CHANGELOG [3.2.0]); "3.2.1" until M1 is released, as published
-CONTEXT_VERSION = "3.2.0" if RESERVED_DOI_4_0_0 else DATA_VERSION
+DATA_VERSION = "4.0.0"
+CONTEXT_VERSION = "3.2.0"  # the version that added the context tables (CHANGELOG [3.2.0])
 REPO_URL = f"{DATA_REPO}/tree/v{DATA_VERSION}"  # the files that produced the numbers on this page
 CONCEPT_DOI = "10.5281/zenodo.24477809"  # every version; resolves to the latest
 # Every archived version and its DOI, each read from its Zenodo record. Add a version only after its release.
 VERSION_DOIS = {"2.0.0": "10.5281/zenodo.24477811", "2.1.0": "10.5281/zenodo.24480432",
                 "3.0.0": "10.5281/zenodo.24514963", "3.1.0": "10.5281/zenodo.24534469",
                 "3.1.1": "10.5281/zenodo.24537335", "3.2.0": "10.5281/zenodo.24542647",
-                "3.2.1": "10.5281/zenodo.24595378", **({"4.0.0": RESERVED_DOI_4_0_0} if RESERVED_DOI_4_0_0 else {})}
-VERSION_DOI = VERSION_DOIS[DATA_VERSION]  # the version whose files produced the numbers on this page
-ZENODO_FILE = ({"url": f"https://zenodo.org/api/records/{RESERVED_DOI_4_0_0.rsplit('.', 1)[-1]}/files/ts2427/"
-                         "when-the-network-goes-dark-data-v4.0.0.zip/content", "bytes": ZENODO_BYTES_4_0_0, "md5": None}
-               if RESERVED_DOI_4_0_0 else
-               {"url": "https://zenodo.org/api/records/24595378/files/ts2427/when-the-network-goes-dark-data-v3.2.1.zip/content",
-                "bytes": 128623231, "md5": "b37b51e90529d27462e844973265f10b"})
+                "3.2.1": "10.5281/zenodo.24595378"}  # 4.0.0's is minted at release and set in the site, never here
+VERSION_DOI = VERSION_DOIS.get(DATA_VERSION)  # None for 4.0.0: the page cites the concept DOI with the version
+# The archive's zip has a URL only once its Zenodo record exists; the page's own CSV stays the dataset's download.
+ZENODO_FILE = None
 DATASET_TITLE = ("When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)")
 TOLERANCE = 0.051  # figure values are rounded to one decimal
 # Methods note, v2.2.0 (docs/decisions.md, 2026-11-24): wording only; no interval changes.
@@ -754,10 +748,18 @@ def bdc_methods_line() -> str:
 PLAN_COMMIT = {"hash": "9fc17a4", "date": "November 22, 2026"}  # test: tests/test_build_page.py checks it in git
 # The page's statement on the plan (Tim's wording, 2026-11-28, M10), with the timestamp caveat; the quotation from the
 # plan is no longer on the page. The last sentence keeps the plan's own caveat (it lists what was seen before it).
-PLAN_STATEMENT = ("The analysis plan was committed, and its SHA-256 recorded, before the analyses it specifies were run "
-                  "(`docs/analysis_plan_as_committed_9fc17a4.md`). The commit is in a private repository, so its date is "
-                  "the author's own record; the first public copy is version 2.0.0 (November 23, 2026). The plan lists "
-                  "the figures that had been seen before it was committed; it is not blind to them.")
+PLAN_STATEMENT = ("The analysis plan was committed before the analyses it specifies were run. The commit is in a "
+                  "private repository, so its date is the author's own record; the first public copy, with its "
+                  "SHA-256, is version 2.0.0 (November 23, 2026), and the hash shows the file has not changed since. "
+                  "The plan lists the figures that had been seen before it was committed; it is not blind to them.")
+
+
+def plan_seen_sentence() -> str:
+    """Round 2 (2026-11-28): one sentence on what the plan says was seen, linking the plan's full list."""
+    return ("Before it was committed, some figures from the Isaias, Michael, Helene, Debby, Ian and Fiona reports had "
+            "been seen; after it was committed and before chapter 3 was computed, every report's parsed county rows "
+            "and totals, each storm's day-by-day overall % out and the validation summaries were seen. The full list is "
+            f"in [`docs/analysis_plan.md`]({DATA_REPO}/blob/v{DATA_VERSION}/docs/analysis_plan.md).")
 DECISION_LOG_LINE = ("The full decision log, with who proposed and who decided each step, is in the data repository: "
                      "`docs/decisions.md`.")
 PLAN_SENTENCE = ("The analysis plan was committed on November 22, 2026, in the project's private version-controlled repository ("
@@ -775,8 +777,8 @@ FCC_CAVEAT_SENTENCE = (f"Every FCC report from 2018 on says: \"{FCC_CAVEAT}\" Th
 # FUNDING_AND_INTERESTS. Neither mentions an employer.
 FUNDING = "None."
 CONTACT_EMAIL = "timothy@thresholddatasciences.com"
-DISCLOSURE = "Independent, unfunded work on public data. The views are the author's alone."
-FUNDING_AND_INTERESTS = "Funding: none. Independent work on public data; the views are the author's alone."
+DISCLOSURE = "Unfunded work on public data. The views are the author's alone."  # Tim's wording, round 2
+FUNDING_AND_INTERESTS = DISCLOSURE  # the same sentence in the README and the DATASHEET
 # (citation, how it differs from this work): each citation VERIFIED in docs/literature.md; the sentences say only
 # what was read (2026-11-25 entries there). Shared with the README and the datasheet (step 14).
 RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or official page (docs/literature.md)
@@ -793,7 +795,7 @@ RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or officia
     ("Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of "
      "Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. "
      "https://doi.org/10.1061/AJRUA6.RUENG-1285",
-     "Ten hurricanes in eight states at county level, to predict outages; we found no public data release. This work "
+     "Ten hurricanes in eight states at county level, to predict outages; I found no public data release. This work "
      "is a checked record of the outages the FCC reported, not a prediction."),
     ("Anonymous. (n.d.). *grid-to-lifeline-site: Interactive companion site, cross-infrastructure dependency and "
      "resilience across nine Florida hurricanes* [Source code]. GitHub. Retrieved November 25, 2026, from "
@@ -997,7 +999,7 @@ def chapter8_claim(c8: dict) -> str:
     """Chapter 8's claim (Tim's wording, 2026-11-27, with every number from results.json); no "rule out" or
     "delay". The plan's all-flags display, whose lower end is much lower, is named beside it."""
     h = c8["headlines"]["hazard_ratios"][Q4]
-    low = min(c8["sensitivity"][k]["hazard_ratios"][Q4]["ci_low"] for k in CH8_SENSITIVITIES_IN_CLAIM)
+    lows = ch8_lower_ends(c8)
     fl = c8["sensitivity"]["without_flagged_reports"]
     allf = fl["hazard_ratios"][Q4]
     raw = c8["headlines"]["raw_by_quartile"]
@@ -1007,7 +1009,7 @@ def chapter8_claim(c8: dict) -> str:
     return (f"{first} The most vulnerable quartile's hazard ratio is {f1(h['value'], 2)} "
             f"({ci(h, 2)}), consistent with no difference. A ratio above 1 means faster recovery than the least "
             f"vulnerable quartile, and below 1 means slower. Under the plan's censoring and serious-flag sensitivities the "
-            f"lower end falls to {f1(low, 2)}, so a modest slowdown can't be excluded; without any flagged report (plan "
+            f"lower end falls to {lows}, so a modest slowdown can't be excluded; without any flagged report (plan "
             f"item 5, a much smaller sample: {len(fl['storms_in_model'])} storms, {n0(fl['n_counties'])} counties) "
             f"the ratio is {f1(allf['value'], 2)} ({ci(allf, 2)}). The raw curves suggest a slower "
             f"start in the first three days: {100 * raw['Q4 (most)']['share_below_5pct_by_day_3']['value']:.0f}% of the "
@@ -1043,7 +1045,8 @@ def lead_finding(r: dict) -> str:
     peaks = {s["storm_key"]: s["peak_sites_out"] for s in r["chapter_3"]["storms"]}
     times = {s["storm_key"]: s["time_to_50pct_restored"]["value"] for s in r["chapter_4"]["storms"]
              if s["time_to_50pct_restored"]["value"] is not None}
-    largest = sorted(times, key=lambda k: -(peaks[k]["value"] if isinstance(peaks[k], dict) else peaks[k]))[:3]
+    # the five storms with the most sites out at their peak (round 2, 2026-11-28: over three, all took 3 days)
+    largest = sorted(times, key=lambda k: -(peaks[k]["value"] if isinstance(peaks[k], dict) else peaks[k]))[:5]
     lo, hi = round(min(times[k] for k in largest)), round(max(times[k] for k in largest))
     took = (f"about {NUMBER_WORD[lo]} days" if lo == hi else f"{NUMBER_WORD[lo]} to {NUMBER_WORD[hi]} days")
     return (f"In the median storm, half the sites out at the peak report were back by the {ORDINAL[round(t50)]} daily "
@@ -1061,12 +1064,18 @@ def causes_finding(r: dict) -> str:
             f"where a larger share of electricity customers had no power tend to have a larger share of cell sites out.")
 
 
+def ch8_lower_ends(c8: dict) -> str:
+    """Round 2 (2026-11-28): the censoring and serious-flag displays' lower ends, each as the table rounds it."""
+    cw = c8["sensitivity"]["censored_worst_case"]["hazard_ratios"][Q4]["ci_low"]
+    sf = c8["sensitivity"]["without_serious_flag_reports"]["hazard_ratios"][Q4]["ci_low"]
+    return f"{f1(cw, 2)} (censoring) and {f1(sf, 2)} (without serious-flag reports)"
+
+
 def researcher_svi_bounds(r: dict) -> str:
     """M13 (2026-11-28): the sensitivity lower ends for the researchers' bullet, from results.json."""
     c8 = r["chapter_8"]
-    low = min(c8["sensitivity"][k]["hazard_ratios"][Q4]["ci_low"] for k in CH8_SENSITIVITIES_IN_CLAIM)
     fl = c8["sensitivity"]["without_flagged_reports"]
-    return (f"to {f1(low, 2)} under the censoring and serious-flag displays, and to "
+    return (f"to {ch8_lower_ends(c8)}, and to "
             f"{f1(fl['hazard_ratios'][Q4]['ci_low'], 2)} without any flagged report ({len(fl['storms_in_model'])} "
             f"storms), so neither a modest nor a large slowdown can be excluded")
 
@@ -1103,6 +1112,23 @@ def served_drop_sentence() -> str:
             f"{n0(s1.sites_out)}.")
 
 
+def single_report_sentence() -> str:
+    """Round 2 (2026-11-28): the single-report display's headline effect and the Virginia displays, from
+    docs/sensitivity_single_report_counties.csv (step 22)."""
+    s = pd.read_csv(SENSITIVITY_SINGLE_REPORT, dtype=str, keep_default_na=False)
+    m = s[s.measure == "chapter 3: median storm peak % out (headline)"].set_index("panel")
+    pub, one = m.loc["published"], m.loc["without storm-counties in a single report"]
+    va = [m.loc[k] for k in m.index if "Virginia" in k]
+    n_pub, n_one = int(pub["sample"].split()[0]), int(one["sample"].split()[0])
+    if n_pub - n_one != 1 or any(v.value != pub.value for v in va):
+        raise ValueError("docs/sensitivity_single_report_counties.csv changed: reword the single-report sentence")
+    return (f"Without the storm-counties listed in only one report of their storm, the median storm peak is "
+            f"{float(one.value):.1f}% (published {float(pub.value):.1f}%; {n_one} storms, as Nate, which has a single "
+            f"report, drops out); without the 102 Virginia counties new in 4.0.0, or without all 131 Virginia "
+            f"rows of the restored Laura report, it stays {float(pub.value):.1f}% "
+            "(`docs/sensitivity_single_report_counties.csv`).")
+
+
 def overlap_sentence() -> str:
     """M12 (2026-11-28): the plan's Helene-Milton overlap display, run late, from data/derived (step 20)."""
     s = pd.read_csv(why_text._derived("sensitivity_helene_milton_overlap.csv"), dtype=str, keep_default_na=False)
@@ -1114,15 +1140,15 @@ def overlap_sentence() -> str:
         raise ValueError("data/derived/sensitivity_helene_milton_overlap.csv: unexpected panel name")
     k3, k4 = "chapter 3: median storm peak % out (headline)", "chapter 4: median time to 50% restored (days since peak)"
     k7, k8 = "chapter 7: odds ratio zone_inside 64 kt", "chapter 8: hazard ratio svi_Q4 (most) (main model)"
-    km = "chapter 3: peak % out, Milton"
+    km, kh = "chapter 3: peak % out, Milton", "chapter 3: peak % out, Helene"
 
     def one(x, d=1):
         return f"{float(x):.{d}f}"
     return (f"The plan's display without the Helene-Milton overlap counties was missed and run late (2026-11-28; "
             f"`DEVIATIONS.md`): without the {m[1]} counties listed in both storms' reports (of Milton's {m[2]}), the "
-            f"median storm peak is {one(alt[k3])}% (published {one(pub[k3])}%; Milton's own peak falls from "
+            f"median storm peak is {one(alt[k3])}% (published {one(pub[k3])}%): Milton's own peak falls from "
             f"{one(pub[km])}% to {one(alt[km])}% on its {s[(s.panel != 'published') & (s.measure == km)].iloc[0]['sample'].split()[0]} "
-            f"remaining counties), the median time to 50% restored "
+            f"remaining counties, and Helene's rises from {one(pub[kh])}% to {one(alt[kh])}%; the median time to 50% restored "
             f"{one(alt[k4])} days (published {one(pub[k4])}), the odds ratio inside 64-knot winds {one(alt[k7])} "
             f"(published {one(pub[k7])}), and the most vulnerable quartile's hazard ratio {alt[k8]} (published "
             f"{pub[k8]}); every value is in `data/derived/sensitivity_helene_milton_overlap.csv`.")
@@ -1267,8 +1293,9 @@ def opening_section(r: dict) -> list:
         "picture.\n",
         f"I put them side by side: {n['n_reports']} of the {n['n_in_scope']} FCC reports in scope, from {n['n_storms']} "
         f"hurricanes, {n['first_year']}–{n['last_year']}, linked to power-outage, storm-track and social-vulnerability "
-        "data. Every county row was checked against a second, separately coded extraction of the original reports, and "
-        "against the reports' printed totals. The page asks four questions: How much of the network goes dark? "
+        "data. Every county row was checked by script against a second, separately coded extraction of the original "
+        "reports, and against the reports' printed totals. This work has not been peer reviewed (Validation, in the "
+        "Data & methods tab). The page asks four questions: How much of the network goes dark? "
         "How fast does it come back? What takes it down? Who waits longest?\n",
         "### What I found\n",
         '<div id="what-version-2-adds"></div>\n',  # the old "What version 2 adds" anchor, now part of this list
@@ -2290,7 +2317,8 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
     add("## Methods {#methods-data-and-licenses}\n")
     add(f"**Analysis plan.** The plan was committed on {PLAN_COMMIT['date']}, in the project's private "
         f"version-controlled repository (commit {PLAN_COMMIT['hash']}), before any recovery result was computed, and "
-        f"after some figures had been seen while building and checking the parser (listed in the audit trail). The plan "
+        f"after some figures had been seen while building and checking the parser (listed in "
+        f"[`docs/analysis_plan.md`]({DATA_REPO}/blob/v{DATA_VERSION}/docs/analysis_plan.md)). The plan "
         f"file as committed is published in the data repository "
         f"(`docs/analysis_plan_as_committed_{PLAN_COMMIT['hash']}.md`), SHA-256 "
         f"`{PLAN_SHA256}`, so it can be checked against later changes.\n")
@@ -2332,7 +2360,7 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
         "dropping one storm at a time; holding each county's sites served at its peak value; best and worst cases for "
         "censored counties; with and without low-coverage EAGLE-I counties; with and without flagged reports, and "
         "without reports with a serious flag; without the report kept by the state_total_missing rule; and EAGLE-I with "
-        f"a missing record treated as zero. {overlap_sentence()}\n")
+        f"a missing record treated as zero. {overlap_sentence()} {single_report_sentence()}\n")
     add(f"**Intervals.** {BOOTSTRAP_METHODS}\n")
     add(f"**What the FCC's numbers measure.** {FCC_CAVEAT_SENTENCE} So the counts here describe the network, not how "
         f"many people lost service.\n")
@@ -2392,7 +2420,7 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
         f"[`DATASHEET.md`]({DATA_REPO}/blob/v{DATA_VERSION}/DATASHEET.md) in the data repository.\n")
     add(f"**Disclosure.** {DISCLOSURE}\n")
     add("### Audit trail {#audit-trail}\n")  # the heading and its id stay, so links to the audit trail still work
-    add(f"{PLAN_STATEMENT}\n")
+    add(f"{PLAN_STATEMENT} {plan_seen_sentence()}\n")
     add(f"{DECISION_LOG_LINE}\n")
     return "\n".join(L)
 
@@ -2621,17 +2649,18 @@ def front_matter(r: dict, figs: list) -> str:
 
 def reproduce_line() -> str:
     return (f"**Reproduce it.** The inputs, code and outputs are in the data repository "
-            f"[ts2427/when-the-network-goes-dark-data]({DATA_REPO}), archived on Zenodo. Version {DATA_VERSION}, which "
-            f"produced every number on this page, is [doi:{VERSION_DOI}](https://doi.org/{VERSION_DOI}) "
-            f"([files at tag v{DATA_VERSION}]({REPO_URL})); [doi:{CONCEPT_DOI}](https://doi.org/{CONCEPT_DOI}) always "
-            f"resolves to the latest version. `python run_all.py` rebuilds the panel and `results.json` from the archived "
+            f"[ts2427/when-the-network-goes-dark-data]({DATA_REPO}), archived on Zenodo. Version {DATA_VERSION} "
+            f"produced every number on this page ([files at tag v{DATA_VERSION}]({REPO_URL})); cite it as "
+            f"[doi:{CONCEPT_DOI}](https://doi.org/{CONCEPT_DOI}), version {DATA_VERSION} (the concept DOI, which "
+            f"resolves to the latest version).{VERSION_DOI_TOKEN} `python run_all.py` rebuilds the panel and `results.json` from the archived "
             f"inputs, and a test checks the rebuilt files against the published ones byte for byte.\n")
 
 
 def dataset_citations() -> dict:
     who = "Spivey, T. D. (2026)."
     return {"general": f"{who} {DATASET_TITLE} [Data set]. Zenodo. https://doi.org/{CONCEPT_DOI}",
-            "version": f"{who} {DATASET_TITLE} (Version {DATA_VERSION}) [Data set]. Zenodo. https://doi.org/{VERSION_DOI}"}
+            "version": f"{who} {DATASET_TITLE} (Version {DATA_VERSION}) [Data set]. Zenodo. "
+                       f"https://doi.org/{VERSION_DOI or CONCEPT_DOI}"}
 
 
 def dataset_meta(r: dict) -> dict:
@@ -2653,8 +2682,8 @@ def dataset_meta(r: dict) -> dict:
         "temporal_coverage": f"{panel.report_date.min()}/{panel.report_date.max()}",
         "spatial_coverage": sorted(panel.state.unique()),
         "variables": [{"name": n, "description": d, "unit": u} for n, _, d, u, _ in step14.PANEL_FIELDS],
-        "distribution": {k: v for k, v in {"url": ZENODO_FILE["url"], "bytes": ZENODO_FILE["bytes"],
-                                           "format": "application/zip"}.items() if v is not None},
+        **({"distribution": {"url": ZENODO_FILE["url"], "bytes": ZENODO_FILE["bytes"], "format": "application/zip"}}
+           if ZENODO_FILE else {}),
         # the page's own CSV of the panel (DIRS fields), a direct download for dataset search (2026-11-25)
         "panel_csv": {"path": "/static/data/" + PANEL_PUBLIC.name, "bytes": PANEL_PUBLIC.stat().st_size,
                       "format": "text/csv", "name": "County-report panel, DIRS fields only (CSV)"},
@@ -2672,7 +2701,7 @@ The code and data for *When the Network Goes Dark*
 It holds every input (with source, URL, retrieval time and SHA-256), the pipeline, the published panel and
 `results.json`, and a one-command rebuild that is tested against the published files. It is archived on Zenodo:
 
-- Version {DATA_VERSION}, which produced the numbers on the page: https://doi.org/{VERSION_DOI}
+- Version {DATA_VERSION}, which produced the numbers on the page: https://doi.org/{VERSION_DOI or CONCEPT_DOI}
 - All versions (resolves to the latest): https://doi.org/{CONCEPT_DOI}
 
 The earlier snapshot that was here is in this repository's git history.
@@ -2774,26 +2803,12 @@ GUARD_TERMS = ["AI", "artificial intelligence", "assistant", "LLM", "language mo
                "employer", "cable operator", "works for"]
 
 
-def guard_private_terms() -> list:
-    """The employer's name, never written into a committed file: PAGE_GUARD_PRIVATE_TERMS (comma-separated) or the
-    untracked private_notes/page_guard_terms.txt."""
-    env = os.environ.get("PAGE_GUARD_PRIVATE_TERMS", "")
-    if env.strip():
-        return [t.strip() for t in env.split(",") if t.strip()]
-    f = ROOT / "private_notes" / "page_guard_terms.txt"
-    if f.exists():
-        return [ln.strip() for ln in f.read_text(encoding="utf-8").splitlines() if ln.strip() and not ln.startswith("#")]
-    print("WARNING: page guard: no private employer terms set; the employer's name is not checked")
-    return []
-
-
 def guard_page(page: str) -> None:
-    private = guard_private_terms()
+    """The AI and employer terms (the site's page_guard.py also checks provider names in the built HTML)."""
     for no, line in enumerate(page.splitlines(), 1):
-        for t in GUARD_TERMS + private:
+        for t in GUARD_TERMS:
             if re.search(rf"(?<![\w&-]){re.escape(t)}(?![\w&-])", line, re.I):
-                shown = t if t in GUARD_TERMS else "a private term"
-                raise SystemExit(f"page line {no} contains {shown!r}; reword the source")
+                raise SystemExit(f"page line {no} contains {t!r}; reword the source")
 
 
 def main():
