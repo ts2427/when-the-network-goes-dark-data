@@ -778,9 +778,17 @@ def report_counts() -> tuple[list, int, int]:
 
 def report_counts_md() -> list:
     rows, n_sum, n_used = report_counts()
+    val = pd.read_csv(OUTPUT / "validation_dirs.csv", dtype=str, keep_default_na=False)
+    no_head = val[val.stated_pct_out == ""]
     return ["| Step | Reports | Which |", "|---|---|---|", *[f"| {a} | {n} | {w} |" for a, n, w in rows], "",
             f"In `storms.csv`, `n_reports` sums to {n_sum}, not {n_used}: DOC-375778A1 and DOC-375808A1 are shared by "
-            "Ida and Nicholas and counted for both."]
+            "Ida and Nicholas and counted for both.",
+            "",
+            f"Counts used across this repository and the page: {len(val)} reports in scope (validated); {n_used} of "
+            f"them have county rows in the study states (the panel); {len(val) - len(no_head)} print a headline percent "
+            "of sites out (" + ", ".join(f"{x.storm}'s {x.doc_id}" for x in no_head.itertuples())
+            + " prints none), the base of the headline checks; and the per-storm counts sum to "
+            f"{n_sum} (the shared reports above)."]
 
 
 def key_names(text: str) -> str:
@@ -1129,7 +1137,8 @@ def datasheet_md(T: Path) -> None:
         "- **Related work.** " + page_keys(" ".join(f"{c} {d}" for c, d in step11.related_work_items())), "",
         "## Composition", "",
         f"- **Instances.** One row per county per FCC DIRS report: {n0(v('n_county_days'))} county-report rows "
-        f"(`data/analysis/dirs_county_day.csv`) from {v('n_reports_used')} reports for {v('n_storms')} storms, "
+        f"(`data/analysis/dirs_county_day.csv`) from the {v('n_reports_used')} of {v('n_reports_in_scope')} reports "
+        f"in scope that have county rows in the study states, for {v('n_storms')} storms (Report counts, below), "
         f"{n0(v('n_counties'))} counties in ten states, reports dated {v('first_report')} to {v('last_report')}. "
         f"`storms.csv` has one row per storm in scope ({len(storms)}, including any with no usable report).",
         virginia_sentence(ready),

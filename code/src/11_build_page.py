@@ -1169,6 +1169,16 @@ def chapter_blocks(r: dict) -> dict:
         f"{h1['n_reports_used']['value']} reports for {h1['n_storms']['value']} storms: "
         f"{n0(h1['n_county_days']['value'])} county-report rows in {n0(h1['n_counties']['value'])} counties of ten Gulf "
         f"and Southeast states.\n")
+    rc = r["v2_1_1_report_card"]["all_reports"]
+    no_head = pd.read_csv(OUTPUT / "validation_dirs.csv", dtype=str, keep_default_na=False).query("stated_pct_out == ''")
+    if len(no_head) != rc["headline_not_printed"]["count"]:
+        raise ValueError("validation_dirs.csv and the report card disagree on reports with no headline")
+    add(f"Note on counts. The page counts {h1['n_reports_in_scope']['value']} reports in scope. "
+        f"{h1['n_reports_used']['value']} of them have county rows in the study states; "
+        f"{rc['headline_mismatch']['of']} print a headline percent of sites out ("
+        + ", ".join(f"{x.storm}'s {x.doc_id}" for x in no_head.itertuples())
+        + " prints none), the base of the headline checks; and the per-storm table below sums to "
+        f"{h1['n_reports_used']['value'] + shared['n']} because {shared['n']} reports are shared by Ida and Nicholas.\n")
     rows = [(s["storm"], s.get("rule_period") or "–", s["dirs_activation_date"], s.get("n_reports", 0),
              s.get("n_counties", 0), f"{s.get('first_report', '–')} to {s.get('last_report', '–')}" if s.get("in_panel") else "–",
              len(re.findall(r"\(\d{4}-\d\d-\d\d\)", s["excluded_reports"])))

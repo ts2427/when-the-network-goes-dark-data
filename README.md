@@ -25,6 +25,8 @@ A DIRS activation is included when it is for an Atlantic named storm, hurricane 
 
 In `storms.csv`, `n_reports` sums to 176, not 174: DOC-375778A1 and DOC-375808A1 are shared by Ida and Nicholas and counted for both.
 
+Counts used across this repository and the page: 178 reports in scope (validated); 174 of them have county rows in the study states (the panel); 177 print a headline percent of sites out (Nate's DOC-347137A1 prints none), the base of the headline checks; and the per-storm counts sum to 176 (the shared reports above).
+
 Associations, not causes. Each FCC report carries this caveat: "The number of cell site outages in a specific area does not necessarily correspond to the availability of wireless service to consumers in that area." So the counts here describe the network, not how many people lost service.
 
 ## Which licence covers what
