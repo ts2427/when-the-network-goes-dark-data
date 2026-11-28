@@ -1,0 +1,136 @@
+pair,state,county,fips,before_doc_id,before_report_date,before_sites_out,before_damage,before_transport,before_power,after_doc_id,after_report_date,after_sites_out,after_damage,after_transport,after_power
+Laura to Delta,Louisiana,Acadia Parish,22001,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,11.0,5.0,0.0,6.0
+Laura to Delta,Louisiana,Allen Parish,22003,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,18.0,6.0,3.0,9.0
+Laura to Delta,Louisiana,Ascension Parish,22005,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,7.0,1.0,0.0,5.0
+Laura to Delta,Louisiana,Assumption Parish,22007,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,5.0,1.0,1.0,3.0
+Laura to Delta,Louisiana,Avoyelles Parish,22009,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,10.0,4.0,1.0,5.0
+Laura to Delta,Louisiana,Beauregard Parish,22011,DOC-366749A1,2020-09-08,6.0,1.0,3.0,2.0,DOC-367454A1,2020-10-10,17.0,3.0,2.0,11.0
+Laura to Delta,Louisiana,Bienville Parish,22013,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Bossier Parish,22015,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Caddo Parish,22017,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,1.0,1.0,0.0
+Laura to Delta,Louisiana,Calcasieu Parish,22019,DOC-366749A1,2020-09-08,62.0,6.0,28.0,25.0,DOC-367454A1,2020-10-10,83.0,33.0,21.0,29.0
+Laura to Delta,Louisiana,Caldwell Parish,22021,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,1.0,0.0,0.0
+Laura to Delta,Louisiana,Cameron Parish,22023,DOC-366749A1,2020-09-08,6.0,1.0,2.0,3.0,DOC-367454A1,2020-10-10,15.0,6.0,4.0,5.0
+Laura to Delta,Louisiana,Catahoula Parish,22025,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,0.0,1.0,2.0
+Laura to Delta,Louisiana,Claiborne Parish,22027,DOC-366550A1,2020-08-31,1.0,0.0,0.0,1.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Concordia Parish,22029,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,1.0
+Laura to Delta,Louisiana,De Soto Parish,22031,DOC-366712A1,2020-09-04,1.0,1.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,East Baton Rouge Parish,22033,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,34.0,17.0,6.0,11.0
+Laura to Delta,Louisiana,East Carroll Parish,22035,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,East Feliciana Parish,22037,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,1.0
+Laura to Delta,Louisiana,Evangeline Parish,22039,DOC-366712A1,2020-09-04,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,16.0,1.0,8.0,7.0
+Laura to Delta,Louisiana,Franklin Parish,22041,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,1.0,0.0
+Laura to Delta,Louisiana,Grant Parish,22043,DOC-366712A1,2020-09-04,2.0,0.0,2.0,0.0,DOC-367454A1,2020-10-10,7.0,2.0,0.0,5.0
+Laura to Delta,Louisiana,Iberia Parish,22045,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,1.0,0.0,2.0
+Laura to Delta,Louisiana,Iberville Parish,22047,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,4.0,1.0,0.0,3.0
+Laura to Delta,Louisiana,Jackson Parish,22049,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Jefferson Parish,22051,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,2.0,1.0,0.0,1.0
+Laura to Delta,Louisiana,Jefferson Davis Parish,22053,DOC-366712A1,2020-09-04,2.0,0.0,1.0,1.0,DOC-367454A1,2020-10-10,16.0,6.0,4.0,6.0
+Laura to Delta,Louisiana,Lafayette Parish,22055,DOC-366550A1,2020-08-31,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,33.0,12.0,1.0,18.0
+Laura to Delta,Louisiana,Lafourche Parish,22057,DOC-366550A1,2020-08-31,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,LaSalle Parish,22059,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,13.0,4.0,6.0,3.0
+Laura to Delta,Louisiana,Lincoln Parish,22061,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,2.0,0.0,1.0
+Laura to Delta,Louisiana,Livingston Parish,22063,DOC-366550A1,2020-08-31,3.0,0.0,2.0,1.0,DOC-367454A1,2020-10-10,5.0,0.0,1.0,4.0
+Laura to Delta,Louisiana,Madison Parish,22065,DOC-366550A1,2020-08-31,2.0,0.0,1.0,1.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,1.0
+Laura to Delta,Louisiana,Morehouse Parish,22067,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,4.0,1.0,1.0,2.0
+Laura to Delta,Louisiana,Natchitoches Parish,22069,DOC-366712A1,2020-09-04,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,5.0,3.0,0.0,2.0
+Laura to Delta,Louisiana,Orleans Parish,22071,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,2.0,2.0,0.0,0.0
+Laura to Delta,Louisiana,Ouachita Parish,22073,DOC-366712A1,2020-09-04,1.0,0.0,0.0,1.0,DOC-367454A1,2020-10-10,5.0,1.0,1.0,2.0
+Laura to Delta,Louisiana,Plaquemines Parish,22075,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Pointe Coupee Parish,22077,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,7.0,2.0,1.0,4.0
+Laura to Delta,Louisiana,Rapides Parish,22079,DOC-366712A1,2020-09-04,12.0,0.0,8.0,4.0,DOC-367454A1,2020-10-10,28.0,19.0,0.0,9.0
+Laura to Delta,Louisiana,Red River Parish,22081,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,1.0
+Laura to Delta,Louisiana,Richland Parish,22083,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Sabine Parish,22085,DOC-366749A1,2020-09-08,3.0,0.0,3.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,St. Bernard Parish,22087,DOC-366550A1,2020-08-31,9.0,0.0,8.0,1.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,St. Charles Parish,22089,DOC-366550A1,2020-08-31,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,St. Helena Parish,22091,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,1.0,0.0,0.0
+Laura to Delta,Louisiana,St. James Parish,22093,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,St. John the Baptist Parish,22095,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,2.0,2.0,0.0,0.0
+Laura to Delta,Louisiana,St. Landry Parish,22097,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,16.0,5.0,4.0,7.0
+Laura to Delta,Louisiana,St. Martin Parish,22099,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,8.0,4.0,2.0,2.0
+Laura to Delta,Louisiana,St. Mary Parish,22101,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,4.0,3.0,0.0,1.0
+Laura to Delta,Louisiana,St. Tammany Parish,22103,DOC-366550A1,2020-08-31,2.0,0.0,2.0,0.0,DOC-367454A1,2020-10-10,10.0,5.0,2.0,3.0
+Laura to Delta,Louisiana,Tangipahoa Parish,22105,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,5.0,0.0,1.0,4.0
+Laura to Delta,Louisiana,Tensas Parish,22107,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,1.0,2.0,0.0
+Laura to Delta,Louisiana,Terrebonne Parish,22109,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Union Parish,22111,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Vermilion Parish,22113,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,10.0,4.0,0.0,5.0
+Laura to Delta,Louisiana,Vernon Parish,22115,DOC-366749A1,2020-09-08,14.0,0.0,10.0,5.0,DOC-367454A1,2020-10-10,21.0,10.0,0.0,11.0
+Laura to Delta,Louisiana,Washington Parish,22117,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,Webster Parish,22119,DOC-366712A1,2020-09-04,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,West Baton Rouge Parish,22121,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,5.0,2.0,1.0,2.0
+Laura to Delta,Louisiana,West Carroll Parish,22123,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Louisiana,West Feliciana Parish,22125,DOC-366550A1,2020-08-31,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,5.0,0.0,0.0,5.0
+Laura to Delta,Louisiana,Winn Parish,22127,DOC-366712A1,2020-09-04,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,2.0,0.0,1.0
+Laura to Delta,Mississippi,Adams County,28001,DOC-366519A1,2020-08-28,1.0,0.0,0.0,1.0,DOC-367454A1,2020-10-10,10.0,3.0,1.0,5.0
+Laura to Delta,Mississippi,Amite County,28005,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,7.0,0.0,1.0,6.0
+Laura to Delta,Mississippi,Claiborne County,28021,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,5.0,1.0,2.0,2.0
+Laura to Delta,Mississippi,Copiah County,28029,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,2.0,0.0,1.0,1.0
+Laura to Delta,Mississippi,Franklin County,28037,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,9.0,4.0,1.0,2.0
+Laura to Delta,Mississippi,Hancock County,28045,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,1.0,0.0,0.0
+Laura to Delta,Mississippi,Harrison County,28047,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,1.0,0.0
+Laura to Delta,Mississippi,Hinds County,28049,DOC-366519A1,2020-08-28,1.0,0.0,0.0,1.0,DOC-367454A1,2020-10-10,4.0,0.0,1.0,3.0
+Laura to Delta,Mississippi,Issaquena County,28055,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Jackson County,28059,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Jefferson County,28063,DOC-366519A1,2020-08-28,1.0,0.0,0.0,1.0,DOC-367454A1,2020-10-10,5.0,0.0,0.0,5.0
+Laura to Delta,Mississippi,Jefferson Davis County,28065,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Lamar County,28073,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Lawrence County,28077,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Lincoln County,28085,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,4.0,1.0,0.0,2.0
+Laura to Delta,Mississippi,Marion County,28091,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Pearl River County,28109,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Pike County,28113,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,4.0,1.0,0.0,2.0
+Laura to Delta,Mississippi,Sharkey County,28125,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,2.0,0.0,1.0,1.0
+Laura to Delta,Mississippi,Simpson County,28127,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,3.0,0.0,0.0,3.0
+Laura to Delta,Mississippi,Stone County,28131,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Walthall County,28147,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Mississippi,Warren County,28149,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,1.0
+Laura to Delta,Mississippi,Wilkinson County,28157,DOC-366519A1,2020-08-28,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,4.0,0.0,0.0,3.0
+Laura to Delta,Texas,Brazoria County,48039,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,Chambers County,48071,DOC-366526A1,2020-08-30,2.0,0.0,2.0,0.0,DOC-367454A1,2020-10-10,5.0,3.0,1.0,1.0
+Laura to Delta,Texas,Galveston County,48167,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,8.0,3.0,3.0,2.0
+Laura to Delta,Texas,Hardin County,48199,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,14.0,3.0,6.0,5.0
+Laura to Delta,Texas,Harris County,48201,DOC-366526A1,2020-08-30,6.0,2.0,0.0,3.0,DOC-367454A1,2020-10-10,21.0,9.0,6.0,6.0
+Laura to Delta,Texas,Jasper County,48241,DOC-366670A1,2020-09-03,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,6.0,1.0,1.0,4.0
+Laura to Delta,Texas,Jefferson County,48245,DOC-366526A1,2020-08-30,12.0,1.0,1.0,9.0,DOC-367454A1,2020-10-10,50.0,19.0,7.0,24.0
+Laura to Delta,Texas,Liberty County,48291,DOC-366526A1,2020-08-30,1.0,0.0,1.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,Montgomery County,48339,DOC-366526A1,2020-08-30,5.0,0.0,3.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,1.0,0.0
+Laura to Delta,Texas,Nacogdoches County,48347,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,Newton County,48351,DOC-366670A1,2020-09-03,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,16.0,1.0,3.0,12.0
+Laura to Delta,Texas,Orange County,48361,DOC-366670A1,2020-09-03,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,22.0,7.0,0.0,13.0
+Laura to Delta,Texas,Polk County,48373,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,Sabine County,48403,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,1.0,0.0,0.0,1.0
+Laura to Delta,Texas,San Augustine County,48405,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,San Jacinto County,48407,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,Shelby County,48419,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Laura to Delta,Texas,Tyler County,48457,DOC-366526A1,2020-08-30,0.0,0.0,0.0,0.0,DOC-367454A1,2020-10-10,0.0,0.0,0.0,0.0
+Sally to Zeta,Alabama,Baldwin County,01003,DOC-367032A1,2020-09-21,15.0,2.0,8.0,5.0,DOC-367859A1,2020-10-29,53.0,17.0,8.0,28.0
+Sally to Zeta,Alabama,Butler County,01013,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,5.0,1.0,1.0,3.0
+Sally to Zeta,Alabama,Clarke County,01025,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,17.0,1.0,5.0,10.0
+Sally to Zeta,Alabama,Conecuh County,01035,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,6.0,2.0,3.0,1.0
+Sally to Zeta,Alabama,Covington County,01039,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,0.0,0.0,0.0,0.0
+Sally to Zeta,Alabama,Escambia County,01053,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,5.0,1.0,2.0,2.0
+Sally to Zeta,Alabama,Mobile County,01097,DOC-367032A1,2020-09-21,3.0,1.0,1.0,1.0,DOC-367859A1,2020-10-29,70.0,19.0,11.0,39.0
+Sally to Zeta,Alabama,Monroe County,01099,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,5.0,1.0,2.0,2.0
+Sally to Zeta,Alabama,Washington County,01129,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,3.0,0.0,1.0,2.0
+Sally to Zeta,Florida,Escambia County,12033,DOC-367032A1,2020-09-21,1.0,0.0,0.0,1.0,DOC-367859A1,2020-10-29,17.0,1.0,9.0,6.0
+Sally to Zeta,Florida,Santa Rosa County,12113,DOC-367032A1,2020-09-21,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,4.0,0.0,2.0,2.0
+Sally to Zeta,Louisiana,Jefferson Parish,22051,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,126.0,20.0,12.0,90.0
+Sally to Zeta,Louisiana,Orleans Parish,22071,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,78.0,14.0,8.0,49.0
+Sally to Zeta,Louisiana,Plaquemines Parish,22075,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,30.0,4.0,6.0,20.0
+Sally to Zeta,Louisiana,St. Bernard Parish,22087,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,16.0,5.0,0.0,11.0
+Sally to Zeta,Louisiana,St. Charles Parish,22089,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,10.0,2.0,0.0,7.0
+Sally to Zeta,Louisiana,St. John the Baptist Parish,22095,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,2.0,0.0,0.0,2.0
+Sally to Zeta,Louisiana,St. Tammany Parish,22103,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,79.0,22.0,5.0,50.0
+Sally to Zeta,Louisiana,Tangipahoa Parish,22105,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,3.0,3.0,0.0,0.0
+Sally to Zeta,Louisiana,Washington Parish,22117,DOC-366946A1,2020-09-16,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,1.0,0.0,0.0,1.0
+Sally to Zeta,Mississippi,George County,28039,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,7.0,0.0,0.0,5.0
+Sally to Zeta,Mississippi,Hancock County,28045,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,18.0,6.0,0.0,11.0
+Sally to Zeta,Mississippi,Harrison County,28047,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,56.0,17.0,5.0,34.0
+Sally to Zeta,Mississippi,Jackson County,28059,DOC-366977A1,2020-09-17,2.0,0.0,2.0,0.0,DOC-367859A1,2020-10-29,21.0,3.0,6.0,12.0
+Sally to Zeta,Mississippi,Lamar County,28073,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,2.0,0.0,1.0,1.0
+Sally to Zeta,Mississippi,Marion County,28091,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,0.0,0.0,0.0,0.0
+Sally to Zeta,Mississippi,Pearl River County,28109,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,5.0,2.0,0.0,2.0
+Sally to Zeta,Mississippi,Stone County,28131,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,3.0,1.0,1.0,1.0
+Sally to Zeta,Mississippi,Walthall County,28147,DOC-366977A1,2020-09-17,0.0,0.0,0.0,0.0,DOC-367859A1,2020-10-29,2.0,0.0,0.0,2.0

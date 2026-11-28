@@ -496,6 +496,9 @@ def copy_docs(T: Path) -> None:
         copy(ROOT / "docs" / name, T / "docs" / name)
     # Part A (2026-11-28): the citations log, at the path Tim gave (data/raw/ is ignored in the private project)
     copy(ROOT / "data" / "raw" / "why_citations_2026-11-28.csv", T / "data" / "raw" / "why_citations_2026-11-28.csv")
+    # Part B (2026-11-28): the Delta/Zeta cause-quality check, new files only (tools/cause_quality_check.py)
+    for f in sorted((ROOT / "data" / "derived").glob("*.csv")):
+        copy(f, T / "data" / "derived" / f.name)
     copy(ROOT / "examples" / "quickstart.ipynb", T / "examples" / "quickstart.ipynb")
     copy(ROOT / "ruff.toml", T / "ruff.toml")
 
@@ -1091,6 +1094,7 @@ def datasheet_md(T: Path) -> None:
     nc = r["chapter_5"]["headlines"]["not_collected"]
     nc_years = sorted({storms.set_index("storm_key").dirs_activation_date[x["storm_key"]][:4] for x in nc})
     first_cause_year = min(storms.dirs_activation_date[~storms.storm_key.isin([x["storm_key"] for x in nc])].str[:4])
+    first_cause_storm = min(r["chapter_5"]["storms"], key=lambda s: s["storm_key"][4:8] + s["storm_key"])["storm"]
     cov = ready.eaglei_coverage_flag.value_counts()
     cov_unknown_years = sorted(ready[ready.eaglei_coverage_flag == "coverage_unknown"].report_date.dt.year.unique())
     no_release = sorted(ready[ready.eaglei_coverage_flag == "no_eaglei_release"].storm.unique())
@@ -1234,6 +1238,10 @@ def datasheet_md(T: Path) -> None:
         f"covered share below 0.75), {n0(cov.get('coverage_unknown', 0))} no published coverage (reports in "
         f"{', '.join(str(y) for y in cov_unknown_years)}), and {n0(cov.get('no_eaglei_release', 0))} no EAGLE-I release "
         f"yet ({_and_list(no_release)}).",
+        "- " + why_layer().cause_field_limitations(r, first_cause_storm, first_cause_year,
+                                                    r["chapter_5"]["fcc_multiple_causes_note_text"]).strip(),
+        "- " + why_layer().cause_sensitivity_line(r).strip().replace("**Sensitivity.** Without Delta and Zeta",
+                                                                    "**Cause shares without Delta and Zeta.** Without them"),
         f"- **The county bootstrap.** {key_names(BOOTSTRAP_NOTE)} (Chapters are named by their `results.json` keys; "
         "the README maps them to the page's chapters.)",
         f"- **Flags.** Most reports carry at least one flag, most of them benign; `clean_rows(level=\"strict\")` keeps "
@@ -1936,6 +1944,10 @@ RUN_ORDER = [
     ("15b_external_michael_olukola.py", "", "v3.2.0: external checks against the FCC's Michael report and "
                                             "Olukola et al. (2026)"),
 ]
+
+
+def why_layer():
+    return importlib.import_module("why_layer")
 
 
 def step11_mod():

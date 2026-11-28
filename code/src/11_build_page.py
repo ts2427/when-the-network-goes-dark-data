@@ -1301,6 +1301,7 @@ def chapter_blocks(r: dict) -> dict:
         f"counts once for every report in which it is out). {f1(p['unattributed']['value'])}% have no cause given, and "
         f"causes exceed sites out by {f1(p['overattributed']['value'])}%, consistent with some sites counted under more "
         f"than one cause.\n")
+    add(why_text.cause_sensitivity_line(r))
     add("**Exhibit.**\n\n[figure:fig-causes]\n")
     crow = [(s["storm"], *(f1(s["pooled_over_reports"][k]["value"]) for k in ("power", "transport", "damage", "unattributed",
                                                                             "overattributed")))
@@ -2053,7 +2054,10 @@ def page_body(r: dict, mdata: dict, lookup: dict, methods: str) -> str:
     L += takeaways_section(r)
     L.append(lookup_section(lookup))
     cut = methods.index("### Audit trail")
-    L.append(methods[:cut])
+    c5 = r["chapter_5"]
+    first = min(c5["storms"], key=lambda s: s["storm_key"][4:8] + s["storm_key"])
+    L.append(methods[:cut].rstrip("\n") + "\n\n" + why_text.cause_field_limitations(
+        r, first["storm"], int(first["storm_key"][4:8]), c5["fcc_multiple_causes_note_text"]) + "\n")
     reader = renumber("\n".join(L) + "\n" + MARK + "\n" + tail_sections())  # the dated logs keep their numbers
     head, tail = reader.split(MARK)
     i = head.index("## Methods {#methods-data-and-licenses}")  # collapsed after renumbering (it reads the bold leads)
