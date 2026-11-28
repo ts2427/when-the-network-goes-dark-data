@@ -27,7 +27,8 @@ def f1(x, d=1):
 
 
 def box(text: str) -> str:
-    return f'<aside class="why-box" aria-label="Why this happens" markdown="1">\n\n**Why this happens.** {text}\n\n</aside>\n'
+    # a plain block, not <aside>: six asides with one label are six landmarks with the same name (axe landmark-unique)
+    return f'<div class="why-box" markdown="1">\n\n**Why this happens.** {text}\n\n</div>\n'
 
 
 # ---- references (APA 7), in the order first cited; every entry opened on 2026-11-28 ----
