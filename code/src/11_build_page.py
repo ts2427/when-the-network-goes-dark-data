@@ -811,8 +811,8 @@ RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or officia
      "A brief for Congress on Helene's restoration; not a dataset."),
     ("Federal Communications Commission. (2021). *Resilient networks* (Notice of proposed rulemaking, FCC 21-99). "
      "https://docs.fcc.gov/public/attachments/FCC-21-99A1.pdf; Federal Communications Commission. (2024). *Resilient "
-     "networks* (Second report and order, FCC 24-5), in force February 20, 2025 (Federal Register 2025-00495, 90 FR "
-     "6839); Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34). "
+     "networks* (Second report and order, FCC 24-5), effective April 11, 2024 (Federal Register 2024-07402), with "
+     "compliance required from February 20, 2025 (DA 25-74; Federal Register 2025-00495, 90 FR 6839); Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34). "
      "Federal Register 2026-13155, 91 FR 39516.",
      "The rules behind the reports; chapter 12 describes the periods they define."),
 ]

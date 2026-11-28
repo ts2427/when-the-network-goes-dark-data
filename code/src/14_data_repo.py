@@ -936,7 +936,9 @@ def codebook_report_notes() -> list:
         names = sorted(first[first.rule_period_label == label].storm)
         L.append(f"| {PERIOD_DISPLAY.get(label, label)} | {a} | {b if b < '2099' else 'open'} | "
                  f"{', '.join(names) or 'none in scope'} |")
-    L += ["", "- **Mandatory DIRS (FCC 24-5).** The Federal Register notice 2025-00495 (90 FR 6839) was published on "
+    L += ["", "- **Mandatory DIRS (FCC 24-5).** The rule itself took effect April 11, 2024 (Federal Register "
+          "2024-07402), with compliance deferred; the order allowed compliance no earlier than November 30, 2024. The "
+          "Federal Register notice 2025-00495 (90 FR 6839) was published on "
           "January 21, 2025 and reads: \"Effective February 20, 2025. Compliance with 47 CFR 4.18 ... is required as of "
           "February 20, 2025.\" No storm in scope has a DIRS activation in that period.",
           "- **FCC 26-34.** 47 CFR 4.18 is the mandatory DIRS reporting rule itself. The Federal Register publication "
@@ -1163,6 +1165,7 @@ def datasheet_md(T: Path) -> None:
         # the page's own wording about the committed plan (no stronger claim), Tim's instruction, 2026-11-25
         f"- **Analysis plan.** {step11.PLAN_SENTENCE} It is not blind to some figures, which the plan lists. Every "
         "deviation from it is in `DEVIATIONS.md`.", "",
+        *REGIME_TIMELINE, "",
         "## Preprocessing and cleaning", "",
         "- Each report is parsed from its text file or, when that is incomplete, its PDF; county rows must sum to "
         "the report's printed state and overall totals, or the report is flagged or excluded with its reason. Every "
@@ -1242,6 +1245,7 @@ def datasheet_md(T: Path) -> None:
                                                     r["chapter_5"]["fcc_multiple_causes_note_text"]).strip(),
         "- " + why_layer().cause_sensitivity_line(r).strip().replace("**Sensitivity.** Without Delta and Zeta",
                                                                     "**Cause shares without Delta and Zeta.** Without them"),
+        *part_c_limitations(ready),
         f"- **The county bootstrap.** {key_names(BOOTSTRAP_NOTE)} (Chapters are named by their `results.json` keys; "
         "the README maps them to the page's chapters.)",
         f"- **Flags.** Most reports carry at least one flag, most of them benign; `clean_rows(level=\"strict\")` keeps "
@@ -1944,6 +1948,68 @@ RUN_ORDER = [
     ("15b_external_michael_olukola.py", "", "v3.2.0: external checks against the FCC's Michael report and "
                                             "Olukola et al. (2026)"),
 ]
+
+
+# Part C (Tim's prompt, 2026-11-28): every sentence below is worded as the primary source supports; the sources and
+# quotes are in data/raw/why_citations_2026-11-28.csv (claims C01 to C11)
+REGIME_TIMELINE = [
+    "- **Reporting regime timeline.** Before mandatory reporting, the FCC wrote that \"while the nation's large "
+    "providers typically elect to voluntarily report in DIRS, smaller providers often do not\" (FCC 24-5, para. 9); "
+    "the public reports of those years say their data were \"provided by the signatories to the Wireless Network "
+    "Resiliency Framework Cooperative Agreement\" (for example Delta's report of October 10, 2020).",
+    "- **FCC 24-5 (adopted January 25, 2024).** The Federal Register notice (2024-07402) reads: \"This rule is "
+    "effective April 11, 2024. Compliance with 47 CFR 4.18 will not be required until the FCC has published a "
+    "document in the Federal Register announcing the compliance date.\" The order set compliance at \"the later "
+    "of\" 30 days after a Public Notice that OMB had completed its review, or November 30, 2024 (para. 36), and "
+    "calls November 30, 2024 \"the effective date for mandated DIRS reporting\" (footnote 86): the earliest possible "
+    "date, not the date reporting became mandatory.",
+    "- **Compliance date: February 20, 2025.** OMB approved the information collection on December 5, 2024; DA 25-74 "
+    "(January 21, 2025) \"announces February 20, 2025 as the effective date for\" providers \"to comply with new "
+    "Disaster Information Reporting System (DIRS) requirements\", and the FCC's compliance guide (DA 25-255, "
+    "March 24, 2025) says the rules \"became effective on February 20, 2025\". This dataset's rule periods use "
+    "February 20, 2025.",
+    "- **FCC 26-34 (adopted May 20, 2026).** The Federal Register notice (2026-13155) reads: \"Effective June 30, "
+    "2026, except for amendatory instruction 3 (47 CFR 4.18), which is delayed indefinitely.\" From June 30, 2026: no "
+    "DIRS final report (para. 26) and no DIRS reporting by providers that do not own or operate facilities in the "
+    "activation area (para. 27), both effective on publication (para. 41). Pending: the revised list of what each "
+    "provider reports and new paragraph (c) for public safety networks (amendatory instruction 3), which takes effect "
+    "only after Paperwork Reduction Act review and a Public Notice, not earlier than 30 days after OMB completes its "
+    "review or November 30, 2026 (para. 52).",
+]
+
+
+def part_c_limitations(ready) -> list:
+    """The datasheet's added limitations; the as-of times are computed from the panel."""
+    rep = ready.drop_duplicates("doc_id")
+    et = pd.to_datetime(rep.as_of_utc, utc=True).dt.tz_convert("America/New_York")
+    by_year = (pd.DataFrame({"year": rep.report_date.dt.year, "hm": et.dt.strftime("%H:%M")})
+               .groupby("year").hm.agg(lambda s: ", ".join(f"{k} ({v})" for k, v in s.value_counts().items())))
+    times = "; ".join(f"{y}: {v}" for y, v in by_year.items())
+    return [
+        "- **Possible structural breaks in sites served.** Reporting was voluntary through the 2024 season and "
+        "mandatory from February 20, 2025, and from June 30, 2026 providers without their own facilities no longer "
+        "report (above). Treat the step from 2024 to 2026 storms (no storm in scope falls between) as a possible break "
+        "in who reports and so in sites served.",
+        "- **Unbalanced county panels.** The reporting area expands and narrows during an activation, so a storm's "
+        "counties and its sites served change from report to report (Changing denominators, above).",
+        f"- **\"As of\" times differ across years.** Report as-of times, Eastern, with report counts: {times}.",
+        "- **Portable cells are not counted.** The FCC's Hurricane Michael report says DIRS \"does not account for the "
+        "supplemental coverage and capacity that providers bring in before and after the storm using deployable "
+        "assets\" such as cells on wheels (footnote 20).",
+        "- **Reports end at DIRS deactivation.** Providers' DIRS filings are \"presumptively confidential\" (DA "
+        "25-255); the final report, due within 24 hours of deactivation, was never public and was eliminated from "
+        "June 30, 2026 (FCC 26-34, para. 26).",
+        "- **Customers and sites.** EAGLE-I counts electricity customers (meters) and DIRS counts cell sites, so the two "
+        "are compared as shares, never as counts; EAGLE-I's covered share varies by state and year (EAGLE-I coverage "
+        "gaps, above).",
+        "- **County level only.** The data are county aggregates (ecological): they do not show which sites failed or "
+        "who lost service.",
+        "- **Licences of other measurement data.** Ookla's open data are licensed \"Creative Commons "
+        "Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)\" (its README and its AWS registry "
+        "entry, read 2026-11-28), which cannot be merged into this CC BY 4.0 release. OpenCelliD's licence was not "
+        "read (its site's robots.txt disallows automated access; pending manual download); it should be checked before "
+        "any use. Any future use of either stays a separately licensed layer.",
+    ]
 
 
 def why_layer():

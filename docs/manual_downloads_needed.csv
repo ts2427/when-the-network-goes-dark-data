@@ -29,3 +29,4 @@ matthew-2016-reports,https://www.fcc.gov/matthew (lists the reports; PDFs on tra
 pnasnexus-pgad295,https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnexus/pgad295/7286530,"Ganz et al. (2023), full article; refused HTTP 403 on 2026-11-28; the abstract in the DOI record is used",A
 s44212-024-00051-x,https://link.springer.com/10.1007/s44212-024-00051-x,"Gupta et al. (2024), full article; disallowed by robots.txt on 2026-11-28, not requested; the abstract in the DOI record is used",A
 su11020516,https://www.mdpi.com/2071-1050/11/2/516,"Mitsova et al. (2019), full article; challenge page on 2026-11-28; the abstract in the DOI record is used",A
+opencellid-licence,https://opencellid.org/,"OpenCelliD licence (the datasheet licence note); robots.txt disallows automated access, not requested on 2026-11-28",C
