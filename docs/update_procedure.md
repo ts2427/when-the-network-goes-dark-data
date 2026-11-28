@@ -97,5 +97,11 @@ Power outages come from ORNL/DOE EAGLE-I, released yearly. The 2026 file is expe
    `src/11_build_page.py`, add the new DOI to `CITATION.cff`'s identifiers through `src/14_data_repo.py`, rebuild
    the page and the site, check the How to cite box and the Dataset JSON-LD (validator.schema.org), and push.
    Links that point to the files behind the page use the new tag.
+6. **Links to files new in this version.** When 4.0.0 is minted: update the page's DOI and file links from 3.2.1 to
+   4.0.0 (`DATA_VERSION`, `CONTEXT_VERSION`, `VERSION_DOI` and `ZENODO_FILE` in `src/11_build_page.py`), and turn the
+   plain file paths of files that exist only from 4.0.0 on into links at the new tag: chapter 7's
+   `docs/sensitivity_single_report_counties.csv`, and every other plain `docs/` or `data/` path added in 4.0.0 (Tim's
+   instruction, 2026-11-28). Then rebuild, run `tools/check_release_data.py` in the site against the tag, and check
+   that every link on the page resolves.
 
 First done for version 2.0.0 (record 24477811; resource type set to Dataset by the author on 2026-11-23).

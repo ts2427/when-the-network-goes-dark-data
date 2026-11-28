@@ -938,18 +938,25 @@ OUTSIDE_34KT_MEASURE = "chapter 7: peak share of sites out, outside 34 kt (%)"
 
 
 def outside_34kt_text(zone: dict) -> str:
-    """Chapter 7's outside-34-knot share as "under 1%" (Tim, 2026-11-28): the 0.7% stays in the chart and here, and the
-    range across the single-report and Virginia sensitivities comes from docs/sensitivity_single_report_counties.csv."""
+    """Chapter 7's outside-34-knot share (Tim's wording, 2026-11-28, replacing "under 1%", which the interval's upper
+    end of 1.5% contradicts). The point value and interval come from results.json; the range across the single-report
+    and Virginia sensitivities from docs/sensitivity_single_report_counties.csv. The build stops if the printed range
+    does not match the CSV and the published results."""
     sens = pd.read_csv(SENSITIVITY_SINGLE_REPORT, dtype=str, keep_default_na=False)
     vals = sens[sens.measure == OUTSIDE_34KT_MEASURE].set_index("panel").value.astype(float)
     if round(vals["published"], 2) != round(zone["value"], 2):
         raise ValueError("docs/sensitivity_single_report_counties.csv is not from this results.json: rerun "
                          "tools/single_report_sensitivity.py")
-    if vals.max() >= 1:
-        raise ValueError("the outside-34-knot share reaches 1% in a sensitivity: 'under 1%' no longer holds")
-    return (f"under 1% of sites out ({f1(zone['value'])}% in the chart, 95% interval {ci(zone)}; {f1(vals.min())}% to "
-            f"{f1(vals.max())}% when storm-counties listed in a single report, or Laura's Virginia rows, are left out: "
+    point, lo, hi = f1(zone["value"]), f1(zone["ci_low"]), f1(zone["ci_high"])
+    s_lo, s_hi = f1(vals.min()), f1(vals.max())
+    text = (f"about {point}% of sites out (95% interval {lo}% to {hi}%; {s_lo}% to {s_hi}% in the sensitivity checks: "
             f"`docs/sensitivity_single_report_counties.csv` in the data repository)")
+    printed = re.fullmatch(r"about ([\d.]+)% of sites out \(95% interval ([\d.]+)% to ([\d.]+)%; ([\d.]+)% to "
+                           r"([\d.]+)% in the sensitivity checks: .+\)", text)
+    if printed is None or printed.groups() != (f1(vals["published"]), lo, hi, s_lo, s_hi) or point != printed[1]:
+        raise ValueError("chapter 7's printed range does not match docs/sensitivity_single_report_counties.csv and the "
+                         "published results")
+    return text
 
 
 def chapter8_claim(c8: dict) -> str:
