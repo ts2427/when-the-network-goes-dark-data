@@ -86,8 +86,11 @@ FCC_2026_FACT = ("Federal Communications Commission. (2026, April 29). *Disaster
 BENTON = ("Andrews, J. R. (2026, July 7). Which communities go dark in a storm? *Digital Beat*. Benton Institute for "
           "Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm")
 
+CTIA_2008 = ("CTIA—The Wireless Association v. Federal Communications Commission, 530 F.3d 984 (D.C. Cir. 2008). "
+             "https://media.cadc.uscourts.gov/opinions/docs/2008/07/07-1475-1126058.pdf")
+
 REFERENCES = [FCC_2007, KWASINSKI, FCC_2025, NYC_2013, FCC_2019, TX_RULE, FL_RULES, GANZ, COLEMAN, MITSOVA_2018, GUPTA,
-              MITSOVA_2019, FCC_2021, CAL_ADVOCATES, CPUC_OIR, NHC_DELTA, FCC_2025B, FCC_2026_FACT, BENTON]
+              MITSOVA_2019, FCC_2021, CTIA_2008, CAL_ADVOCATES, CPUC_OIR, NHC_DELTA, FCC_2025B, FCC_2026_FACT, BENTON]
 
 
 # ---- the seven boxes ----
@@ -180,11 +183,15 @@ BACKUP_HEADING = "### Why backup-power mandates stalled {#why-backup-power-manda
 def backup_section(r: dict) -> list:
     text = (
         "**What the record shows.** After Hurricane Katrina the FCC adopted a rule in 2007 requiring backup power, "
-        "\"eight hours for cell sites\"; the wireless industry asked the FCC to reconsider and challenged the rule in "
-        "court (an industry position: CTIA's petition, cited in FCC, 2021; *CTIA v. FCC*, 530 F.3d 984, D.C. Cir. 2008). "
-        "The Office of Management and Budget \"rejected the proposed information collection that was a prerequisite to "
-        "the rules taking effect\", the court vacated the rules, and the FCC \"ultimately deleted its backup power "
-        "requirements in 2011\" (FCC, 2021). California adopted a 72-hour backup-power requirement for wireless sites in "
+        "\"eight hours for cell sites\"; the wireless industry asked the FCC to reconsider and petitioned for review in "
+        "court (an industry position: CTIA's petition, cited in FCC, 2021). In July 2008 the D.C. Circuit did not rule "
+        "on the merits: because none of the rule's requirements took effect until the Office of Management and Budget "
+        "approved its information collections, it held that \"the case is unripe\" and would \"hold it in abeyance "
+        "pending OMB's decision\" (*CTIA v. FCC*, 530 F.3d 984, D.C. Cir. 2008). OMB then \"rejected the proposed "
+        "information collection that was a prerequisite to the rules taking effect\"; in the FCC's words, the "
+        "Commission \"stated its intent to revise the backup power requirements, and the D.C. Circuit Court dismissed "
+        "the petitions for review as moot and vacated the challenged rules\", and it \"ultimately deleted its backup "
+        "power requirements in 2011\" (FCC, 2021). California adopted a 72-hour backup-power requirement for wireless sites in "
         "its Tier 2 and Tier 3 High Fire-Threat Districts in 2020 (Decision 20-07-011, as described in Public Advocates "
         "Office, 2022); in 2022 the CPUC's Public "
         "Advocates Office reported that the three largest wireless providers had not met it by the July 16, 2021 "
