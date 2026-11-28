@@ -72,9 +72,9 @@ FCC_2021 = ("Federal Communications Commission. (2021). *Resilient networks* (No
 CAL_ADVOCATES = ("Public Advocates Office, California Public Utilities Commission. (2022, April 1). *Opening comments of "
                  "the Public Advocates Office on Administrative Law Judge's ruling requesting comment on closing "
                  "Rulemaking 18-03-011*. https://docs.cpuc.ca.gov/PublishedDocs/Efile/G000/M465/K594/465594846.PDF")
-CPUC_OIR = ("California Public Utilities Commission. (n.d.). *Order instituting rulemaking to update communications "
-            "emergency preparedness and network resiliency program* (Proposed decision, Agenda ID #23560; PDF dated "
-            "July 9, 2025). https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M572/K728/572728699.PDF")
+CPUC_OIR = ("California Public Utilities Commission. (2025). *Order instituting rulemaking to update communications "
+            "emergency preparedness and network resiliency program* (R.25-07-014; issued August 1, 2025). "
+            "https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M575/K209/575209768.PDF")
 NHC_DELTA = ("Cangialosi, J. P., & Berg, R. (2021). *Hurricane Delta (AL262020)* (Tropical cyclone report). National "
              "Hurricane Center. https://www.nhc.noaa.gov/data/tcr/AL262020_Delta.pdf")
 FCC_2025B = ("Federal Communications Commission. (2025b). *Resilient networks* (Third further notice of proposed "
@@ -86,11 +86,28 @@ FCC_2026_FACT = ("Federal Communications Commission. (2026, April 29). *Disaster
 BENTON = ("Andrews, J. R. (2026, July 7). Which communities go dark in a storm? *Digital Beat*. Benton Institute for "
           "Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm")
 
+# 2026-11-28 (review, domain expert): checked against their DOI metadata and the publishers' abstracts (R3 to R17 in
+# manifest/downloads.csv). Coleman, Esmalian & Mostafavi (2020) was dropped: no abstract could be read (publisher 403).
+BRUNEAU = ("Bruneau, M., Chang, S. E., Eguchi, R. T., Lee, G. C., O'Rourke, T. D., Reinhorn, A. M., Shinozuka, M., "
+           "Tierney, K., Wallace, W. A., & von Winterfeldt, D. (2003). A framework to quantitatively assess and enhance "
+           "the seismic resilience of communities. *Earthquake Spectra, 19*(4), 733–752. https://doi.org/10.1193/1.1623497")
+REED = ("Reed, D. A., Kapur, K. C., & Christie, R. D. (2009). Methodology for assessing the resilience of networked "
+        "infrastructure. *IEEE Systems Journal, 3*(2), 174–180. https://doi.org/10.1109/JSYST.2009.2017396")
+KRISHNAMURTHY = ("Krishnamurthy, V., & Kwasinski, A. (2014). Empirically validated availability model of information and "
+                 "communication technologies facilities under hurricane conditions. In *2014 IEEE 36th International "
+                 "Telecommunications Energy Conference (INTELEC)* (pp. 1–8). IEEE. "
+                 "https://doi.org/10.1109/INTLEC.2014.6972189")
+KWASINSKI_2011 = ("Kwasinski, A. (2011). Effects of notable natural disasters from 2005 to 2011 on telecommunications "
+                  "infrastructure: Lessons from on-site damage assessments. In *2011 IEEE 33rd International "
+                  "Telecommunications Energy Conference (INTELEC)* (pp. 1–9). IEEE. "
+                  "https://doi.org/10.1109/INTLEC.2011.6099777")
+
 CTIA_2008 = ("CTIA—The Wireless Association v. Federal Communications Commission, 530 F.3d 984 (D.C. Cir. 2008). "
              "https://media.cadc.uscourts.gov/opinions/docs/2008/07/07-1475-1126058.pdf")
 
-REFERENCES = [FCC_2007, KWASINSKI, FCC_2025, NYC_2013, FCC_2019, TX_RULE, FL_RULES, GANZ, COLEMAN, MITSOVA_2018, GUPTA,
-              MITSOVA_2019, FCC_2021, CTIA_2008, CAL_ADVOCATES, CPUC_OIR, NHC_DELTA, FCC_2025B, FCC_2026_FACT, BENTON]
+REFERENCES = [FCC_2007, KWASINSKI, FCC_2025, NYC_2013, FCC_2019, BRUNEAU, REED, KRISHNAMURTHY, KWASINSKI_2011,
+              TX_RULE, FL_RULES, GANZ, COLEMAN, MITSOVA_2018, GUPTA, MITSOVA_2019, FCC_2021, CTIA_2008, CAL_ADVOCATES,
+              CPUC_OIR, NHC_DELTA, FCC_2025B, FCC_2026_FACT, BENTON]
 
 
 # ---- the seven boxes ----
@@ -105,8 +122,11 @@ def causes_box(r: dict) -> str:
         "the main cause of outage was \"lack of power due to fuel supply disruptions, flooding and security issues\" "
         "(Kwasinski et al., 2009). Most cell sites have batteries that \"can power the cell sites for four to eight "
         "hours\", and the use of fixed generators \"varies by company and by site\" (FCC, 2025a; on batteries, also City "
-        "of New York, 2013), so a grid outage that lasts longer can take a standing site off the air. This dataset "
-        "cannot show what happened at any one site.")
+        "of New York, 2013), so a grid outage that lasts longer can take a standing site off the air. The mix can "
+        "differ by terrain: for Helene, Olukola et al. (2026) find power dominant when pooled but transport ahead of "
+        "power in mountainous North Carolina (52.2% against 47.3%, an ordering they report is not robust to how "
+        "unattributed outages are allocated) and in Tennessee (69.9%), where \"fibre follows a small number of valley "
+        "routes\". This dataset cannot show what happened at any one site.")
 
 
 def power_box(r: dict) -> str:
@@ -115,10 +135,11 @@ def power_box(r: dict) -> str:
     more = "more often than" if cell > power else ("as often as" if cell == power else "less often than")
     return box(
         "This data shows cell outages moving with power outages within a storm, and, where the order could be "
-        f"determined, cell outages falling below 5% first {more} power outages ({cell} counties against {power}). "
-        "Published evidence offers a reason: after Hurricane Michael the FCC found that sites out for lost power \"were "
-        "restored much more quickly\" than sites out for backhaul, since back-up power assets \"like generators, are "
-        "easier to pre-deploy and activate\" (FCC, 2019); providers also deploy cells on wheels for supplemental "
+        f"determined, cell outages falling below 5% first {more} power outages ({cell} storm-counties against "
+        f"{power}; the order could not be determined for {o['undetermined']['count']}). Published evidence suggests a "
+        "possible reason: in Bay County after Hurricane Michael, the FCC's figure shows sites out for lost power \"were "
+        "restored much more quickly\" than sites out for backhaul; the report, citing a provider filing, suggests "
+        "generators, being \"easier to pre-deploy and activate\", \"could account for\" the difference (FCC, 2019); providers also deploy cells on wheels for supplemental "
         "coverage (FCC, 2019) and portable generators at sites without fixed ones (FCC, 2025a). We found no published evidence that utilities systematically put "
         "cell sites at the front of the restoration queue: Texas's critical-load rule gives listed customers notice of "
         "interruptions and says designation \"does not guarantee the uninterrupted supply of electricity\" (Public "
@@ -133,14 +154,19 @@ def recovery_box(r: dict) -> str:
     seen = f"in all {n} storms" if n_out == n else f"in {n_out} of {n} storms"
     return box(
         f"This data shows the first half of recovery coming fast and the last stretch rarely seen: {seen} the FCC's "
-        "last public report still showed sites out (Where the reports stop). Published evidence: outages from lost "
-        "power can be bridged with generators, while lost backhaul takes longer; after Hurricane Michael, backhaul "
+        "last public report still showed sites out (Where the reports stop). Published evidence: in Bay County after "
+        "Hurricane Michael, power-caused outages fell faster than backhaul-caused ones (FCC, 2019), and backhaul "
         "outages \"began to increase in the days following the storm\", many from the recovery itself, as crews "
-        "clearing debris or replacing utility poles cut fiber, and one backhaul provider told the FCC that the power "
-        "company restoring utility poles had cut its telecommunications property \"at least 33 times\" (both in FCC, "
-        "2019). The sites left also face flooding and blocked roads: after "
+        "clearing debris or replacing utility poles cut fiber; one backhaul provider told the FCC that crews restoring "
+        "utility poles had cut its property \"at least 33 times\", and the power company told the FCC its own "
+        "investigation found it had cut newly installed fiber \"four (4) times\" (both in FCC, 2019). The sites left also face flooding and blocked roads: after "
         "Helene one provider reported \"denial of site access due to flooded roads\" (FCC, 2025a). The FCC's public "
-        "reports end when DIRS is deactivated, so the last sites are usually not seen coming back.")
+        "reports end when DIRS is deactivated, so the last sites are usually not seen coming back. Engineering "
+        "frameworks count \"reduced time to recovery\" among the measures of resilience (Bruneau et al., 2003), and "
+        "have characterised power and telecommunications networks after Hurricane Katrina (Reed, Kapur & Christie, "
+        "2009); site-days lost here is a measure of that kind. Field studies of telecommunications sites in hurricanes "
+        "found the expected availability of their standby power \"below accepted standards in the telecom industry\" "
+        "(Krishnamurthy & Kwasinski, 2014; on lessons from on-site damage assessments, Kwasinski, 2011).")
 
 
 def exposure_box(r: dict) -> str:
@@ -150,7 +176,10 @@ def exposure_box(r: dict) -> str:
         "was most susceptible to damage during the hurricane (e.g., wind damage, trees on wires)\" (FCC, 2019), and "
         "after Katrina the review panel found that \"the duration of power outages far outlasted most generator fuel "
         "reserves\" (FCC, 2007). Outside the strongest winds those failures are plausibly fewer, which would fit the "
-        "smaller share there; this dataset does not test it.")
+        "smaller share there; this dataset does not test it. Wind is not the only hazard: Helene \"drove more than 400 "
+        "miles inland\", and in the mountains, as the Benton Institute describes it, \"a narrow valley routinely carries "
+        "the road and the fiber along the same few miles, so when the road washes out, the lines beside it are often "
+        "left inoperable as well\" (Andrews, 2026). The wind zones here do not measure inland flooding.")
 
 
 def svi_box(r: dict) -> str:
@@ -164,7 +193,10 @@ def svi_box(r: dict) -> str:
         "internet service, a study of Harris County, Texas, found vulnerable communities faced worse disruptions in "
         "Harvey and Uri (Gupta et al., 2024, abstract), and a Florida household survey finds losing power and cell "
         "phone or internet service to be significant predictors of recovery (Mitsova et al., 2019, abstract). We found no published study "
-        "of the FCC's cell-site outages by social vulnerability, so this result has no direct comparison.")
+        "of the FCC's cell-site outages by social vulnerability. The closest is the Benton Institute's index of "
+        "broadband outage risk for North Carolina and Tennessee (HABRI), which includes a community coping-capacity "
+        "component and was checked against the outages providers reported to the FCC after Helene (Andrews, 2026); it "
+        "estimates risk rather than comparing recovery by vulnerability, so this result has no direct comparison.")
 
 
 def providers_box(r: dict) -> str:
@@ -185,21 +217,22 @@ def backup_section(r: dict) -> list:
         "**What the record shows.** After Hurricane Katrina the FCC adopted a rule in 2007 requiring backup power, "
         "\"eight hours for cell sites\"; the wireless industry asked the FCC to reconsider and petitioned for review in "
         "court (an industry position: CTIA's petition, cited in FCC, 2021). In July 2008 the D.C. Circuit did not rule "
-        "on the merits: because none of the rule's requirements took effect until the Office of Management and Budget "
-        "approved its information collections, it held that \"the case is unripe\" and would \"hold it in abeyance "
+        "on the merits: because none of the rule's requirements would take effect unless and until the Office of "
+        "Management and Budget approved its information collections, it held that \"the case is unripe\" and would \"hold it in abeyance "
         "pending OMB's decision\" (*CTIA v. FCC*, 530 F.3d 984, D.C. Cir. 2008). OMB then \"rejected the proposed "
         "information collection that was a prerequisite to the rules taking effect\"; in the FCC's words, the "
         "Commission \"stated its intent to revise the backup power requirements, and the D.C. Circuit Court dismissed "
         "the petitions for review as moot and vacated the challenged rules\", and it \"ultimately deleted its backup "
         "power requirements in 2011\" (FCC, 2021). California adopted a 72-hour backup-power requirement for wireless sites in "
         "its Tier 2 and Tier 3 High Fire-Threat Districts in 2020 (Decision 20-07-011, as described in Public Advocates "
-        "Office, 2022); in 2022 the CPUC's Public "
-        "Advocates Office reported that major wireless providers had not met it by the July 16, 2021 "
-        "deadline (Public Advocates Office, 2022). A later CPUC rulemaking reported that from 2021 to 2023 \"the "
+        "Office, 2022); the CPUC's Public Advocates Office, a party to the proceeding, argued in April 2022 comments "
+        "that the facilities-based wireless providers it reviewed had not met it by the July 16, 2021 deadline (Public "
+        "Advocates Office, 2022). The CPUC's 2025 rulemaking order (R.25-07-014) reported that from 2021 to 2023 \"the "
         "percentage of wireless HFTD Tier 2 and 3 Facilities with 72 hours of backup power increased 54%\", that about "
-        "28% of those wireless sites \"remain susceptible to service outages\" where backup was found infeasible, and "
-        "that the CPUC \"has allowed the use of mobile backup generators\" to count toward the requirement (California "
-        "Public Utilities Commission, n.d.). This section describes the rules' history; this dataset does not measure "
+        "28% of those wireless sites \"remain susceptible to service outages\" at sites deemed infeasible for backup "
+        "power (the order notes the program does not \"establish a process to confirm infeasibility\"), and that the "
+        "CPUC \"has allowed the use of mobile backup generators\" to count toward the requirement (California Public "
+        "Utilities Commission, 2025). This section describes the rules' history; this dataset does not measure "
         "their effect.")
     return [f"{BACKUP_HEADING}\n", text + "\n"]
 
@@ -213,7 +246,7 @@ def cause_sensitivity_line(r: dict) -> str:
     for k in ("power", "transport", "damage"):
         if round(pub[k], 6) != round(head[k]["value"], 6):
             raise ValueError("data/derived/cause_shares_sensitivity.csv is not from this results.json: rerun "
-                             "tools/cause_quality_check.py")
+                             "src/21_cause_quality_check.py")
     x = s[s.panel == "without Delta and Zeta"].iloc[0]
     return (f"**Sensitivity.** Without Delta and Zeta, flagged for their damage coding (data/derived/"
             f"cause_quality_flags.csv): power {f1(x.power)}%, transport {f1(x.transport)}%, damage {f1(x.damage)}% "
