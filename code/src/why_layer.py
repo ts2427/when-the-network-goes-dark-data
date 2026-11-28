@@ -50,8 +50,8 @@ TX_RULE = ("Public Utility Commission of Texas. (2018). *Critical load industria
            "Admin. Code § 25.497 (effective May 13, 2018). "
            "https://ftp.puc.texas.gov/public/puct-info/agency/rulesnlaws/subrules/electric/25.497/25.497.pdf")
 FL_RULES = ("Florida Public Service Commission. *Continuity of service*, Fla. Admin. Code r. 25-6.044 (effective August "
-            "17, 2006), https://www.flrules.org/gateway/RuleNo.asp?id=25-6.044; *Storm protection plan*, Fla. Admin. "
-            "Code r. 25-6.030 (effective February 18, 2020), https://www.flrules.org/gateway/RuleNo.asp?id=25-6.030")
+            "17, 2006), https://flrules.org/gateway/RuleNo.asp?id=25-6.044; *Storm protection plan*, Fla. Admin. "
+            "Code r. 25-6.030 (effective February 18, 2020), https://flrules.org/gateway/RuleNo.asp?id=25-6.030")
 GANZ = ("Ganz, S. C., Duan, C., & Ji, C. (2023). Socioeconomic vulnerability and differential impact of severe "
         "weather-induced power outages. *PNAS Nexus, 2*(10), pgad295. https://doi.org/10.1093/pnasnexus/pgad295")
 COLEMAN = ("Coleman, N., Esmalian, A., Lee, C.-C., Gonzales, E., Koirala, P., & Mostafavi, A. (2023). Energy inequality "
