@@ -38,7 +38,7 @@ FCC_2007 = ("Federal Communications Commission. (2007). *Recommendations of the 
 KWASINSKI = ("Kwasinski, A., Weaver, W. W., Chapman, P. L., & Krein, P. T. (2009). Telecommunications power plant damage "
              "assessment for Hurricane Katrina: Site survey and follow-up results. *IEEE Systems Journal, 3*(3), 277–287. "
              "https://doi.org/10.1109/JSYST.2009.2026783")
-FCC_2025 = ("Federal Communications Commission. (2025, January 16). *Letter from Chairwoman Jessica Rosenworcel to "
+FCC_2025 = ("Federal Communications Commission. (2025a, January 16). *Letter from Chairwoman Jessica Rosenworcel to "
             "Representative Morgan Griffith on communications after Hurricane Helene*. "
             "https://docs.fcc.gov/public/attachments/DOC-409030A2.pdf")
 NYC_2013 = ("City of New York. (2013). *A stronger, more resilient New York*, Chapter 9: Telecommunications. "
@@ -77,7 +77,7 @@ CPUC_OIR = ("California Public Utilities Commission. (n.d.). *Order instituting 
             "July 9, 2025). https://docs.cpuc.ca.gov/PublishedDocs/Published/G000/M572/K728/572728699.PDF")
 NHC_DELTA = ("Cangialosi, J. P., & Berg, R. (2021). *Hurricane Delta (AL262020)* (Tropical cyclone report). National "
              "Hurricane Center. https://www.nhc.noaa.gov/data/tcr/AL262020_Delta.pdf")
-FCC_2025B = ("Federal Communications Commission. (2025). *Resilient networks* (Third further notice of proposed "
+FCC_2025B = ("Federal Communications Commission. (2025b). *Resilient networks* (Third further notice of proposed "
              "rulemaking and order on reconsideration, FCC 25-45), Appendix E. "
              "https://docs.fcc.gov/public/attachments/FCC-25-45A1.pdf")
 FCC_2026_FACT = ("Federal Communications Commission. (2026, April 29). *Disaster Information Reporting System (DIRS) "
@@ -104,7 +104,7 @@ def causes_box(r: dict) -> str:
         "\"due to a lack of commercial power or a lack of transport connectivity\" (FCC, 2007), and a site survey found "
         "the main cause of outage was \"lack of power due to fuel supply disruptions, flooding and security issues\" "
         "(Kwasinski et al., 2009). Most cell sites have batteries that \"can power the cell sites for four to eight "
-        "hours\", and the use of fixed generators \"varies by company and by site\" (FCC, 2025; on batteries, also City "
+        "hours\", and the use of fixed generators \"varies by company and by site\" (FCC, 2025a; on batteries, also City "
         "of New York, 2013), so a grid outage that lasts longer can take a standing site off the air. This dataset "
         "cannot show what happened at any one site.")
 
@@ -119,7 +119,7 @@ def power_box(r: dict) -> str:
         "Published evidence offers a reason: after Hurricane Michael the FCC found that sites out for lost power \"were "
         "restored much more quickly\" than sites out for backhaul, since back-up power assets \"like generators, are "
         "easier to pre-deploy and activate\" (FCC, 2019); providers also deploy cells on wheels for supplemental "
-        "coverage (FCC, 2019) and portable generators at sites without fixed ones (FCC, 2025). We found no published evidence that utilities systematically put "
+        "coverage (FCC, 2019) and portable generators at sites without fixed ones (FCC, 2025a). We found no published evidence that utilities systematically put "
         "cell sites at the front of the restoration queue: Texas's critical-load rule gives listed customers notice of "
         "interruptions and says designation \"does not guarantee the uninterrupted supply of electricity\" (Public "
         "Utility Commission of Texas, 2018), and Florida's continuity-of-service rule asks utilities to restore "
@@ -139,7 +139,7 @@ def recovery_box(r: dict) -> str:
         "clearing debris or replacing utility poles cut fiber, and one backhaul provider told the FCC that the power "
         "company restoring utility poles had cut its telecommunications property \"at least 33 times\" (both in FCC, "
         "2019). The sites left also face flooding and blocked roads: after "
-        "Helene one provider reported \"denial of site access due to flooded roads\" (FCC, 2025). The FCC's public "
+        "Helene one provider reported \"denial of site access due to flooded roads\" (FCC, 2025a). The FCC's public "
         "reports end when DIRS is deactivated, so the last sites are usually not seen coming back.")
 
 
