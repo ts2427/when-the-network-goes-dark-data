@@ -227,10 +227,28 @@ def cause_field_limitations(r: dict, first_cause_storm: str, first_cause_year: i
         "found no published rule for counting a site with several causes; reports for Idalia (2023) and Beryl (2024) "
         f"say \"{note}\" The public reports print no cause columns before {first_cause_year} ({first_cause_storm}); "
         "the FCC's Hurricane Michael report shows that DIRS recorded causes in 2018 (Figure 4), but the public reports "
-        "did not print them. Damage from one storm may carry over into the next storm's filings: Delta made landfall "
-        "\"only about 10 n mi east of where Hurricane Laura's eye struck the coast\" (Cangialosi & Berg, 2021), and "
-        "Delta and Zeta are flagged suspect (data/derived/cause_quality_flags.csv; the county check is in "
-        "data/derived/cause_carryover_check.csv).\n")
+        "did not print them. " + carryover_text() + "\n")
+
+
+def carryover_text() -> str:
+    """The carry-over test, reported plainly (Tim's wording, 2026-11-28); the numbers come from
+    data/derived/cause_carryover_check.csv. The landfall quote is context only, not the explanation."""
+    c = pd.read_csv(_derived("cause_carryover_check.csv"))
+    d = c[c.pair == "Laura to Delta"]
+    z = c[c.pair == "Sally to Zeta"]
+    before_out, before_dmg, after_dmg = int(d.before_sites_out.sum()), int(d.before_damage.sum()), int(d.after_damage.sum())
+    if not before_out < after_dmg:
+        raise ValueError("the carry-over numbers changed: reword the cause-field limitations")
+    zeta_states = set(z.state)
+    if "Georgia" in zeta_states:
+        raise ValueError("Sally's reports now share Georgia counties with Zeta: reword the cause-field limitations")
+    return (f"We tested whether outages left from Laura and Sally explain the damage codes. They explain at most "
+            f"{before_out} of Delta's {after_dmg} damage-coded sites in shared counties ({before_dmg} if only "
+            f"damage-coded sites carried over), and Zeta's largest damage count is in Georgia, which Sally's reports "
+            f"never covered. The high damage shares remain unexplained (data/derived/cause_carryover_check.csv); Delta "
+            f"and Zeta are flagged anomalous (data/derived/cause_quality_flags.csv). For context only, Delta made "
+            f"landfall \"only about 10 n mi east of where Hurricane Laura's eye struck the coast\" (Cangialosi & Berg, "
+            f"2021).")
 
 
 GAP_AUDIT = ("**Gap audit.** What was searched for and not found, source by source, with what has not been searched "
