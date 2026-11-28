@@ -63,11 +63,24 @@ Process corrections are not listed here: the 15 CORRECTION entries that changed 
 | SVI hazard ratio, third quartile (chapter_8) | 1.21 (0.95 to 1.54) | 1.23 (0.97 to 1.57) | As above |
 | Chapter 8's sensitivities, lowest interval end (chapter_8) | 0.81 | 0.88 | As above |
 | Peak share inside 64-knot winds (chapter_7) | 32.1% (26.4 to 38.0) | 32.4% (26.6 to 38.8) | The restored reports' counties |
-| Cell first, power first, same report (v2_3_power_cell_timing) | 159, 66, 127 of 352 determined (499 counties) | 168, 72, 124 of 364 determined (509 counties) | The restored reports' counties |
+| Cell first, power first, same report (v2_3_power_cell_timing) | 159, 66, 127 of 352 determined (499 storm-counties) | 168, 72, 124 of 364 determined (509 storm-counties) | The restored reports' counties |
 | Median share of peak still out at the last report (v2_1_public_record_misses) | 9.0% | 8.9% | Laura's larger peak |
 | Recovery to half restored, range across storms (chapter_4) | 1 to 7 days | 1 to 4 days | Laura's restored reports |
 | eaglei_pct_out (analysis-ready panel): 415 values above 100% set to blank where the MCC flag isn't ok | 415 values above 100% | blank | The MCC (EAGLE-I's modeled customers) is below EAGLE-I's own recorded outages there; no result used it |
 | Harrison County, Texas, in DOC-375778A1 and DOC-375808A1 (2 rows) | Ida | Nicholas | Only Nicholas's notice covered Texas |
 | as_of_imputed, Laura 2020-09-01 (38 rows) | True | False | Its printed time is read |
-| SVI hazard ratio without any flagged report, most vulnerable quartile (chapter_8, plan item 5) | 0.44 (0.24 to 0.80); 5 storms, 145 storm-counties | 0.65 (0.38 to 1.12); 5 storms, 206 storm-counties | The restored reports add storm-counties to the sample with no flagged report; its interval now includes 1 |
+| SVI hazard ratio without any flagged report, most vulnerable quartile (chapter_8, plan item 5) | 0.44 (0.24 to 0.80); 5 storms, 145 counties | 0.65 (0.38 to 1.12); 5 storms, 206 counties | The restored reports add storm-counties to the sample with no flagged report; its interval now includes 1 |
 | Share below 5% by day 3, other quartiles (chapter_8) | 23% to 25% | 22% to 25% | As above |
+| Storm-counties in the exposure model (chapter_7) | 2,158 | 2,375 | The restored reports' counties |
+| Odds ratio inside 64-knot winds (chapter_7) | 48.40 (20.93 to 111.94) | 43.40 (20.02 to 94.09) | As above |
+| Odds ratio, 50-64 knots (chapter_7) | 23.16 | 21.23 | As above |
+| Odds ratio, log distance (chapter_7) | 0.880 | 0.867 | As above |
+| Hazard ratio, 3 mobile providers (v2_5_network_redundancy) | 1.14 (0.85 to 1.54) | 1.07 (0.80 to 1.43) | As above |
+| Hazard ratio, 4 or more mobile providers (v2_5_network_redundancy) | 1.50 (1.01 to 2.23) | 1.44 (0.97 to 2.14) | As above; its interval now includes 1 |
+| P0 median peak sites out (chapter_9) | 483.5 | 564 | Laura's larger peak |
+| Pooled shares without the state_total_missing reports (chapter_5) | power 57.7%, transport 29.8%, damage 7.2% | power 56.5%, transport 30.9%, damage 6.9% | The restored reports' cause columns |
+| Storm-counties with EAGLE-I modeled customers below recorded outages (chapter_6) | 230 of 2,114 | 249 of 2,331 | More storm-counties matched |
+| Reports flagged 'one state printed no total' (chapter_1) | 1 | 0 | The flag's report is now read with its section totals |
+| Olukola O3, our cause split (external_validation_olukola.csv) | power 64.4, transport 34.5 | power 63.1, transport 35.8 | Every Helene report now used |
+| Olukola O4, our county-days and status (external_validation_olukola.csv) | NC 378, TN 145 (22 reports); not scored | NC 420, TN 160 (24 reports); match | Every Helene report now used; scored once the counts were equal (M5) |
+| Median time to 50% restored, 95% interval (chapter_4) | 2 (from 2, no upper limit) | 2 (1.98 to 3.0) | Worst-case bootstrap: the censored storm above every observed time in every draw |

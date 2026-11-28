@@ -5,7 +5,8 @@ This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, st
 ## [4.0.0] - 2026-11-27
 
 Corrections from an independent fine-tooth review of v3.2.1 and a search of the wider public FCC record. **Published
-numbers change**, so this is a major version: every changed value is in `ERRATA.md` (before, after and why). The
+numbers change**, so this is a major version: headline values are in `ERRATA.md`; every changed `results.json`
+value (2,070) is in `docs/changes_4_0_0_results.csv`. The
 FCC's reports were not re-keyed: an independent re-extraction of all 10,051 v3.2.1 rows found no transcription error;
 the changes come from reports wrongly excluded, a parser gap and documentation errors.
 

@@ -506,6 +506,217 @@ Primary key: `id`. Missing value code: empty cell.
 | `status` | string |  | match, consistent, differs, or shown, not scored. |  |
 | `explanation` | string |  | Why a figure differs, where it does. |  |
 
+## `data/derived/cause_carryover_check.csv`
+
+Counties listed in both storms of a pair (Laura then Delta, Sally then Zeta, Helene then Milton): the earlier storm's last report listing the county against the later storm's first. Written by code/src/21_cause_quality_check.py. Descriptive; no causal claim.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `pair` | string |  | See the resource description. |  |
+| `state` | string |  | See the resource description. |  |
+| `county` | string |  | See the resource description. |  |
+| `fips` | integer |  | See the resource description. |  |
+| `before_doc_id` | string |  | See the resource description. |  |
+| `before_report_date` | string |  | See the resource description. |  |
+| `before_sites_out` | integer |  | See the resource description. |  |
+| `before_damage` | integer |  | See the resource description. |  |
+| `before_transport` | integer |  | See the resource description. |  |
+| `before_power` | integer |  | See the resource description. |  |
+| `after_doc_id` | string |  | See the resource description. |  |
+| `after_report_date` | string |  | See the resource description. |  |
+| `after_sites_out` | integer |  | See the resource description. |  |
+| `after_damage` | integer |  | See the resource description. |  |
+| `after_transport` | integer |  | See the resource description. |  |
+| `after_power` | integer |  | See the resource description. |  |
+
+## `data/derived/cause_quality_flags.csv`
+
+anomalous or ok, with the reason; code/src/21_cause_quality_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `storm` | string |  | See the resource description. |  |
+| `state` | string |  | See the resource description. |  |
+| `flag` | string |  | See the resource description. |  |
+| `reason` | string |  | See the resource description. |  |
+
+## `data/derived/cause_shares_sensitivity.csv`
+
+Chapter 5's pooled shares (percent of site-reports), reproduced, then without the two flagged storms; code/src/21_cause_quality_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `panel` | string |  | See the resource description. |  |
+| `power` | number |  | See the resource description. |  |
+| `transport` | number |  | See the resource description. |  |
+| `damage` | number |  | See the resource description. |  |
+| `unattributed` | number |  | See the resource description. |  |
+| `overattributed` | number |  | See the resource description. |  |
+| `sites_out_report_sum` | integer |  | See the resource description. |  |
+| `n_storms` | integer |  | See the resource description. |  |
+| `n_reports` | integer |  | See the resource description. |  |
+
+## `data/derived/delta_zeta_pdf_check.csv`
+
+Every county row of DOC-367454A1 and DOC-367895A1 re-read with poppler's pdftotext and compared with the panel; code/src/21_cause_quality_check.py (needs pdftotext).
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `storm` | string |  | See the resource description. |  |
+| `state_county` | string |  | See the resource description. |  |
+| `in` | string |  | See the resource description. |  |
+| `sites_served_pdf` | integer |  | See the resource description. |  |
+| `sites_out_pdf` | integer |  | See the resource description. |  |
+| `out_damage_pdf` | integer |  | See the resource description. |  |
+| `out_transport_pdf` | integer |  | See the resource description. |  |
+| `out_power_pdf` | integer |  | See the resource description. |  |
+| `sites_served_panel` | integer |  | See the resource description. |  |
+| `sites_out_panel` | integer |  | See the resource description. |  |
+| `out_damage_panel` | integer |  | See the resource description. |  |
+| `out_transport_panel` | integer |  | See the resource description. |  |
+| `out_power_panel` | integer |  | See the resource description. |  |
+| `match` | string |  | See the resource description. |  |
+| `fields_differing` | string |  | See the resource description. |  |
+
+## `data/derived/external_headline_check.csv`
+
+One row per figure; match y, n or partial, each mismatch explained; code/src/24_external_headline_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `source` | string |  | See the resource description. |  |
+| `claim` | string |  | See the resource description. |  |
+| `our_value` | string |  | See the resource description. |  |
+| `match` | string |  | See the resource description. |  |
+| `note` | string |  | See the resource description. |  |
+
+## `data/derived/sensitivity_helene_milton_overlap.csv`
+
+The plan's display, run late (M12, 2026-11-28): chapters 3, 4, 7 and 8 with and without the counties listed in both storms' reports; code/src/20_overlap_sensitivity.py. Values are text (some are intervals or 'no median').
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `panel` | string |  | See the resource description. |  |
+| `measure` | string |  | See the resource description. |  |
+| `value` | string |  | See the resource description. |  |
+| `sample` | string |  | See the resource description. |  |
+
+## `data/raw/why_citations_2026-11-28.csv`
+
+One row per claim: the source, the quote that supports it and its status. The quotations are the sources' own words and are not covered by this dataset's licence.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `claim_id` | string |  | See the resource description. |  |
+| `page_section` | string |  | See the resource description. |  |
+| `claim_text` | string |  | See the resource description. |  |
+| `source_title` | string |  | See the resource description. |  |
+| `url` | string |  | See the resource description. |  |
+| `retrieved_utc` | string |  | See the resource description. |  |
+| `supporting_quote` | string |  | See the resource description. |  |
+| `status` | string |  | See the resource description. |  |
+| `note` | string |  | See the resource description. |  |
+
+## `docs/storm_inventory.csv`
+
+Every DIRS activation listed by the FCC or in the stored files, with its status; code/src/23_storm_inventory.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `event` | string |  | See the resource description. |  |
+| `year` | integer |  | See the resource description. |  |
+| `hazard_type` | string |  | See the resource description. |  |
+| `states_or_territories` | string |  | See the resource description. |  |
+| `in_dataset` | string |  | See the resource description. |  |
+| `report_count_known` | string |  | See the resource description. |  |
+| `has_county_tables` | string |  | See the resource description. |  |
+| `has_cause_columns` | string |  | See the resource description. |  |
+| `in_region` | string |  | See the resource description. |  |
+| `status` | string |  | See the resource description. |  |
+| `reason` | string |  | See the resource description. |  |
+| `example_doc_url` | string |  | See the resource description. |  |
+| `checked_utc` | string |  | See the resource description. |  |
+
+## `docs/dirs_activations.csv`
+
+Written by code/src/19_activations.py from the stored pages; an input to step 23.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `event` | string |  | See the resource description. |  |
+| `year` | integer |  | See the resource description. |  |
+| `event_type` | string |  | See the resource description. |  |
+| `nhc_id` | string |  | See the resource description. |  |
+| `dirs_activation_date` | string |  | See the resource description. |  |
+| `first_report` | string |  | See the resource description. |  |
+| `last_report` | string |  | See the resource description. |  |
+| `geography` | string |  | See the resource description. |  |
+| `n_reports` | string |  | See the resource description. |  |
+| `table_columns` | string |  | See the resource description. |  |
+| `decision` | string |  | See the resource description. |  |
+| `reason` | string |  | See the resource description. |  |
+| `page_url` | string |  | See the resource description. |  |
+| `on_fcc_listing` | string |  | See the resource description. |  |
+| `source` | string |  | See the resource description. |  |
+
+## `docs/sensitivity_single_report_counties.csv`
+
+code/src/22_single_report_sensitivity.py. Values are text (some are intervals).
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `panel` | string |  | See the resource description. |  |
+| `measure` | string |  | See the resource description. |  |
+| `value` | string |  | See the resource description. |  |
+| `sample` | string |  | See the resource description. |  |
+
+## `docs/changes_4_0_0_results.csv`
+
+One row per changed value, before and after.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `version` | string |  | See the resource description. |  |
+| `path` | string |  | See the resource description. |  |
+| `before` | string |  | See the resource description. |  |
+| `after` | string |  | See the resource description. |  |
+
+## `docs/manual_downloads_needed.csv`
+
+Requests refused or not made under the access rules, by part.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `url` | string |  | See the resource description. |  |
+| `purpose` | string |  | See the resource description. |  |
+| `part` | string |  | See the resource description. |  |
+
 ## Cleaning levels (`clean_rows`)
 
 `clean_rows(panel, level)` in `code/src/load.py` (since 3.1.0) drops rows of the analysis-ready panel at one of two levels; it never changes a value. The main analysis uses every row except as noted; the flags behind each report's status are in `data/analysis/validation/validation_dirs.csv`.

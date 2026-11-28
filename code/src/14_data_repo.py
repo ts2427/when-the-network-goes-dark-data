@@ -353,6 +353,11 @@ def copy_inputs(T: Path) -> pd.DataFrame:
         "no provider ID or name.")
     add(BDC_COUNTS_META, "bdc/bdc_county_provider_counts_meta.json", "FCC Broadband Data Collection (derived)", "",
         "The number of near-universal fixed providers and the measure definitions.")
+    # 4.0.0 (M2, 2026-11-28): the listing step 23 reads, so the storm inventory can be rebuilt; added last
+    add(RAW / "fcc_past_response_efforts_2026-11-27.txt", "storm_pages/fcc_past_response_efforts_2026-11-27.txt",
+        "FCC Past Response Efforts listing (event names and links)", "",
+        "Transcribed by the author from the FCC's listing (https://www.fcc.gov/past-response-efforts) in a browser on "
+        "2026-11-27; automated requests to www.fcc.gov are not made. Read by code/src/23_storm_inventory.py.")
     idx = pd.DataFrame(rows)
     idx.to_csv(inp / "INPUTS.csv", index=False, lineterminator="\n")
     return idx
@@ -403,6 +408,10 @@ OUTPUT = BUILD / "output"
 DOCS = REPO / "docs"
 MANIFEST = ROOT / "manifest" / "dirs_reports.csv"
 DOWNLOADS_LOG = ROOT / "manifest" / "downloads.csv"  # every download; a rerun adds nothing (files exist)
+# steps 20 to 24 (4.0.0): built into build/; tests/test_reproduction.py compares them with data/derived and docs/
+DERIVED = BUILD / "derived"
+DOCS_BUILT = BUILD / "docs"
+STORM_LISTING = RAW / "storm_pages" / "fcc_past_response_efforts_2026-11-27.txt"
 # MCC.csv and coverage_history.csv only (the year files are not redistributed); EAGLEI_RAW_DIR overrides it
 EAGLEI_RAW_DIR = Path(os.environ.get("EAGLEI_RAW_DIR", str(RAW / "eaglei")))
 EAGLEI_EXTRACT = RAW / "eaglei" / "eaglei_extract.parquet"
@@ -410,7 +419,7 @@ EAGLEI_EXTRACT = RAW / "eaglei" / "eaglei_extract.parquet"
 NCEI_RAW_DIR = Path(os.environ.get("NCEI_RAW_DIR", str(RAW / "ncei")))
 BDC_COUNTS = RAW / "bdc" / "bdc_county_provider_counts.csv"
 BDC_COUNTS_META = RAW / "bdc" / "bdc_county_provider_counts_meta.json"
-for _d in (INTERIM, PROCESSED, OUTPUT):
+for _d in (INTERIM, PROCESSED, OUTPUT, DERIVED, DOCS_BUILT):
     _d.mkdir(parents=True, exist_ok=True)
 '''
 
@@ -497,7 +506,7 @@ def copy_docs(T: Path) -> None:
         copy(ROOT / "docs" / name, T / "docs" / name)
     # Part A (2026-11-28): the citations log, at the path Tim gave (data/raw/ is ignored in the private project)
     copy(ROOT / "data" / "raw" / "why_citations_2026-11-28.csv", T / "data" / "raw" / "why_citations_2026-11-28.csv")
-    # Part B (2026-11-28): the Delta/Zeta cause-quality check, new files only (tools/cause_quality_check.py)
+    # Part B (2026-11-28) and M12: the cause-quality checks and sensitivity tables, steps 20, 21 and 24
     for f in sorted((ROOT / "data" / "derived").glob("*.csv")):
         copy(f, T / "data" / "derived" / f.name)
     copy(ROOT / "examples" / "quickstart.ipynb", T / "examples" / "quickstart.ipynb")
@@ -750,6 +759,91 @@ def validation_resources() -> list:
     return out
 
 
+# M3 (review, 2026-11-28): every 4.0.0 table outside data/analysis gets a resource and a codebook section
+DERIVED_RESOURCES = {
+    "data/derived/cause_carryover_check.csv": (
+        "Cause carry-over check", "Counties listed in both storms of a pair (Laura then Delta, Sally then Zeta, Helene "
+        "then Milton): the earlier storm's last report listing the county against the later storm's first. Written by "
+        "code/src/21_cause_quality_check.py. Descriptive; no causal claim."),
+    "data/derived/cause_quality_flags.csv": (
+        "Cause-coding flags by storm and state", "anomalous or ok, with the reason; code/src/21_cause_quality_check.py."),
+    "data/derived/cause_shares_sensitivity.csv": (
+        "Pooled cause shares with and without Delta and Zeta", "Chapter 5's pooled shares (percent of site-reports), "
+        "reproduced, then without the two flagged storms; code/src/21_cause_quality_check.py."),
+    "data/derived/delta_zeta_pdf_check.csv": (
+        "Delta and Zeta county rows read again from the PDFs", "Every county row of DOC-367454A1 and DOC-367895A1 "
+        "re-read with poppler's pdftotext and compared with the panel; code/src/21_cause_quality_check.py (needs "
+        "pdftotext)."),
+    "data/derived/external_headline_check.csv": (
+        "Our numbers against figures the FCC states in text", "One row per figure; match y, n or partial, each mismatch "
+        "explained; code/src/24_external_headline_check.py."),
+    "data/derived/sensitivity_helene_milton_overlap.csv": (
+        "Sensitivity display without the Helene-Milton overlap counties", "The plan's display, run late (M12, "
+        "2026-11-28): chapters 3, 4, 7 and 8 with and without the counties listed in both storms' reports; "
+        "code/src/20_overlap_sensitivity.py. Values are text (some are intervals or 'no median')."),
+    "data/raw/why_citations_2026-11-28.csv": (
+        "Citations log for the page's 'Why this happens' layer", "One row per claim: the source, the quote that "
+        "supports it and its status. The quotations are the sources' own words and are not covered by this dataset's "
+        "licence."),
+    "docs/storm_inventory.csv": (
+        "Storm coverage inventory", "Every DIRS activation listed by the FCC or in the stored files, with its status; "
+        "code/src/23_storm_inventory.py."),
+    "docs/dirs_activations.csv": (
+        "DIRS activations read from the FCC's storm pages", "Written by code/src/19_activations.py from the stored "
+        "pages; an input to step 23."),
+    "docs/sensitivity_single_report_counties.csv": (
+        "Sensitivity display: storm-counties listed in a single report", "code/src/22_single_report_sensitivity.py. "
+        "Values are text (some are intervals)."),
+    "docs/changes_4_0_0_results.csv": (
+        "Every results.json value that changed in 4.0.0", "One row per changed value, before and after."),
+    "docs/manual_downloads_needed.csv": (
+        "Documents to be downloaded by hand", "Requests refused or not made under the access rules, by part."),
+}
+
+
+# M8 (review, 2026-11-28): the same sentence in the DATASHEET and the README
+PROVIDERS_SENTENCE = ("The derived and analysis files (`data/analysis/`, `data/derived/`, the panel and "
+                      "`datapackage.json`) name no providers. The FCC source documents in `data/input/` are "
+                      "redistributed unmodified as public-domain government works; some of them name providers, and "
+                      "nothing derived from them carries those names.")
+
+
+def unread_activations() -> str:
+    """M7: the activations in the inventory whose pages were not read, so their reporting areas are unconfirmed."""
+    inv = pd.read_csv(ROOT / "docs" / "storm_inventory.csv", dtype=str, keep_default_na=False)
+    # Atlantic: the storm's name and year are in NHC's HURDAT2 (the Atlantic best-track file, in data/input/nhc)
+    hurdat = (RAW / "nhc" / NHC_FILES[0]).read_text(encoding="utf-8")
+    atlantic = {(m[2].strip().upper(), m[1]) for m in re.finditer(r"^AL\d\d(\d{4}),\s*([A-Z -]+),", hurdat, re.M)}
+    x = inv[(inv.status == "pending manual download") & (inv.in_region == "unknown")
+            & inv.year.astype(int).between(2017, 2026)]
+    x = x[[(e.split()[-1].upper(), y) in atlantic for e, y in zip(x.event, x.year)]]
+    names = [f"{e.event.replace('Hurricane ', '').replace('Tropical Storm ', '')} {e.year}" for e in x.itertuples()]
+    if not names:
+        return ""
+    return (f"{len(names)} Atlantic activations in 2017-2026 ({_and_list(names)}) have not been read, so their "
+            "reporting areas are unconfirmed (`docs/storm_inventory.csv`).")
+
+
+def _infer_type(s: pd.Series) -> str:
+    v = s[s != ""]
+    if len(v) and v.str.fullmatch(r"-?\d+").all():
+        return "integer"
+    if len(v) and v.str.fullmatch(r"-?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?").all():
+        return "number"
+    return "string"
+
+
+def derived_resources(T: Path) -> list:
+    out = []
+    for path, (title, desc) in DERIVED_RESOURCES.items():
+        d = pd.read_csv(T / path, dtype=str, keep_default_na=False)
+        fields = [(c, _infer_type(d[c]), "See the resource description.", "", "") for c in d.columns]
+        out.append({"name": Path(path).stem.lower().replace("-", "_"), "path": path, "profile": "tabular-data-resource",
+                    "format": "csv", "mediatype": "text/csv", "encoding": "utf-8", "title": title,
+                    "description": desc, "schema": {k: v for k, v in schema(fields, []).items() if k != "primaryKey"}})
+    return out
+
+
 def report_counts() -> tuple[list, int, int]:
     """(rows of the reconciliation table, sum of storms.csv n_reports, reports used): manifest to reports used."""
     m = pd.read_csv(MANIFEST_CSV, dtype=str, keep_default_na=False)
@@ -879,6 +973,7 @@ def datapackage(T: Path, plan: dict) -> dict:
              "schema": schema(BDC_FIELDS, ["release", "fips"])},
             *context_resources(),
             *validation_resources(),
+            *derived_resources(T),
             {"name": "results", "path": "data/analysis/results.json", "format": "json", "mediatype": "application/json",
              "title": "Every number on the page",
              "description": "Chapter results with intervals, n and method, written by code/src/10_analysis.py "
@@ -977,7 +1072,8 @@ def codebook_md(T: Path, pkg: dict) -> None:
             continue
         s = r["schema"]
         L += [f"## `{r['path']}`", "", r["description"], "",
-              f"Primary key: {', '.join('`' + k + '`' for k in s['primaryKey'])}. Missing value code: empty cell.", "",
+              f"Primary key: {', '.join('`' + k + '`' for k in s.get('primaryKey', [])) or 'none'}. Missing value code: "
+              "empty cell.", "",
               "| Variable | Type | Unit | Description | Limitations |", "|---|---|---|---|---|"]
         for f in s["fields"]:
             L.append(f"| `{f['name']}` | {f['type']} | {f.get('unit', '')} | {f['description']} | "
@@ -1131,8 +1227,7 @@ def datasheet_md(T: Path) -> None:
         "The FCC publishes the reports one PDF at a time, storm by storm, in layouts that change between years.",
         f"- **Created by** {AUTHOR['given']} {AUTHOR['family']} (ORCID {AUTHOR['orcid']}), Threshold Data Sciences, for "
         f"the page *When the Network Goes Dark* ({PAGE_URL}).",
-        f"- **Funding.** {step11.FUNDING}",
-        f"- **Competing interests.** {step11.COMPETING_INTERESTS}",
+        f"- **Funding and interests.** {step11.FUNDING_AND_INTERESTS}",
         f"- **Novelty.** {step11.NOVELTY}",
         "- **Related work.** " + page_keys(" ".join(f"{c} {d}" for c, d in step11.related_work_items())), "",
         "## Composition", "",
@@ -1146,8 +1241,8 @@ def datasheet_md(T: Path) -> None:
         f"them, sites on backup power where printed, and the report's validation status. The analysis-ready panel "
         f"(`panel_analysis_ready.csv` and `.parquet`) has the same {n0(len(ready))} rows and {ready.shape[1]} columns, "
         "adding power outages, exposure, day 0, SVI, ACS and broadband provider counts. Every variable: `CODEBOOK.md`.",
-        f"- **Is it a sample?** No: it covers every activation the inclusion rule admits, {years}, and every one of "
-        f"their reports. **Inclusion rule.** {act.INCLUSION_RULE} {act.SUBSET_SENTENCE} The inventory of activations "
+        f"- **Is it a sample?** No: it covers every activation the inclusion rule admits among those whose FCC pages "
+        f"were read, {years}, and every one of their reports. {unread_activations()} **Inclusion rule.** {act.INCLUSION_RULE} {act.SUBSET_SENTENCE} The inventory of activations "
         "known here, with each one's dates, geography, reports, table columns and decision, is "
         "`docs/dirs_activations.csv`; later extensions are planned as separate modules (`docs/roadmap_modules.md`).",
         f"- **Report counts.** From the manifest to the reports used ({'none' if excluded.empty else len(excluded)} "
@@ -1157,7 +1252,7 @@ def datasheet_md(T: Path) -> None:
         "- **People.** None. The data are county aggregates of cell sites; there are no individuals and no personal "
         "data.",
         # wording: Tim's instruction, 2026-11-25
-        "- **Providers.** The published files name no providers. Provider counts in `v2_5_groups` and "
+        f"- **Providers.** {PROVIDERS_SENTENCE} Provider counts in `v2_5_groups` and "
         "`v2_5_network_redundancy` come from the FCC's "
         "Broadband Data Collection; raw BDC data is not redistributed.",
         "- **Confidential data.** None: every input is public (`SOURCES.md`).", "",
@@ -1209,17 +1304,20 @@ def datasheet_md(T: Path) -> None:
         "- Context tables added in 3.2.0 (`data/analysis/context/`): cable and wireline subscribers out per report, "
         "FEMA Individual Assistance and NCEI Storm Events hazard by storm and county. Descriptive only, under "
         "addendum 4.x-1; the NCEI files themselves are not redistributed.",
-        "- Nothing is imputed. Raw inputs are kept unmodified in `data/input/`; `run_all.py` rebuilds every derived "
-        "file from them, and a test checks the rebuild against the published files.",
-        "- Every change to a published number is listed, with before, after and why, in `ERRATA.md`.", "",
+        "- No outage count is imputed. Two fields are filled where the report is silent: `as_of_utc` (12:00 Eastern, "
+        "marked by `as_of_imputed`) and `pct_out` (computed, marked by `pct_printed` = False). Raw inputs are kept "
+        "unmodified in `data/input/`; `run_all.py` rebuilds every derived file from them, `data/derived/` and the "
+        "tables in `docs/` included (since 4.0.0: steps 20 to 24; the PDF re-read in step 21 needs poppler's "
+        "pdftotext), and the tests check the rebuild against the published files.",
+        "- Headline values that changed are listed, with before, after and why, in `ERRATA.md`; every changed "
+        "`results.json` value is in `docs/changes_4_0_0_results.csv`.", "",
         "## Uses", "",
         "- **Intended.** Describing how much of the cell network the FCC's reports show out in hurricanes, how fast it "
         "is reported back, what causes the reports give, and how that co-moves with power outages, exposure and "
         "social vulnerability; reproducing or extending the page; studying the FCC's public record itself.",
         "",
         "**Uses not supported:**", "",
-        f"- **Not a measure of service availability or of people without service.** Each FCC report says: "
-        f"\"{step11.FCC_CAVEAT}\"",
+        f"- **Not a measure of service availability or of people without service.** {step11.FCC_CAVEAT_SENTENCE}",
         "- **Not carrier or provider performance.** The counts combine all providers that report; no provider can be "
         "seen or compared.",
         "- **Not causal estimates.** Every result is an association: what happened together, not what caused what.",
@@ -1338,6 +1436,7 @@ keywords:
 def changelog(T: Path) -> None:
     ext = importlib.import_module("15_external_validation")
     ev = ext.summary(pd.read_csv(ext.OUT_CSV, dtype=str, keep_default_na=False))
+    n_changed = len(pd.read_csv(ROOT / "docs" / "changes_4_0_0_results.csv", dtype=str))  # M4
     unreleased = (f"""## [Unreleased]
 
 ### Added
@@ -1352,7 +1451,8 @@ This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, st
 {unreleased}## [{VERSION}] - {RELEASE_DATE}
 
 Corrections from an independent fine-tooth review of v3.2.1 and a search of the wider public FCC record. **Published
-numbers change**, so this is a major version: every changed value is in `ERRATA.md` (before, after and why). The
+numbers change**, so this is a major version: headline values are in `ERRATA.md`; every changed `results.json`
+value ({n_changed:,}) is in `docs/changes_4_0_0_results.csv`. The
 FCC's reports were not re-keyed: an independent re-extraction of all 10,051 v3.2.1 rows found no transcription error;
 the changes come from reports wrongly excluded, a parser gap and documentation errors.
 
@@ -1715,8 +1815,10 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 """)
     write(T / "LICENSE-DATA.md", """# Data license
 
-The author's data in this repository (everything in `data/analysis/`, the derived files in `data/input/` marked
-"derived" or "modified" in `data/input/INPUTS.csv`, `datapackage.json` and `CODEBOOK.md`) are licensed under the
+The author's data in this repository (everything in `data/analysis/` and `data/derived/`, the tables in `docs/`
+(`docs/*.csv`), the citations log `data/raw/why_citations_*.csv` except the quotations in it, which are the sources'
+own words, the derived files in `data/input/` marked "derived" or "modified" in `data/input/INPUTS.csv`,
+`datapackage.json` and `CODEBOOK.md`) are licensed under the
 Creative Commons Attribution 4.0 International license (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 
@@ -1744,9 +1846,14 @@ def ai_statement(T: Path) -> None:
 
 The code and documentation in this repository were written with the help of an AI coding assistant (Claude Code,
 by Anthropic) working under the author's direction. The author set the questions, the ground rules and the analysis
-plan, and made every analytical decision; who proposed and who chose each one is recorded in `docs/decisions.md`.
+plan, and made or approved the analytical decisions; a few classification and data-handling choices were made by the
+assistant and are marked as such in `docs/decisions.md`, which records who proposed and who chose each one.
+
+The second extraction and the pre-release reviews were run by AI review agents, not people; nothing has been peer
+reviewed, and a hand-keyed validation sample is planned.
+
 Every number in `data/analysis/` is generated by the code here from the public inputs in `data/input/`, and
-`tests/test_reproduction.py` checks that the code reproduces the published files. The assistant had no access to
+`code/tests/test_reproduction.py` checks that the code reproduces the published files. The assistant had no access to
 any non-public data.
 """)
 
@@ -1781,8 +1888,9 @@ Areas Impacted by* [storm], {n_docs} reports, 2017-2026, each cited by its EDOCS
 and .txt). Retrieved {when('data/input/dirs/')}. U.S. government work; public domain in the United States.
 The FCC's DIRS notices (activation, area changes, deactivation) are in `data/input/notices/`.
 
-Each report carries this caveat: "The number of cell site outages in a specific area does not necessarily correspond
-to the availability of wireless service to consumers in that area."
+Every report from 2018 on carries this caveat: "The number of cell site outages in a specific area does not
+necessarily correspond to the availability of wireless service to consumers in that area." The 2017 reports carry no
+such caveat, but the same limit applies.
 
 Rules cited for dates: FCC 22-50 (Mandatory Disaster Response Initiative, adopted June 27, 2022;
 `data/input/rules/FCC-22-50A1_Rcd.pdf`), compliance from May 1, 2024 per the FCC's MDRI page
@@ -1958,6 +2066,13 @@ RUN_ORDER = [
                               "files are supplied: they are not redistributed)"),
     ("15b_external_michael_olukola.py", "", "v3.2.0: external checks against the FCC's Michael report and "
                                             "Olukola et al. (2026)"),
+    ("20_overlap_sensitivity.py", "", "4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived)"),
+    ("21_cause_quality_check.py", "", "4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read "
+                                      "needs poppler's pdftotext and is skipped without it (to build/derived)"),
+    ("22_single_report_sensitivity.py", "", "4.0.0: storm-counties listed in a single report (to build/docs)"),
+    ("23_storm_inventory.py", "", "4.0.0: the storm coverage inventory, from stored files only (to build/docs)"),
+    ("24_external_headline_check.py", "", "4.0.0: our numbers against figures the FCC states in text (to "
+                                          "build/derived)"),
 ]
 
 
@@ -2118,7 +2233,7 @@ def external_validation_section() -> list:
           f"({ms['differs_ids']}, explained in `docs/external_validation.md`); {ms['shown']} are statements with no "
           "number to test and are shown beside our series. Olukola et al. (2026): the Helene "
           f"{ms['olukola_matches']} match an independent extraction exactly; the cause split is the comparison "
-          "already on the page, and the county-day counts are defined differently. "
+          "already on the page, and their North Carolina and Tennessee county-day counts equal ours. "
           + step11_mod().extra_checks_sentence() + " Tables: "
           "`data/analysis/validation/external_validation_fcc_michael.csv`, `external_validation_olukola.csv` and "
           "`external_validation_fcc_21_99.csv`."]
@@ -2186,12 +2301,14 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          "do not change when one is added (`docs/roadmap_modules.md`).", "",
          "### Report counts", "", *report_counts_md(), "",
          # the page's wording ("What the FCC's numbers measure"), since 3.1.0's documentation update
-         f"Associations, not causes. Each FCC report carries this caveat: \"{importlib.import_module('11_build_page').FCC_CAVEAT}\" "
+         f"Associations, not causes. {importlib.import_module('11_build_page').FCC_CAVEAT_SENTENCE} "
          "So the counts here describe the network, not how many people lost service.", "",
+         f"{PROVIDERS_SENTENCE}", "",
          "## Which licence covers what", "",
          "| Part | Licence |", "|---|---|",
-         "| `data/analysis/`, derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, "
-         "`CODEBOOK.md` | CC BY 4.0 |",
+         "| `data/analysis/`, `data/derived/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` "
+         "(marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |",
+         "| `data/raw/why_citations_*.csv` | CC BY 4.0, except the quotations, which are the sources' own words |",
          "| `code/`, `run_all.py` | MIT |",
          "| Third-party inputs in `data/input/` | their own terms; see `SOURCES.md` |", "",
          "## Contents", "", "```",
@@ -2199,6 +2316,10 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          "data/analysis/   dirs_county_day.csv (the panel), storms.csv, results.json, validation/,",
          "                 panel_analysis_ready.csv and .parquet (the panel with every covariate the analysis uses),",
          "                 context/ (3.2.0: cable and wireline, FEMA Individual Assistance, NCEI hazard)",
+         "data/derived/    4.0.0 checks and sensitivity tables (steps 20, 21 and 24): cause carry-over and",
+         "                 quality flags, the Delta/Zeta PDF re-read, the external headline check, the",
+         "                 Helene-Milton overlap display",
+         "data/raw/        the citations log for the page's 'Why this happens' layer",
          "code/src/        numbered pipeline steps, load.py (load_panel(), clean_rows()); code/manifest/",
          "                 hand-made tables; code/tests/",
          "examples/        quickstart.ipynb: load the panel and rebuild two headline figures",
@@ -2208,7 +2329,9 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          "                 update_procedure.md (how a new season and a new version are added and released),",
          "                 external_validation.md (the check against the FCC's 2017 season report),",
          "                 restructure_plan.md (the layout planned for 4.0.0), addendum 4.x-1 (as committed,",
-         "                 with SHA-256) and scoping_4x.md (the sources considered for 3.2.0 and 4.0.0)",
+         "                 with SHA-256) and scoping_4x.md (the sources considered for 3.2.0 and 4.0.0);",
+         "                 tables (docs/*.csv): the storm inventory, the single-report sensitivity, every",
+         "                 changed results.json value, the activations read and the manual downloads needed",
          "ERRATA.md        every change to a published number; CONTRIBUTING.md: how to report an error",
          "DATASHEET.md     the datasheet: motivation, composition, collection, uses not supported, known",
          "                 limitations, distribution and maintenance",
@@ -2252,7 +2375,9 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          "| Data | Location | Provider | Terms | Included | Size |", "|---|---|---|---|---|---|"]
     L += [f"| {a} | `{b}` | {c} | {d} | {e} | {f} |" if b.startswith("data/") else f"| {a} | {b} | {c} | {d} | {e} | {f} |"
           for a, b, c, d, e, f in avail]
-    L += ["", "Exact attribution for each source: `SOURCES.md`. Variables: `CODEBOOK.md` and `datapackage.json`.", "",
+    L += ["", "Exact attribution for each source: `SOURCES.md`. Variables: `CODEBOOK.md` and `datapackage.json`. "
+          "How the code and documentation were made, including the AI assistance and who decided what: "
+          "`AI_ASSISTANCE.md` and `docs/decisions.md`.", "",
           "## Computational requirements", "",
           ("- Python 3.13 (tested with 3.13.2 on Windows 11). Reproduced on Windows and Linux: CI rebuilds everything "
            "and runs the reproduction tests on windows-latest and ubuntu-latest with Python 3.13 on every push "
@@ -2319,8 +2444,7 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
           "use the issue form described in `CONTRIBUTING.md`.", "",
           "## Versions", "", f"{POLICY_TEXT} (`CHANGELOG.md`).", "",
           "## Disclosure", "",
-          f"Competing interests: {importlib.import_module('11_build_page').COMPETING_INTERESTS} Funding: none. The "
-          "views are the author's alone. Contact: "
+          f"{importlib.import_module('11_build_page').FUNDING_AND_INTERESTS} Contact: "
           f"{importlib.import_module('11_build_page').CONTACT_EMAIL}. AI assistance: `AI_ASSISTANCE.md`.", ""]
     write(T / "README.md", "\n".join(L))
 
@@ -2451,6 +2575,29 @@ def test_ncei_tables_match_published_when_built(built_path, published):
     if not (BUILD / built_path).exists():
         pytest.skip("needs the NCEI Storm Events files (not redistributed): set NCEI_RAW_DIR and run step 18")
     assert (BUILD / built_path).read_bytes() == (PUBLISHED / published).read_bytes(), built_path
+
+
+# 4.0.0 (M2): steps 20 to 24 write to build/derived and build/docs; each file must match its published copy byte for
+# byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
+DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
+                 "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md"]
+PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
+           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
+
+
+@built
+@pytest.mark.parametrize("built_path, published", PAIRS_4, ids=[p for p, _ in PAIRS_4])
+def test_derived_and_docs_tables_match_published(built_path, published):
+    assert (BUILD / built_path).read_bytes() == published.read_bytes(), built_path
+
+
+@built
+def test_pdf_recheck_matches_published_when_built():
+    got = BUILD / "derived" / "delta_zeta_pdf_check.csv"
+    if not got.exists():
+        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read")
+    assert got.read_bytes() == (REPO / "data" / "derived" / "delta_zeta_pdf_check.csv").read_bytes()
 
 
 @built

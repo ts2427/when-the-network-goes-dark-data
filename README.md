@@ -27,13 +27,16 @@ In `storms.csv`, `n_reports` sums to 176, not 174: DOC-375778A1 and DOC-375808A1
 
 Counts used across this repository and the page: 178 reports in scope (validated); 174 of them have county rows in the study states (the panel); 177 print a headline percent of sites out (Nate's DOC-347137A1 prints none), the base of the headline checks; and the per-storm counts sum to 176 (the shared reports above).
 
-Associations, not causes. Each FCC report carries this caveat: "The number of cell site outages in a specific area does not necessarily correspond to the availability of wireless service to consumers in that area." So the counts here describe the network, not how many people lost service.
+Associations, not causes. Every FCC report from 2018 on says: "The number of cell site outages in a specific area does not necessarily correspond to the availability of wireless service to consumers in that area." The 2017 reports carry no such caveat, but the same limit applies. So the counts here describe the network, not how many people lost service.
+
+The derived and analysis files (`data/analysis/`, `data/derived/`, the panel and `datapackage.json`) name no providers. The FCC source documents in `data/input/` are redistributed unmodified as public-domain government works; some of them name providers, and nothing derived from them carries those names.
 
 ## Which licence covers what
 
 | Part | Licence |
 |---|---|
-| `data/analysis/`, derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |
+| `data/analysis/`, `data/derived/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |
+| `data/raw/why_citations_*.csv` | CC BY 4.0, except the quotations, which are the sources' own words |
 | `code/`, `run_all.py` | MIT |
 | Third-party inputs in `data/input/` | their own terms; see `SOURCES.md` |
 
@@ -44,6 +47,10 @@ data/input/      every input, with INPUTS.csv (source, URL, retrieval time, SHA-
 data/analysis/   dirs_county_day.csv (the panel), storms.csv, results.json, validation/,
                  panel_analysis_ready.csv and .parquet (the panel with every covariate the analysis uses),
                  context/ (3.2.0: cable and wireline, FEMA Individual Assistance, NCEI hazard)
+data/derived/    4.0.0 checks and sensitivity tables (steps 20, 21 and 24): cause carry-over and
+                 quality flags, the Delta/Zeta PDF re-read, the external headline check, the
+                 Helene-Milton overlap display
+data/raw/        the citations log for the page's 'Why this happens' layer
 code/src/        numbered pipeline steps, load.py (load_panel(), clean_rows()); code/manifest/
                  hand-made tables; code/tests/
 examples/        quickstart.ipynb: load the panel and rebuild two headline figures
@@ -53,7 +60,9 @@ docs/            analysis plan (as committed, with SHA-256), addendum, decision 
                  update_procedure.md (how a new season and a new version are added and released),
                  external_validation.md (the check against the FCC's 2017 season report),
                  restructure_plan.md (the layout planned for 4.0.0), addendum 4.x-1 (as committed,
-                 with SHA-256) and scoping_4x.md (the sources considered for 3.2.0 and 4.0.0)
+                 with SHA-256) and scoping_4x.md (the sources considered for 3.2.0 and 4.0.0);
+                 tables (docs/*.csv): the storm inventory, the single-report sensitivity, every
+                 changed results.json value, the activations read and the manual downloads needed
 ERRATA.md        every change to a published number; CONTRIBUTING.md: how to report an error
 DATASHEET.md     the datasheet: motivation, composition, collection, uses not supported, known
                  limitations, distribution and maintenance
@@ -102,7 +111,7 @@ The FCC's own summary of the season, *2017 Atlantic Hurricane Season Impact on C
 | I39 | p. 14 chart: Percent of Cell Sites Out Per Day in Florida: 9/11 | 2017-09-11 | 27.1 | 27.40 | Not explained, as I37. |
 | I45 | p. 14 chart: Florida 9/17 | 2017-09-17 | 4.3 | 3.96 | Possibly Florida and the USVI together: the Sep 17 report prints 4.0% for Florida (584 of 14,730 sites), while Florida and the USVI together give 4.29% (637 of 14,836). That reading is not confirmed: the chart's other Florida points are Florida alone. |
 
-Since 3.2.0, three more checks (`code/src/15b_external_michael_olukola.py`, exploratory). The FCC's report on Hurricane Michael (DOC-357387A1, May 2019) gives 12 figures in its text: 8 can be tested, of which 7 match or are consistent and 1 differs (M5a, explained in `docs/external_validation.md`); 4 are statements with no number to test and are shown beside our series. Olukola et al. (2026): the Helene peak (4,562 sites out, 28 September 2024) and sites in the reporting area (37,717, 12.1% out) match an independent extraction exactly; the cause split is the comparison already on the page, and the county-day counts are defined differently. Their Irma peak (4,370 sites out, 11 September 2017) matches our report's rows, counting Puerto Rico and the U.S. Virgin Islands, which are outside the panel. FCC 21-99 cites Ida's report of August 31, 2021 for 699 sites out for power against 354 for damage and transport: those are the report's Louisiana totals, and our county rows sum to the same. Tables: `data/analysis/validation/external_validation_fcc_michael.csv`, `external_validation_olukola.csv` and `external_validation_fcc_21_99.csv`.
+Since 3.2.0, three more checks (`code/src/15b_external_michael_olukola.py`, exploratory). The FCC's report on Hurricane Michael (DOC-357387A1, May 2019) gives 12 figures in its text: 8 can be tested, of which 7 match or are consistent and 1 differs (M5a, explained in `docs/external_validation.md`); 4 are statements with no number to test and are shown beside our series. Olukola et al. (2026): the Helene peak (4,562 sites out, 28 September 2024) and sites in the reporting area (37,717, 12.1% out) match an independent extraction exactly; the cause split is the comparison already on the page, and their North Carolina and Tennessee county-day counts equal ours. Their Irma peak (4,370 sites out, 11 September 2017) matches our report's rows, counting Puerto Rico and the U.S. Virgin Islands, which are outside the panel. FCC 21-99 cites Ida's report of August 31, 2021 for 699 sites out for power against 354 for damage and transport: those are the report's Louisiana totals, and our county rows sum to the same. Tables: `data/analysis/validation/external_validation_fcc_michael.csv`, `external_validation_olukola.csv` and `external_validation_fcc_21_99.csv`.
 
 ## Context tables (3.2.0)
 
@@ -157,7 +166,7 @@ The 3.2.0 context tables follow addendum 4.x-1, committed on its own (2026-11-25
 | NWS zone-county file (3.2.0) | `data/input/nws/` | NOAA/NWS | Public domain | yes | 0.4 MB |
 | NCEI Storm Events details 2017-2026 (3.2.0) | not included (135 MB) | NOAA/NCEI | no licence or use statement found | no: download the c20261119 files and set NCEI_RAW_DIR | 135 MB |
 
-Exact attribution for each source: `SOURCES.md`. Variables: `CODEBOOK.md` and `datapackage.json`.
+Exact attribution for each source: `SOURCES.md`. Variables: `CODEBOOK.md` and `datapackage.json`. How the code and documentation were made, including the AI assistance and who decided what: `AI_ASSISTANCE.md` and `docs/decisions.md`.
 
 ## Computational requirements
 
@@ -203,6 +212,11 @@ python -m ruff check code examples run_all.py        # lint (ruff.toml)
 | 16 | `17_cable_wireline.py` |  | v3.2.0: cable and wireline subscribers out, per report and area |
 | 17 | `18_hazard_ncei.py` |  | v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI files are supplied: they are not redistributed) |
 | 18 | `15b_external_michael_olukola.py` |  | v3.2.0: external checks against the FCC's Michael report and Olukola et al. (2026) |
+| 19 | `20_overlap_sensitivity.py` |  | 4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived) |
+| 20 | `21_cause_quality_check.py` |  | 4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read needs poppler's pdftotext and is skipped without it (to build/derived) |
+| 21 | `22_single_report_sensitivity.py` |  | 4.0.0: storm-counties listed in a single report (to build/docs) |
+| 22 | `23_storm_inventory.py` |  | 4.0.0: the storm coverage inventory, from stored files only (to build/docs) |
+| 23 | `24_external_headline_check.py` |  | 4.0.0: our numbers against figures the FCC states in text (to build/derived) |
 
 `code/tests/test_reproduction.py` then compares `build/` with `data/analysis/`: `dirs_county_day.csv`, `storms.csv` and the validation tables byte for byte, `results.json` with numbers within a relative 1e-8 (absolute 1e-12 near zero) and everything else exactly, and the analysis-ready panel value by value. `code/tests/test_datapackage.py` checks `datapackage.json` with frictionless (`frictionless validate datapackage.json`: 0 errors).
 
@@ -277,4 +291,4 @@ major: an existing published value, or the meaning of a variable, changes; minor
 
 ## Disclosure
 
-Competing interests: The author works for a cable operator. This is independent work on public data only; no employer data, time or resources were used, and the employer has no role in it. Funding: none. The views are the author's alone. Contact: timothy@thresholddatasciences.com. AI assistance: `AI_ASSISTANCE.md`.
+Funding: none. Independent work on public data; the views are the author's alone. Contact: timothy@thresholddatasciences.com. AI assistance: `AI_ASSISTANCE.md`.

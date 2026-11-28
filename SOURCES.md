@@ -12,8 +12,9 @@ Areas Impacted by* [storm], 180 reports, 2017-2026, each cited by its EDOCS DOC 
 and .txt). Retrieved 2026-11-22 (UTC; first file 19:55 UTC). U.S. government work; public domain in the United States.
 The FCC's DIRS notices (activation, area changes, deactivation) are in `data/input/notices/`.
 
-Each report carries this caveat: "The number of cell site outages in a specific area does not necessarily correspond
-to the availability of wireless service to consumers in that area."
+Every report from 2018 on carries this caveat: "The number of cell site outages in a specific area does not
+necessarily correspond to the availability of wireless service to consumers in that area." The 2017 reports carry no
+such caveat, but the same limit applies.
 
 Rules cited for dates: FCC 22-50 (Mandatory Disaster Response Initiative, adopted June 27, 2022;
 `data/input/rules/FCC-22-50A1_Rcd.pdf`), compliance from May 1, 2024 per the FCC's MDRI page

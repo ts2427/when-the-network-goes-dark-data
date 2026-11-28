@@ -2553,8 +2553,8 @@
           ""
         ]
       },
-      "hash": "sha256:9d8f53a374373e2b6044a54821bb481940baf5fa4b329e41659d1307ebccfc51",
-      "bytes": 1661
+      "hash": "sha256:026f7730f113ad4ea90274a25420960f25f466381905139eefd2b9c5c36e1f72",
+      "bytes": 1562
     },
     {
       "name": "external_validation_fcc_21_99",
@@ -2639,14 +2639,757 @@
       "bytes": 611
     },
     {
+      "name": "cause_carryover_check",
+      "path": "data/derived/cause_carryover_check.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Cause carry-over check",
+      "description": "Counties listed in both storms of a pair (Laura then Delta, Sally then Zeta, Helene then Milton): the earlier storm's last report listing the county against the later storm's first. Written by code/src/21_cause_quality_check.py. Descriptive; no causal claim.",
+      "schema": {
+        "fields": [
+          {
+            "name": "pair",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "fips",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before_doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before_report_date",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before_sites_out",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before_damage",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before_transport",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before_power",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after_doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after_report_date",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after_sites_out",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after_damage",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after_transport",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after_power",
+            "type": "integer",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:92b3742ee10c32f7a1b331704f0b40d494b7880f7b2d897ff61209b33804bfda",
+      "bytes": 20503
+    },
+    {
+      "name": "cause_quality_flags",
+      "path": "data/derived/cause_quality_flags.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Cause-coding flags by storm and state",
+      "description": "anomalous or ok, with the reason; code/src/21_cause_quality_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "flag",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:0ce35429a87282fd697f4486d772c1d270fccef5c8c985b44ae4f2cd484a50f4",
+      "bytes": 7040
+    },
+    {
+      "name": "cause_shares_sensitivity",
+      "path": "data/derived/cause_shares_sensitivity.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Pooled cause shares with and without Delta and Zeta",
+      "description": "Chapter 5's pooled shares (percent of site-reports), reproduced, then without the two flagged storms; code/src/21_cause_quality_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "panel",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "power",
+            "type": "number",
+            "description": "See the resource description."
+          },
+          {
+            "name": "transport",
+            "type": "number",
+            "description": "See the resource description."
+          },
+          {
+            "name": "damage",
+            "type": "number",
+            "description": "See the resource description."
+          },
+          {
+            "name": "unattributed",
+            "type": "number",
+            "description": "See the resource description."
+          },
+          {
+            "name": "overattributed",
+            "type": "number",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sites_out_report_sum",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "n_storms",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "n_reports",
+            "type": "integer",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:e50b3635dcbba0b0db30c2d923d392db62d487573d458f1c0747cfb3d2ae2783",
+      "bytes": 380
+    },
+    {
+      "name": "delta_zeta_pdf_check",
+      "path": "data/derived/delta_zeta_pdf_check.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Delta and Zeta county rows read again from the PDFs",
+      "description": "Every county row of DOC-367454A1 and DOC-367895A1 re-read with poppler's pdftotext and compared with the panel; code/src/21_cause_quality_check.py (needs pdftotext).",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "state_county",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "in",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sites_served_pdf",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sites_out_pdf",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "out_damage_pdf",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "out_transport_pdf",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "out_power_pdf",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sites_served_panel",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sites_out_panel",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "out_damage_panel",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "out_transport_panel",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "out_power_panel",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "match",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "fields_differing",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:76e18ec2f9a54b2d16faeb2b0b93c47dd984fd8fad9f41f584ca9e92dd68ccb7",
+      "bytes": 10260
+    },
+    {
+      "name": "external_headline_check",
+      "path": "data/derived/external_headline_check.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Our numbers against figures the FCC states in text",
+      "description": "One row per figure; match y, n or partial, each mismatch explained; code/src/24_external_headline_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "source",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "claim",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "our_value",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "match",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:64eb981d4ad93faa8f98465c1f89aa8fc0f13d3f748c784f61ca144697e512b6",
+      "bytes": 12252
+    },
+    {
+      "name": "sensitivity_helene_milton_overlap",
+      "path": "data/derived/sensitivity_helene_milton_overlap.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sensitivity display without the Helene-Milton overlap counties",
+      "description": "The plan's display, run late (M12, 2026-11-28): chapters 3, 4, 7 and 8 with and without the counties listed in both storms' reports; code/src/20_overlap_sensitivity.py. Values are text (some are intervals or 'no median').",
+      "schema": {
+        "fields": [
+          {
+            "name": "panel",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sample",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:e2e4f3958bc7eed53e2a5b786797ffe2f7d2367e9357003c06cdc68079631a83",
+      "bytes": 3045
+    },
+    {
+      "name": "why_citations_2026_11_28",
+      "path": "data/raw/why_citations_2026-11-28.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Citations log for the page's 'Why this happens' layer",
+      "description": "One row per claim: the source, the quote that supports it and its status. The quotations are the sources' own words and are not covered by this dataset's licence.",
+      "schema": {
+        "fields": [
+          {
+            "name": "claim_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "page_section",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "claim_text",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "source_title",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "retrieved_utc",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "supporting_quote",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:694ff6ee2150535ffb19ff30692e0e7de04844f068d77b76f0247b96105a0c9b",
+      "bytes": 33022
+    },
+    {
+      "name": "storm_inventory",
+      "path": "docs/storm_inventory.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Storm coverage inventory",
+      "description": "Every DIRS activation listed by the FCC or in the stored files, with its status; code/src/23_storm_inventory.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "event",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "hazard_type",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "states_or_territories",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "in_dataset",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "report_count_known",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "has_county_tables",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "has_cause_columns",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "in_region",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "example_doc_url",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "checked_utc",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:8eec5ad2c46e522b3828a68523ea1395f62c485dc0d797b4b4598d919b8899ff",
+      "bytes": 12364
+    },
+    {
+      "name": "dirs_activations",
+      "path": "docs/dirs_activations.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "DIRS activations read from the FCC's storm pages",
+      "description": "Written by code/src/19_activations.py from the stored pages; an input to step 23.",
+      "schema": {
+        "fields": [
+          {
+            "name": "event",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "event_type",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "nhc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "dirs_activation_date",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "first_report",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "last_report",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "n_reports",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "table_columns",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "reason",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "page_url",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "on_fcc_listing",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:bed03961ed7af089362745ebbda509c642cfc1381524cc942a29e5c46e6806a0",
+      "bytes": 20155
+    },
+    {
+      "name": "sensitivity_single_report_counties",
+      "path": "docs/sensitivity_single_report_counties.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Sensitivity display: storm-counties listed in a single report",
+      "description": "code/src/22_single_report_sensitivity.py. Values are text (some are intervals).",
+      "schema": {
+        "fields": [
+          {
+            "name": "panel",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "measure",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "value",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sample",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:9d009b548e13db4760df3fcaba2a842a3c1b318e18a7e031592f6886af48637e",
+      "bytes": 5289
+    },
+    {
+      "name": "changes_4_0_0_results",
+      "path": "docs/changes_4_0_0_results.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Every results.json value that changed in 4.0.0",
+      "description": "One row per changed value, before and after.",
+      "schema": {
+        "fields": [
+          {
+            "name": "version",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "path",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "before",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "after",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:caca75cef56a9ac12e7e3dd9f3d0f295817884cd9107028398ee10e5628f5b9d",
+      "bytes": 217492
+    },
+    {
+      "name": "manual_downloads_needed",
+      "path": "docs/manual_downloads_needed.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Documents to be downloaded by hand",
+      "description": "Requests refused or not made under the access rules, by part.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "url",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "purpose",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "part",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:bcde61ea2dd531717b34a994070cb2c79d7d1a8bc31bb2255dbbd702232fc1ef",
+      "bytes": 6276
+    },
+    {
       "name": "results",
       "path": "data/analysis/results.json",
       "format": "json",
       "mediatype": "application/json",
       "title": "Every number on the page",
       "description": "Chapter results with intervals, n and method, written by code/src/10_analysis.py (chapters 1-9) and 12_v2_analysis.py (chapters 10-14); floats to 10 significant digits.",
-      "hash": "sha256:8935224bbea018b5c9f9074aa9e5fc039ced576c0d091835dad39f58d42f0a65",
-      "bytes": 978296
+      "hash": "sha256:72656de052629f961e3d8f47e587d5b06aa8e30aab1da13b8d96b40d6fa9e529",
+      "bytes": 978429
     },
     {
       "name": "datasheet",
@@ -2655,8 +3398,8 @@
       "mediatype": "text/markdown",
       "title": "Datasheet for the dataset",
       "description": "Motivation, composition, collection, preprocessing, uses (and uses not supported), known limitations, distribution and maintenance, following Gebru et al.'s Datasheets for Datasets; every number generated from results.json or the data.",
-      "hash": "sha256:52659845bc9603177fa51fcb7dd4b94422411f813bb7bc83cdd987aa78f6f017",
-      "bytes": 29129
+      "hash": "sha256:67ab6e7b7ad90d816166a2b9f529922334c67aebd5566e56ba0354b40572ef34",
+      "bytes": 29957
     },
     {
       "name": "analysis_plan_as_committed",
