@@ -135,3 +135,95 @@ Only entries marked VERIFIED in `docs/literature.md` are cited. For the rules: F
 
 ## Future covariates (not in this version)
 - FCC Broadband Map county summaries (cable, fiber, fixed wireless availability): dropped from this version on 2026-11-22 after broadbandmap.fcc.gov/robots.txt returned 403.
+
+## Addendum — proposed, not yet run (2026-11-28)
+
+Tim's Part G, 2026-11-28. Six analyses are pre-specified here before any of them is computed. None has been run, and no
+number below is a result. Each will run only after this addendum is committed. Each is exploratory: its results go in
+new files and change no existing value. Each reports its result whatever it is.
+
+### (a) Battery-to-outage transition (day resolution, county level)
+- **Outcome:** a county's first report with at least 5% of its cell sites out (onset), in a discrete-time hazard over
+  its reports.
+- **Exposure:**
+  - EAGLE-I's share of customers out, matched to each report's "as of" time (the nearest prior 15-minute record, within
+    15 minutes), at lags of 0, 4, 8, 24 and 48 hours;
+  - the county's share of sites on backup power in the previous report.
+- **Model:** a discrete-time complementary log-log hazard, with an interval-length offset, storm fixed effects and
+  county-clustered intervals; one model per lag.
+- **Storms:** those with the backup-power column and an EAGLE-I release: Laura and Delta (2020); Ian and Nicole (2022);
+  Idalia (2023); Beryl, Debby, Francine, Helene and Milton (2024). Isaias 2026 has no EAGLE-I release yet.
+- **Support:** the hazard ratio for power out is above 1, with its 95% interval excluding 1, at the 4-hour or 8-hour
+  lag, and larger there than at lag 0 (consistent with batteries lasting four to eight hours, per the FCC's January 16,
+  2025 letter).
+- **No support:** every lag's interval includes 1, or the lags show no ordering.
+- **Labelling:** day resolution and county level. The data see one snapshot a day and no individual battery.
+
+### (b) Social vulnerability, measured three ways
+- **Outcome:** the main chapter-8 outcome: the time for a storm-county to stay below 5% of sites out.
+- **Exposure:**
+  - primary: the quartile of SVI Theme 1 (socioeconomic, `svi_socioeconomic`);
+  - alternate: overall SVI (`svi_overall`, the published model);
+  - alternate: FEMA National Risk Index social vulnerability. It is not yet in the project; downloading it needs Tim's
+    approval.
+- **Control:** RUCA. It is tract-level, so the county's population share in metropolitan tracts (RUCA 1 to 3) is used.
+- **Model:** the published chapter-8 model (cloglog, storm fixed effects, wind zone, distance and wind) plus RUCA; the
+  same storms.
+- **Support:** the most vulnerable quartile's hazard ratio has a 95% interval excluding 1 under the primary measure.
+- **No support:** the interval includes 1.
+- **Reporting:** all three measures are reported, whatever the results, with the plan's censoring sensitivities.
+
+### (c) Hazard layers and the slow tail
+- **Outcome:** whether a storm-county is still at or above 5% of sites out 7 days after its first report at or above 5%
+  (the slow tail). Counties that leave the reports before day 7 are censored, as in chapter 8.
+- **Exposure:**
+  - county maximum storm surge or high-water mark (the NHC Tropical Cyclone Reports' tables; USGS ScienceBase STN
+    releases where they exist);
+  - storm-total rainfall (Stage IV, or MRMS where available, averaged over the county);
+  - NFIP claims per housing unit (OpenFEMA).
+- **Model:** the chapter-8 hazard with each layer added in turn and then together, with leave-one-storm-out
+  calibration.
+- **Storms:** those with each layer (surge applies to coastal counties only); downloads need Tim's approval
+  (`docs/STORM_COVERAGE.md`).
+- **Support:** a layer's hazard ratio is below 1 (slower recovery), with its 95% interval excluding 1, and adding it
+  improves held-out calibration.
+- **No support:** intervals include 1, or calibration does not improve.
+
+### (d) Carry-over of damage coding (a formal version of Part B)
+- **Outcome:** a county's damage-coded sites in the later storm's first report that lists it, as a share of its sites
+  out.
+- **Exposure:** the county was in the earlier storm's reports, and its sites out and damage-coded sites at the earlier
+  storm's last report.
+- **Controls:** the later storm's wind zone, distance and wind.
+- **Model:** a binomial GLM (damage among sites out), with storm-pair fixed effects and county-clustered intervals.
+- **Storm pairs:** every pair in the panel whose DIRS activations are at most 60 days apart and whose reports share
+  counties: Laura and Delta, Sally and Zeta, Helene and Milton, and any other pair the rule finds, listed before
+  fitting.
+- **Support:** the odds ratio for overlap counties is above 1, with its 95% interval excluding 1.
+- **No support:** the interval includes 1.
+- **Wording:** descriptive. A higher damage share would show that coding differs in overlap counties, not why.
+
+### (e) California, exploratory
+- **Outcome:** a county's peak share of cell sites out in each California DIRS activation (wildfires, power shutoffs).
+- **Exposure:** the county's share of area in Tier 2 or Tier 3 High Fire-Threat Districts, before and after July 16,
+  2021, the 72-hour rule's deadline.
+- **Model:** a pre/post comparison by HFTD share, with event fixed effects (difference in differences, descriptive).
+- **Events:** California activations, which are not in the panel; their reports need manual download (pending).
+- **Support:** a post-period reduction in high-HFTD counties relative to low ones, with an interval excluding 0.
+- **No support:** otherwise.
+- **Caveats, stated with any result:**
+  - heavy confounding (events differ in kind and size);
+  - compliance was incomplete by the deadline (CPUC Public Advocates Office, 2022);
+  - mobile generators count toward the requirement;
+  - power-shutoff reports have no site counts (Tim's research summary).
+
+### (f) IODA as an independent recovery signal
+- **First:** read IODA's terms of use. If they forbid redistribution, only derived summary statistics are published.
+- **Outcome:** for each storm and state, the time for IODA's active-probing signal to return to its pre-storm
+  baseline.
+- **Comparison:** the time for the state's DIRS restored share to reach 50% and 90%.
+- **Model:** a Spearman rank correlation across storm-states, with a storm-bootstrap interval. It is kept as a separate
+  layer and never merged into the panel.
+- **Storms:** 2017 to 2026 in the study states, where IODA has data.
+- **Support:** a positive correlation, with its interval excluding 0.
+- **No support:** otherwise.
