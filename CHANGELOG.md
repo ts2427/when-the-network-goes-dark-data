@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, stated exactly): major: an existing published value, or the meaning of a variable, changes; minor: rows, storms, files or variables are added and every existing published value is unchanged; patch: no value changes (bytes may change, for example a format or documentation fix, and the changelog says so).
 
-## [4.0.0] - 2026-11-27
+## [4.0.0] - 2026-11-29
 
 Corrections from an independent fine-tooth review of v3.2.1 and a search of the wider public FCC record. **Published
 numbers change**, so this is a major version: headline values are in `ERRATA.md`; every changed `results.json`

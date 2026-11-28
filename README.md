@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24477809.svg)](https://doi.org/10.5281/zenodo.24477809) [![CI](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml/badge.svg)](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml)
 
-Version 4.0.0 (2026-11-27). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
+Version 4.0.0 (2026-11-29). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
 
 The data and code behind the page *When the Network Goes Dark* (https://thresholddatasciences.com/analysis/when-the-network-goes-dark/): a county-by-report panel of FCC DIRS cell-site outages for 22 storms in ten Gulf and Southeast states, 2017-2026, each report checked against its printed totals, joined to power outages (EAGLE-I), storm tracks (NHC), social vulnerability (CDC/ATSDR SVI) and broadband provider counts (FCC BDC). Every number on the page is in `data/analysis/results.json`, and `run_all.py` rebuilds it and the panel from `data/input/`.
 
@@ -127,7 +127,7 @@ To our knowledge, this is the first openly licensed, versioned, DOI-archived cou
 
 - Olukola, O., Addeh, O. D., Konan, E. A., & Rahimi, N. (2026). *The towers were standing: A cause decomposition of cellular outages during Hurricane Helene* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944 Helene only, from the same FCC reports; its abstract says the dataset is released, and its arXiv record links none (checked November 28, 2026). This dataset adds 22 storms, county reports linked to power outages (EAGLE-I), storm hazard (NHC tracks and wind fields) and social vulnerability (SVI), and a public, versioned release. This page uses it as a check (chapter 4 and the methods).
 - Andrews, J. R. (2026, July 7). Which communities go dark in a storm? *Digital Beat*. Benton Institute for Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm A related effort: a census-tract index of broadband outage risk (HABRI) for North Carolina and Tennessee, built from public pre-storm data and checked against Helene, including the county outage reports providers filed with the FCC; it estimates risk, where this work records the outages the FCC reported.
-- Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. https://doi.org/10.1061/AJRUA6.RUENG-1285 Ten hurricanes in eight states at county level, to predict outages; we found no public data release. This work is a checked record of the outages the FCC reported, not a prediction.
+- Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. https://doi.org/10.1061/AJRUA6.RUENG-1285 Ten hurricanes in eight states at county level, to predict outages; I found no public data release. This work is a checked record of the outages the FCC reported, not a prediction.
 - Anonymous. (n.d.). *grid-to-lifeline-site: Interactive companion site, cross-infrastructure dependency and resilience across nine Florida hurricanes* [Source code]. GitHub. Retrieved November 25, 2026, from https://github.com/ac5907846/grid-to-lifeline-site Florida only, the companion to a manuscript under review, with no licence stated; this work covers ten states under CC BY 4.0.
 - Reed, D. A., & Wang, S. (2018). Numerical modeling of power delivery and telecommunications infrastructure for Hurricanes Harvey and Irma. In *Forensic Engineering 2018* (pp. 1008–1016). American Society of Civil Engineers. https://doi.org/10.1061/9780784482018.097 Models power and telecommunications for two 2017 storms; this work records what the reports show for every storm in scope.
 - Feeny, N., White, A., & Guikema, S. (2026). A quantitative spatial approach to estimate cellular network coverage during natural hazards using publicly available data. *Journal of Infrastructure Preservation and Resilience, 7*, 14. https://doi.org/10.1186/s43065-026-00176-0 Simulates where cell coverage is likely to be lost (Ann Arbor, Michigan, under high winds); this work uses observed outages.
@@ -212,11 +212,12 @@ python -m ruff check code examples run_all.py        # lint (ruff.toml)
 | 16 | `17_cable_wireline.py` |  | v3.2.0: cable and wireline subscribers out, per report and area |
 | 17 | `18_hazard_ncei.py` |  | v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI files are supplied: they are not redistributed) |
 | 18 | `15b_external_michael_olukola.py` |  | v3.2.0: external checks against the FCC's Michael report and Olukola et al. (2026) |
-| 19 | `20_overlap_sensitivity.py` |  | 4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived) |
-| 20 | `21_cause_quality_check.py` |  | 4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read needs poppler's pdftotext and is skipped without it (to build/derived) |
-| 21 | `22_single_report_sensitivity.py` |  | 4.0.0: storm-counties listed in a single report (to build/docs) |
-| 22 | `23_storm_inventory.py` |  | 4.0.0: the storm coverage inventory, from stored files only (to build/docs) |
-| 23 | `24_external_headline_check.py` |  | 4.0.0: our numbers against figures the FCC states in text (to build/derived) |
+| 19 | `19_activations.py` |  | 4.0.0: the DIRS activation inventory, from the manifest, the parsed tables and the FCC listing (to build/docs) |
+| 20 | `20_overlap_sensitivity.py` |  | 4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived) |
+| 21 | `21_cause_quality_check.py` |  | 4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read needs poppler's pdftotext and is skipped without it (to build/derived) |
+| 22 | `22_single_report_sensitivity.py` |  | 4.0.0: storm-counties listed in a single report (to build/docs) |
+| 23 | `23_storm_inventory.py` |  | 4.0.0: the storm coverage inventory, from stored files only (to build/docs) |
+| 24 | `24_external_headline_check.py` |  | 4.0.0: our numbers against figures the FCC states in text (to build/derived) |
 
 `code/tests/test_reproduction.py` then compares `build/` with `data/analysis/`: `dirs_county_day.csv`, `storms.csv` and the validation tables byte for byte, `results.json` with numbers within a relative 1e-8 (absolute 1e-12 near zero) and everything else exactly, and the analysis-ready panel value by value. `code/tests/test_datapackage.py` checks `datapackage.json` with frictionless (`frictionless validate datapackage.json`: 0 errors).
 
@@ -277,7 +278,7 @@ The repository is archived on Zenodo. For specific numbers, cite the version DOI
 - Version 3.1.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24537335
 - Version 3.2.0: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24542647
 - Version 3.2.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24595378
-- Version 4.0.0 (this one) gets its own DOI when it is released; until then, cite the concept DOI.
+- Version 4.0.0 (this one): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 4.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809 (the concept DOI with the version number; the version's own DOI is on its Zenodo record once it is published, and nothing in this archive needs it).
 
 `CITATION.cff` lists every DOI, and GitHub's "Cite this repository" button reads it.
 
@@ -291,4 +292,4 @@ major: an existing published value, or the meaning of a variable, changes; minor
 
 ## Disclosure
 
-Funding: none. Independent work on public data; the views are the author's alone. Contact: timothy@thresholddatasciences.com. AI assistance: `AI_ASSISTANCE.md`.
+Unfunded work on public data. The views are the author's alone. Contact: timothy@thresholddatasciences.com. AI assistance: `AI_ASSISTANCE.md`.

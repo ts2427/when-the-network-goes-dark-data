@@ -77,31 +77,46 @@ Power outages come from ORNL/DOE EAGLE-I, released yearly. The 2026 file is expe
 
 ## 6. Release steps
 
-1. **Version.** Semantic versioning (see `CHANGELOG.md`; stated exactly since 4.0.0, Tim's policy of 2026-11-27):
-   major = an existing published value or the meaning of a variable changes; minor = rows, storms, files or
-   variables are added and every existing published value is unchanged; patch = no value changes (bytes may change,
-   and the changelog says so). A new season changes pooled results (medians, pooled shares), so it is a major version
-   unless it is published as a separate module (`docs/roadmap_modules.md`). `code/tests/test_version_guard.py` in
-   the data repository fails if a published file changes while the major number in `CITATION.cff` does not. Set `VERSION` and `RELEASE_DATE` in
-   `src/14_data_repo.py` (it writes `CITATION.cff`, the README and `datapackage.json`) and `DATA_VERSION` in
-   `src/11_build_page.py`.
-2. **CHANGELOG.** Move the "Unreleased" notes in `src/14_data_repo.py`'s changelog under the new version and date,
-   saying what was added, what changed and what did not.
-3. **Commit and push** the data repository (`main`), then create the GitHub release: tag `v<version>` on that commit,
-   title `v<version>`, notes from the CHANGELOG. Do not create a release from anything else.
-4. **Zenodo.** The release is archived automatically and appears under the concept DOI (10.5281/zenodo.24477809)
-   within a few minutes. Read the new record and confirm which DOI is the version DOI. Then edit the record: Zenodo's
-   GitHub integration files every version as **Software**; set **Resource type** to **Dataset** and publish the
-   edit (the DOIs do not change). Log it.
-5. **Version DOI on the page.** Set `VERSION_DOI` and `ZENODO_FILE` (from the new record's file entry) in
-   `src/11_build_page.py`, add the new DOI to `CITATION.cff`'s identifiers through `src/14_data_repo.py`, rebuild
-   the page and the site, check the How to cite box and the Dataset JSON-LD (validator.schema.org), and push.
-   Links that point to the files behind the page use the new tag.
-6. **Links to files new in this version.** When 4.0.0 is minted: update the page's DOI and file links from 3.2.1 to
-   4.0.0 (`DATA_VERSION`, `CONTEXT_VERSION`, `VERSION_DOI` and `ZENODO_FILE` in `src/11_build_page.py`), and turn the
-   plain file paths of files that exist only from 4.0.0 on into links at the new tag: chapter 7's
-   `docs/sensitivity_single_report_counties.csv`, and every other plain `docs/` or `data/` path added in 4.0.0 (Tim's
-   instruction, 2026-11-28). Then rebuild, run `tools/check_release_data.py` in the site against the tag, and check
-   that every link on the page resolves.
+Since 4.0.0 (Tim, 2026-11-28): the data repository archives to Zenodo through the GitHub integration, which mints the
+version DOI when the release is published and cannot reserve one beforehand (reserving one on a manual draft would give
+the version two DOIs). So nothing in the archive needs the version DOI: every archived file (`CITATION.cff`,
+`.zenodo.json`, the README, the DATASHEET and the page builder's defaults) cites the concept DOI 10.5281/zenodo.24477809
+with the version number, and the version DOI, once minted, is set only in the site. Releasing never needs a commit to
+the data repository after the tag.
+
+**Before the release, on the release branch.**
+
+- **Version.** Semantic versioning (see `CHANGELOG.md`; stated exactly since 4.0.0, Tim's policy of 2026-11-27):
+  major = an existing published value or the meaning of a variable changes; minor = rows, storms, files or variables
+  are added and every existing published value is unchanged; patch = no value changes (bytes may change, and the
+  changelog says so). A new season changes pooled results (medians, pooled shares), so it is a major version unless it
+  is published as a separate module (`docs/roadmap_modules.md`). `code/tests/test_version_guard.py` in the data
+  repository fails if a published file changes while the major number in `CITATION.cff` does not.
+- **One switch.** Set `DATA_VERSION` and `RELEASE_DATE_4_0_0` (the release date) in `src/11_build_page.py` and
+  `VERSION` in `src/14_data_repo.py` (which writes `CITATION.cff`, `.zenodo.json`, the README and
+  `datapackage.json`), and in the site set `DATA_REF = "v<version>"` and `DATA_VERSION_TAGGED = True` in `tabs.py`, so
+  every repository link points at the tag before the tag exists. `tests/test_review_fixes_4_0_0.py`
+  (`test_one_version_switch`) fails if these disagree or if any link targets a branch. The tag's links do not resolve
+  until step 2 below.
+- **CHANGELOG.** Move the "Unreleased" notes under the new version and date: what was added, what changed and what did
+  not.
+- **Checks.** run_all, every test suite, the version guard, frictionless, the site's checks; push the release branches.
+
+**Then, in this order.**
+
+1. **Merge** the data repository's `release-<version>` into `main`.
+2. **Tag** `v<version>` on that merge commit.
+3. **Publish the GitHub release** from the tag (title `v<version>`, notes from the CHANGELOG). Zenodo archives it and
+   mints the version DOI. Do not create a release from anything else.
+4. **Check the Zenodo record**: the version (`<version>`), the files (the repository archive at the tag), the licence
+   (CC BY 4.0) and that it sits under the concept DOI (10.5281/zenodo.24477809). Zenodo's GitHub integration files
+   every version as **Software**: set **Resource type** to **Dataset** and publish the edit (the DOIs do not change).
+   Log it.
+5. **Set the version DOI in the site**: `hurricane_version_doi` in `site.yaml`. The site build then shows it on the page
+   (the How to cite box, the Reproduce paragraph and the Dataset JSON-LD); without it the page cites the concept DOI.
+   Rebuild, and run `tools/check_release_data.py` against the tag (`--data-branch v<version>`).
+6. **Merge** the site's `release-<version>` into `main`, and deploy.
+7. **Check the live page** (How to cite, the DOI and tag links, the Dataset JSON-LD at validator.schema.org) and run
+   F-UJI on the version DOI.
 
 First done for version 2.0.0 (record 24477811; resource type set to Dataset by the author on 2026-11-23).
