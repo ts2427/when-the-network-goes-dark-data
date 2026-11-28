@@ -494,6 +494,8 @@ def copy_docs(T: Path) -> None:
                  "external_review_2026-11-27.zip", "sensitivity_single_report_counties.csv",
                  "manual_downloads_needed.csv", "scoping_earlier_years.md"):
         copy(ROOT / "docs" / name, T / "docs" / name)
+    # Part A (2026-11-28): the citations log, at the path Tim gave (data/raw/ is ignored in the private project)
+    copy(ROOT / "data" / "raw" / "why_citations_2026-11-28.csv", T / "data" / "raw" / "why_citations_2026-11-28.csv")
     copy(ROOT / "examples" / "quickstart.ipynb", T / "examples" / "quickstart.ipynb")
     copy(ROOT / "ruff.toml", T / "ruff.toml")
 
@@ -1117,7 +1119,7 @@ def datasheet_md(T: Path) -> None:
         f"- **Funding.** {step11.FUNDING}",
         f"- **Competing interests.** {step11.COMPETING_INTERESTS}",
         f"- **Novelty.** {step11.NOVELTY}",
-        "- **Related work.** " + page_keys(" ".join(f"{c} {d}" for c, d in step11.RELATED_WORK_ITEMS)), "",
+        "- **Related work.** " + page_keys(" ".join(f"{c} {d}" for c, d in step11.related_work_items())), "",
         "## Composition", "",
         f"- **Instances.** One row per county per FCC DIRS report: {n0(v('n_county_days'))} county-report rows "
         f"(`data/analysis/dirs_county_day.csv`) from {v('n_reports_used')} reports for {v('n_storms')} storms, "
@@ -2133,7 +2135,7 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          *context_section(),
          "## Related work", "",
          f"{step11_mod().NOVELTY}", "",
-         *[f"- {c} {d}" for c, d in step11_mod().RELATED_WORK_ITEMS], "",
+         *[f"- {c} {d}" for c, d in step11_mod().related_work_items()], "",
          "## Analysis plan", "",
          f"The analysis plan was committed on November 22, 2026, in the project's private version-controlled "
          f"repository (commit {plan['commit']}, {plan['committed']}), before any recovery outcome was computed. The "

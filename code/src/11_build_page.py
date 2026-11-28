@@ -21,6 +21,8 @@ from pathlib import Path
 
 import pandas as pd
 
+import why_layer as why_text
+
 from config import DOWNLOADS_LOG, OPENFEMA_DISCLAIMER, OUTPUT, PROCESSED, RAW, ROOT
 
 SITE = ROOT.parent
@@ -757,8 +759,14 @@ DISCLOSURE = f"Competing interests: {COMPETING_INTERESTS} Funding: none. The vie
 RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or official page (docs/literature.md)
     ("Olukola, O., Addeh, O. D., Konan, E. A., & Rahimi, N. (2026). *The towers were standing: A cause decomposition "
      "of cellular outages during Hurricane Helene* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944",
-     "Helene only, from the same FCC reports; the preprint gives no link to its dataset, which is not yet deposited. "
-     "This page uses it as a check (chapter 4 and the methods)."),
+     "Helene only, from the same FCC reports; its abstract says the dataset is released, and its arXiv record links "
+     "none (checked November 28, 2026). This dataset adds {n_storms} storms, county reports linked to power outages "
+     "(EAGLE-I), storm hazard (NHC tracks and wind fields) and social vulnerability (SVI), and a public, versioned "
+     "release. This page uses it as a check (chapter 4 and the methods)."),
+    (why_text.BENTON,
+     "A related effort: a census-tract index of broadband outage risk (HABRI) for North Carolina and Tennessee, built "
+     "from public pre-storm data and checked against Helene, including the county outage reports providers filed with "
+     "the FCC; it estimates risk, where this work records the outages the FCC reported."),
     ("Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of "
      "Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. "
      "https://doi.org/10.1061/AJRUA6.RUENG-1285",
@@ -808,7 +816,10 @@ RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or officia
      "Federal Register 2026-13155, 91 FR 39516.",
      "The rules behind the reports; chapter 12 describes the periods they define."),
 ]
-RELATED_WORK = [f"{c} {d}" for c, d in RELATED_WORK_ITEMS]
+def related_work_items() -> list:
+    """RELATED_WORK_ITEMS with the storm count from results.json (every number on the page from code)."""
+    n = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))["chapter_1"]["headlines"]["n_storms"]["value"]
+    return [(c, d.replace("{n_storms}", str(n))) for c, d in RELATED_WORK_ITEMS]
 # README and datasheet only, not a page headline (Tim's wording, 2026-11-25)
 NOVELTY = ("To our knowledge, this is the first openly licensed, versioned, DOI-archived county-by-report panel of FCC "
            "DIRS cell-site outages spanning multiple hurricanes and states, validated against the reports' printed "
@@ -1274,6 +1285,7 @@ def chapter_blocks(r: dict) -> dict:
         f"(median {n0(sd['value'])}, range {n0(sd['min'])} to {n0(sd['max'])}, {sd['n']} storms) count only to each "
         f"storm's last report. These medians, ranges and counts leave out {_and([x['storm'] for x in left])} (note "
         f"above).\n")
+    add(why_text.recovery_box(r))
 
     # 5
     L = S[5] = []
@@ -1302,6 +1314,7 @@ def chapter_blocks(r: dict) -> dict:
         f"page's Helene shares are damage {f1(ext['ours_converted']['damage'])}%, power "
         f"{f1(ext['ours_converted']['power'])}% and transport {f1(ext['ours_converted']['transport'])}%, against their "
         f"{f1(ext['paper']['damage'])}%, {f1(ext['paper']['power'])}% and {f1(ext['paper']['transport'])}%.\n")
+    add(why_text.causes_box(r))
 
     # 6
     L = S[6] = []
@@ -1336,6 +1349,7 @@ def chapter_blocks(r: dict) -> dict:
     add("**Exhibit.**\n\n[figure:fig-zone]\n\n[figure:fig-distance]\n")
     add(f"**What it means.** With wind zone in the model, the intervals for distance and for the storm's intensity "
         f"include no association (model in the methods). {c7['page_text']['storm_misses']}\n")
+    add(why_text.exposure_box(r))
 
     # 8
     L = S[8] = []
@@ -2027,6 +2041,13 @@ def page_body(r: dict, mdata: dict, lookup: dict, methods: str) -> str:
             L += blocks[key]
             if key == 6:
                 L += [f"#### {SUBSECTION_12[0]} {{#{SUBSECTION_12[1]}}}\n", EXPLORATORY_TAG, *v2[12]]
+                L.append(why_text.power_box(r))
+            if key == 8:
+                L.append(why_text.svi_box(r))
+            if key == 13:
+                L.append(why_text.providers_box(r))
+            if key == 11:
+                L += why_text.backup_section(r)
             if key == 14:
                 L.append(external_check_paragraph())
     L += takeaways_section(r)
@@ -2239,10 +2260,13 @@ def tail_sections() -> str:
     L = []
     add = L.append
     add("## Related work\n")
-    add(details("Show related work", "\n".join(f"- {item}" for item in RELATED_WORK), "section-collapse"))
+    add(details("Show related work", "\n".join(f"- {c} {d}" for c, d in related_work_items()), "section-collapse"))
     add("")
     add("## Sources\n")
     add(details("Show sources", "\n".join(f"- {line}" for line in sources_list()), "section-collapse"))
+    add("")
+    add("## References\n")  # the works cited in "Why this happens", the backup-power section and the cause limitations
+    add(details("Show references", "\n".join(f"- {line}" for line in why_text.REFERENCES), "section-collapse"))
     add("")
     add(CITE_MARKER)
     add("## Download the data\n")
