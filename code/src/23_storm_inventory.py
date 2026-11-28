@@ -14,9 +14,9 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from config import DOCS, DOCS_BUILT, MANIFEST, STORM_LISTING, STUDY_STATES  # noqa: E402
+from config import DOCS_BUILT, MANIFEST, STORM_LISTING, STUDY_STATES  # noqa: E402
 
-ACT = DOCS / "dirs_activations.csv"
+ACT = DOCS_BUILT / "dirs_activations.csv"  # step 19, run before this step
 LISTING = STORM_LISTING
 OUT_CSV = DOCS_BUILT / "storm_inventory.csv"  # docs/ here; build/docs/ in the data repository
 OUT_MD = DOCS_BUILT / "STORM_COVERAGE.md"

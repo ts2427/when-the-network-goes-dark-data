@@ -9,13 +9,13 @@ The inclusion rule (INCLUSION_RULE) is shared with the README and the DATASHEET 
 """
 import pandas as pd
 
-from config import DOCS, INTERIM, MANIFEST, PROCESSED, RAW, ROOT, STUDY_STATES
+from config import DOCS_BUILT, INTERIM, MANIFEST, PROCESSED, ROOT, STORM_LISTING, STUDY_STATES
 
 OTHER = ROOT / "manifest" / "dirs_activations_other.csv"
-OUT = DOCS / "dirs_activations.csv"
+OUT = DOCS_BUILT / "dirs_activations.csv"  # docs/ here; build/docs/ in the data repository (run_all, 4.0.0)
 COLUMNS = ["event", "year", "event_type", "nhc_id", "dirs_activation_date", "first_report", "last_report", "geography",
            "n_reports", "table_columns", "decision", "reason", "page_url", "on_fcc_listing", "source"]
-LISTING = RAW / "fcc_past_response_efforts_2026-11-27.txt"  # Tim's browser reading of the FCC listing, 2026-11-27
+LISTING = STORM_LISTING  # Tim's browser reading of the FCC listing, 2026-11-27
 ISAIAS_2026_NOTE = ("Not on the FCC's Past Response Efforts listing as of 2026-11-27 (the listing's Isaias page, "
                     "/isaias-2020, is the 2020 storm); confirmed from its own notice (DA-26-1091A1) and reports "
                     "(DOC-425790A1, DOC-425794A1, DOC-425795A1)")
@@ -99,7 +99,7 @@ def main():
         raise SystemExit("dirs_activations_other.csv: Isaias belongs to the panel rows")
     inv = pd.concat([panel_rows(), other], ignore_index=True)[COLUMNS]
     inv = inv.sort_values(["year", "dirs_activation_date", "event"], kind="stable")
-    DOCS.mkdir(exist_ok=True)
+    DOCS_BUILT.mkdir(parents=True, exist_ok=True)
     inv.to_csv(OUT, index=False, lineterminator="\n")
     print(f"{OUT.name}: {len(inv)} activations, {int((inv.decision == 'include').sum())} included")
 

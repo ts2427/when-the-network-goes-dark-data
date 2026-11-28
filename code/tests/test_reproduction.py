@@ -69,7 +69,7 @@ def test_ncei_tables_match_published_when_built(built_path, published):
 # byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
 DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
                  "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
-DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv"]
 PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
            + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
 

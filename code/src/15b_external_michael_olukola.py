@@ -250,8 +250,8 @@ def markdown(m: pd.DataFrame, o: pd.DataFrame, f: pd.DataFrame) -> str:
         "**Result.** The Helene peak (4,562 sites out, 28 September 2024) and the sites in the reporting area (37,717, "
         "12.1% out) match an independent extraction exactly, and so does Irma's peak (4,370 sites out on 11 September "
         "2017, counting Puerto Rico and the U.S. Virgin Islands, which are in the report but outside the panel). The "
-        "cause split is already published in chapter 4; the county-day counts are defined differently and are shown, "
-        "not scored.", "",
+        "cause split is already published in chapter 4, and their North Carolina and Tennessee county-day counts equal "
+        "ours (scored since 4.0.0).", "",
         "| # | Storm | Figure | Where | Theirs | Ours | Status | Explanation |", "|---|---|---|---|---|---|---|---|"]
     for r in o.itertuples():
         lines.append(f"| {r.id} | {r.storm} | {r.figure} | {r.where} | {r.theirs} | {r.ours} | {r.status} | "
@@ -284,16 +284,16 @@ def review_section() -> list:
     """4.0.0 (Tim's item 14): the independent re-extraction, described as what it is."""
     t = pd.read_csv(REVIEW, dtype=str, keep_default_na=False)
     lines = [
-        "", "# Independent check: a re-extraction of the panel (4.0.0)", "",
-        "**What it is.** On 2026-11-27 an independent reviewer checked the published v3.2.1 panel against the FCC's "
+        "", "# Second extraction: a re-extraction of the panel by an AI review agent (4.0.0)", "",
+        "**What it is.** On 2026-11-27 an AI review agent checked the published v3.2.1 panel against the FCC's "
         "reports without using this project's parsing code: its own extractor (pdftotext -layout text of each PDF, "
         "table rows matched by regular expressions, names split across lines rebuilt from neighbouring lines), its "
         f"own scripts and its own sample. Its scripts, sample and results, with a README, are in `{REVIEW_ARCHIVE}`; "
         "when it was published, the scripts' absolute file paths were made relative and nothing else was changed "
         "(the README says so). "
-        "It is an independent code path and an independent reviewer, and it was AI-assisted: an AI review agent "
-        "wrote and ran the scripts. It is **not** a human-keyed sample. A human double-keyed sample is planned "
-        "before the data paper.", "",
+        "It is a code path separate from this project's. The second extraction and the pre-release reviews were run "
+        "by AI review agents, not people: an AI review agent wrote and ran these scripts. It is **not** a human-keyed "
+        "sample; nothing has been peer reviewed, and a hand-keyed validation sample is planned.", "",
         "**What it reported** (its README; v3.2.1 panel):", "",
         "| Check | What | n | Result |", "|---|---|---|---|"]
     lines += [f"| {r.check} | {r.what} | {r.n} | {r.result} |" for r in t.itertuples()]

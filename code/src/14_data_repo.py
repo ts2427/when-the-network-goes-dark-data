@@ -34,7 +34,7 @@ from config import (BDC_COUNTS, BDC_COUNTS_META, DOWNLOADS_LOG, EAGLEI_EXTRACT, 
                     RAW, REGIMES, ROOT)
 
 VERSION = "4.0.0"
-RELEASE_DATE = "2026-11-27"
+RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_4_0_0  # one date: step 11 (Tim to confirm)
 CREATED = f"{RELEASE_DATE}T12:00:00-06:00"  # datapackage.json created: ISO 8601 date-time (v2.2.0)
 # Set to True only after CI has passed on both ubuntu-latest and windows-latest (README then says so).
 CI_PASSED_ON_BOTH = False  # 4.0.0: not yet run on CI
@@ -1295,10 +1295,10 @@ def datasheet_md(T: Path) -> None:
         f"`docs/external_validation.md`), and {ms['shown']} statements with no number are shown beside our series. "
         f"Olukola et al. (2026) extracted Helene from the same reports independently: the {ms['olukola_matches']} "
         "match exactly. " + step11.extra_checks_sentence(),
-        "- Independent re-extraction (2026-11-27): a reviewer checked the published v3.2.1 panel with an extractor, "
-        "scripts and sample of their own (pdftotext text, a seeded stratified sample), reporting 0 mismatches over "
-        "its 10,051 rows. It is an independent code path and reviewer, AI-assisted, and not a human-keyed sample; a "
-        "human-keyed sample is planned before the data paper. Rerun against this version (all 11,296 rows, with the "
+        "- Second extraction (2026-11-27): the published v3.2.1 panel was checked with an extractor, scripts and "
+        "sample separate from this project's code (pdftotext text, a seeded stratified sample), reporting 0 "
+        "mismatches over its 10,051 rows. The second extraction and the pre-release reviews were run by AI review "
+        "agents, not people; nothing has been peer reviewed, and a hand-keyed validation sample is planned. Rerun against this version (all 11,296 rows, with the "
         "restored ones): no field mismatch; the three rows its rebuild step cannot find were read and match "
         "(`docs/external_validation.md`; scripts in `docs/external_review_2026-11-27.zip`).",
         "- Context tables added in 3.2.0 (`data/analysis/context/`): cable and wireline subscribers out per report, "
@@ -1306,9 +1306,14 @@ def datasheet_md(T: Path) -> None:
         "addendum 4.x-1; the NCEI files themselves are not redistributed.",
         "- No outage count is imputed. Two fields are filled where the report is silent: `as_of_utc` (12:00 Eastern, "
         "marked by `as_of_imputed`) and `pct_out` (computed, marked by `pct_printed` = False). Raw inputs are kept "
-        "unmodified in `data/input/`; `run_all.py` rebuilds every derived file from them, `data/derived/` and the "
-        "tables in `docs/` included (since 4.0.0: steps 20 to 24; the PDF re-read in step 21 needs poppler's "
-        "pdftotext), and the tests check the rebuild against the published files.",
+        "unmodified in `data/input/`; `run_all.py` rebuilds the panel, `results.json`, `data/analysis/`, "
+        "`data/derived/` and four tables in `docs/` (`dirs_activations.csv`, `storm_inventory.csv`, "
+        "`STORM_COVERAGE.md`, `sensitivity_single_report_counties.csv`) from them, and the tests check the rebuild against the published "
+        "files. It does not rebuild: `docs/changes_4_0_0_results.csv` (written at release time by comparing "
+        "results.json with the previous release's, which is not in this tree); `docs/manual_downloads_needed.csv` and the "
+        "citations log `data/raw/why_citations_2026-11-28.csv` (hand-kept records); the NCEI context tables unless the "
+        "NCEI files, which are not redistributed, are supplied (NCEI_RAW_DIR); and the Delta/Zeta PDF re-read in step 21 "
+        "unless poppler's pdftotext is installed.",
         "- Headline values that changed are listed, with before, after and why, in `ERRATA.md`; every changed "
         "`results.json` value is in `docs/changes_4_0_0_results.csv`.", "",
         "## Uses", "",
@@ -2066,6 +2071,8 @@ RUN_ORDER = [
                               "files are supplied: they are not redistributed)"),
     ("15b_external_michael_olukola.py", "", "v3.2.0: external checks against the FCC's Michael report and "
                                             "Olukola et al. (2026)"),
+    ("19_activations.py", "", "4.0.0: the DIRS activation inventory, from the manifest, the parsed tables and the FCC "
+                              "listing (to build/docs)"),
     ("20_overlap_sensitivity.py", "", "4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived)"),
     ("21_cause_quality_check.py", "", "4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read "
                                       "needs poppler's pdftotext and is skipped without it (to build/derived)"),
@@ -2436,7 +2443,9 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
           *[f"- Version {ver}: Spivey, T. D. (2026). {TITLE} (Version {ver}) [Data set]. Zenodo. "
             f"https://doi.org/{doi}" for ver, doi in version_dois().items()],
           *([] if VERSION in version_dois() else
-            [f"- Version {VERSION} (this one) gets its own DOI when it is released; until then, cite the concept DOI."]),
+            [f"- Version {VERSION} (this one): Spivey, T. D. (2026). {TITLE} (Version {VERSION}) [Data set]. Zenodo. "
+             f"https://doi.org/{concept} (the concept DOI with the version number; the version's own DOI is on its "
+             "Zenodo record once it is published, and nothing in this archive needs it)."]),
           "",
           "`CITATION.cff` lists every DOI, and GitHub's \"Cite this repository\" button reads it.", "",
           "## Corrections and contributing", "",
@@ -2581,7 +2590,7 @@ def test_ncei_tables_match_published_when_built(built_path, published):
 # byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
 DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
                  "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
-DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv"]
 PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
            + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
 
@@ -2999,11 +3008,15 @@ def errata_md(T: Path) -> None:
     t = errata_rows((ROOT / "docs" / "decisions.md").read_text(encoding="utf-8"))
     pub = t[t.kind == "published"]
     n_process = int((t.kind == "process").sum())
+    n_changed = len(pd.read_csv(ROOT / "docs" / "changes_4_0_0_results.csv", dtype=str))
     L = ["# Errata", "",
-         "Every change to a number in a published release, by the version that made it: what changed, before and "
-         "after, and why. Generated by `code/src/14_data_repo.py` from the CORRECTION entries of `docs/decisions.md` "
-         "that changed published data (`code/manifest/errata.csv` transcribes each before and after value, and the "
-         "build checks that it appears in the entry, word for word).", "",
+         "This file lists headline and page-visible changes. Every changed value in results.json is in "
+         f"docs/changes_4_0_0_results.csv ({n_changed:,} for 4.0.0).", "",
+         "The rows below, by the version that made them, give what changed, before and after, and why. They are "
+         "generated by `code/src/14_data_repo.py` from the CORRECTION entries of `docs/decisions.md` that changed "
+         "published data (`code/manifest/errata.csv` transcribes each before and after value, and the build checks "
+         "that it appears in the entry, word for word); the last section lists, by code, every other value printed on "
+         "the page that changed in 4.0.0.", "",
          f"Process corrections are not listed here: the {n_process} CORRECTION entries that changed how the analysis "
          "was done before its numbers were published, or only the wording of a draft, are in `docs/decisions.md` "
          "only. Chapter keys (`chapter_3` and so on) are those of `results.json`; the page numbers its chapters "
@@ -3012,7 +3025,31 @@ def errata_md(T: Path) -> None:
         L += [f"## {version}", "", "| What changed | Before | After | Why |", "|---|---|---|---|"]
         L += [f"| {r.what} | {r.before} | {r.after} | {r.why} |" for r in g.itertuples()]
         L.append("")
+    L += page_visible_section("\n".join(L), n_changed)
     write(T / "ERRATA.md", "\n".join(L))
+
+
+def page_visible_section(listed_text: str, n_changed: int) -> list:
+    """Round 2 (2026-11-28): every other page-visible 4.0.0 change, found by code/src/errata_check.py against the
+    page of 3.2.1 (the site's deployed branch), with the passage it is printed in on the 4.0.0 page."""
+    ec = importlib.import_module("errata_check")
+    site = ROOT.parent
+    new = (site / "content" / "analysis" / "when-the-network-goes-dark.md").read_text(encoding="utf-8")
+    ch = pd.read_csv(ROOT / "docs" / "changes_4_0_0_results.csv", dtype=str, keep_default_na=False)
+    v = ec.page_visible_changes(ec.previous_page(site), new, ch)
+    rest = v[[not ec.listed(listed_text, a) for a in v.after]]
+
+    def cell(s):
+        s = s.replace("|", "·").replace("*", "").strip(" ·")
+        return s if len(s) <= 140 else s[:137].rstrip() + "..."
+    L = ["## 4.0.0: other values printed on the page", "",
+         f"The consequences, on the page, of the 4.0.0 corrections above: every value printed on the 3.2.1 page that "
+         f"changed, found by `code/src/errata_check.py` among the {n_changed:,} changed results.json values (the "
+         "same sentence or table row on both pages, once numbers are masked) and not already listed above. "
+         f"{len(rest)} values.", "",
+         "| Before | After | Where it is printed on the 4.0.0 page |", "|---|---|---|"]
+    L += [f"| {r.before} | {r.after} | {cell(r.passage)} |" for r in rest.itertuples()]
+    return L + [""]
 
 
 def scripts(T: Path) -> None:

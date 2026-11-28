@@ -56,21 +56,53 @@ def test_page_guard_catches_the_terms_and_spares_ordinary_words():
 
 
 def test_overlap_display_counts_the_counties_in_both_storms():
-    s = (ROOT / "data" / "derived" / "sensitivity_helene_milton_overlap.csv")
-    if not s.exists():
-        pytest.skip("needs data/derived from step 20")
+    # data/derived is beside src/ here and at the data repository's root (beside code/): the why-layer finds both
+    s = importlib.import_module("why_layer")._derived("sensitivity_helene_milton_overlap.csv")
+    assert s.exists(), s
     name = next(r["panel"] for r in csv.DictReader(open(s, encoding="utf-8")) if r["panel"] != "published")
     assert re.fullmatch(r"without the \d+ Helene-Milton overlap counties \(of Milton's \d+\)", name)
 
 
-def test_version_and_links_once_the_doi_is_reserved():
-    """M1: the page's data version is the CITATION.cff version, and no data-repository link targets a branch."""
+def test_one_version_switch():
+    """Round 2 (C4): the page's data version, the CITATION.cff and .zenodo.json versions and the site's DATA_REF are the
+    same release, and no data-repository link (on the page, in the site's tabs or in the archived docs) targets a
+    branch."""
     step11 = importlib.import_module("11_build_page")
     version = re.search(r'^VERSION = "([^"]+)"', (ROOT / "src" / "14_data_repo.py").read_text(encoding="utf-8"), re.M)[1]
-    page = (ROOT.parent / "content" / "analysis" / "when-the-network-goes-dark.md")
-    if page.exists():
-        links = re.findall(r"when-the-network-goes-dark-data/(?:blob|tree)/([^/)\s]+)", page.read_text(encoding="utf-8"))
-        assert all(re.fullmatch(r"v\d+\.\d+\.\d+", x) for x in links), sorted(set(links))
-    if not step11.RESERVED_DOI_4_0_0:
-        pytest.skip("M1 waits for the reserved 4.0.0 DOI (Tim)")
     assert step11.DATA_VERSION == version
+    texts = {}
+    data = ROOT.parents[1] / "when-the-network-goes-dark-data"
+    if (data / "CITATION.cff").exists():
+        assert re.search(r"^version: (\S+)$", (data / "CITATION.cff").read_text(encoding="utf-8"), re.M)[1] == version
+        assert json.loads((data / ".zenodo.json").read_text(encoding="utf-8"))["version"] == version
+        texts.update({p.name: p.read_text(encoding="utf-8") for p in [*data.glob("*.md"), *(data / "docs").glob("*.md")]})
+    tabs_py = ROOT.parent / "tabs.py"
+    if tabs_py.exists():
+        t = tabs_py.read_text(encoding="utf-8")
+        assert re.search(r'^DATA_REF = "([^"]+)"', t, re.M)[1] == f"v{version}"
+        assert re.search(r"^DATA_VERSION_TAGGED = (\w+)", t, re.M)[1] == "True"
+    page = ROOT.parent / "content" / "analysis" / "when-the-network-goes-dark.md"
+    if page.exists():
+        texts["page"] = page.read_text(encoding="utf-8")
+    bad = {}
+    for name, t in texts.items():
+        for ref in re.findall(r"when-the-network-goes-dark-data/(?:blob|tree)/([^/)\s`\"']+)", t):
+            if not re.fullmatch(r"v\d+\.\d+\.\d+", ref):
+                bad.setdefault(name, set()).add(ref)
+    assert not bad, bad
+
+
+def test_every_page_visible_change_is_in_errata():
+    """Round 2 (B1): every value printed on the page that changed since 3.2.1 (code/src/errata_check.py) is in
+    ERRATA.md, in a hand-written row or the generated section."""
+    ec = importlib.import_module("errata_check")
+    site, data = ROOT.parent, ROOT.parents[1] / "when-the-network-goes-dark-data"
+    page = site / "content" / "analysis" / "when-the-network-goes-dark.md"
+    if not (page.exists() and (data / "ERRATA.md").exists() and (site / ".git").exists()):
+        pytest.skip("needs the site (with its deployed branch) and the data repository beside this project")
+    changes = __import__("pandas").read_csv(ROOT / "docs" / "changes_4_0_0_results.csv", dtype=str,
+                                            keep_default_na=False)
+    v = ec.page_visible_changes(ec.previous_page(site), page.read_text(encoding="utf-8"), changes)
+    errata = (data / "ERRATA.md").read_text(encoding="utf-8")
+    missing = [(r.before, r.after, r.passage[:80]) for r in v.itertuples() if not ec.listed(errata, r.after)]
+    assert len(v) > 100 and not missing, missing[:10]
