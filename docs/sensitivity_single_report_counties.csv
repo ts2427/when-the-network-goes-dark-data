@@ -1,0 +1,53 @@
+panel,measure,value,sample
+published,chapter 3: median storm peak % out (headline),9.83,22 storms
+published,chapter 3/7: median county peak share of sites out (%),1.18,2375 storm-counties
+published,chapter 4: median time to 50% restored (days since peak),2.0,20 storms
+published,chapter 4: median time to 90% restored (days since peak),no median (censored),20 storms
+published,chapter 7: exposure model storm-counties,2375,
+published,chapter 7: odds ratio log1p_dist_km,0.87,
+published,chapter 7: odds ratio wind_per_10kt,1.08,
+published,chapter 7: odds ratio zone_inside 64 kt,43.40,
+published,chapter 7: odds ratio zone_50-64 kt,21.23,
+published,chapter 7: odds ratio zone_34-50 kt,6.96,
+published,"chapter 7: peak share of sites out, inside 64 kt (%)",32.38,
+published,"chapter 7: peak share of sites out, outside 34 kt (%)",0.72,
+published,"chapter 8: hazard ratio, most vulnerable quartile (main model)",1.21 (0.95 to 1.53),"832 storm-counties at risk; 2998 intervals, 479 counties in the model"
+without storm-counties in a single report,chapter 3: median storm peak % out (headline),10.94,21 storms
+without storm-counties in a single report,chapter 3/7: median county peak share of sites out (%),2.30,1992 storm-counties
+without storm-counties in a single report,chapter 4: median time to 50% restored (days since peak),2.0,20 storms
+without storm-counties in a single report,chapter 4: median time to 90% restored (days since peak),no median (censored),20 storms
+without storm-counties in a single report,chapter 7: exposure model storm-counties,1992,
+without storm-counties in a single report,chapter 7: odds ratio log1p_dist_km,0.86,
+without storm-counties in a single report,chapter 7: odds ratio wind_per_10kt,1.06,
+without storm-counties in a single report,chapter 7: odds ratio zone_inside 64 kt,38.54,
+without storm-counties in a single report,chapter 7: odds ratio zone_50-64 kt,19.42,
+without storm-counties in a single report,chapter 7: odds ratio zone_34-50 kt,6.65,
+without storm-counties in a single report,"chapter 7: peak share of sites out, inside 64 kt (%)",32.54,
+without storm-counties in a single report,"chapter 7: peak share of sites out, outside 34 kt (%)",0.89,
+without storm-counties in a single report,"chapter 8: hazard ratio, most vulnerable quartile (main model)",1.21 (0.95 to 1.54),"809 storm-counties at risk; 2998 intervals, 479 counties in the model"
+without the 102 Virginia counties new in 4.0.0,chapter 3: median storm peak % out (headline),9.83,22 storms
+without the 102 Virginia counties new in 4.0.0,chapter 3/7: median county peak share of sites out (%),1.47,2273 storm-counties
+without the 102 Virginia counties new in 4.0.0,chapter 4: median time to 50% restored (days since peak),2.0,20 storms
+without the 102 Virginia counties new in 4.0.0,chapter 4: median time to 90% restored (days since peak),no median (censored),20 storms
+without the 102 Virginia counties new in 4.0.0,chapter 7: exposure model storm-counties,2273,
+without the 102 Virginia counties new in 4.0.0,chapter 7: odds ratio log1p_dist_km,0.87,
+without the 102 Virginia counties new in 4.0.0,chapter 7: odds ratio wind_per_10kt,1.08,
+without the 102 Virginia counties new in 4.0.0,chapter 7: odds ratio zone_inside 64 kt,42.43,
+without the 102 Virginia counties new in 4.0.0,chapter 7: odds ratio zone_50-64 kt,20.71,
+without the 102 Virginia counties new in 4.0.0,chapter 7: odds ratio zone_34-50 kt,6.78,
+without the 102 Virginia counties new in 4.0.0,"chapter 7: peak share of sites out, inside 64 kt (%)",32.38,
+without the 102 Virginia counties new in 4.0.0,"chapter 7: peak share of sites out, outside 34 kt (%)",0.77,
+without the 102 Virginia counties new in 4.0.0,"chapter 8: hazard ratio, most vulnerable quartile (main model)",1.21 (0.95 to 1.53),"832 storm-counties at risk; 2998 intervals, 479 counties in the model"
+without all 131 Virginia rows of DOC-366524A1,chapter 3: median storm peak % out (headline),9.83,22 storms
+without all 131 Virginia rows of DOC-366524A1,chapter 3/7: median county peak share of sites out (%),1.63,2244 storm-counties
+without all 131 Virginia rows of DOC-366524A1,chapter 4: median time to 50% restored (days since peak),2.0,20 storms
+without all 131 Virginia rows of DOC-366524A1,chapter 4: median time to 90% restored (days since peak),no median (censored),20 storms
+without all 131 Virginia rows of DOC-366524A1,chapter 7: exposure model storm-counties,2244,
+without all 131 Virginia rows of DOC-366524A1,chapter 7: odds ratio log1p_dist_km,0.87,
+without all 131 Virginia rows of DOC-366524A1,chapter 7: odds ratio wind_per_10kt,1.08,
+without all 131 Virginia rows of DOC-366524A1,chapter 7: odds ratio zone_inside 64 kt,42.01,
+without all 131 Virginia rows of DOC-366524A1,chapter 7: odds ratio zone_50-64 kt,20.49,
+without all 131 Virginia rows of DOC-366524A1,chapter 7: odds ratio zone_34-50 kt,6.70,
+without all 131 Virginia rows of DOC-366524A1,"chapter 7: peak share of sites out, inside 64 kt (%)",32.38,
+without all 131 Virginia rows of DOC-366524A1,"chapter 7: peak share of sites out, outside 34 kt (%)",0.79,
+without all 131 Virginia rows of DOC-366524A1,"chapter 8: hazard ratio, most vulnerable quartile (main model)",1.21 (0.95 to 1.53),"832 storm-counties at risk; 2998 intervals, 479 counties in the model"

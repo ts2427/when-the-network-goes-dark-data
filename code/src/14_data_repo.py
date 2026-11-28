@@ -473,12 +473,26 @@ def addendum_as_committed(T: Path) -> dict:
     return info
 
 
+def virginia_sentence(ready: pd.DataFrame) -> str:
+    """Where the Virginia rows come from (Tim's addendum, 2026-11-28); every count from the panel."""
+    sc = ready[ready.state == "Virginia"].drop_duplicates(["storm_key", "fips"])
+    laura = ready[(ready.doc_id == "DOC-366524A1") & (ready.state == "Virginia")]
+    one = sc[sc.n_reports_county == 1]
+    if not (set(one.fips) == set(laura.fips) and len(one) == len(laura) and len(one) * 2 > len(sc)):
+        raise SystemExit("DATASHEET.md: the Virginia sentence no longer matches the panel")
+    return (f"- **Virginia rows.** {len(one)} of Virginia's {len(sc)} storm-counties come from one restored report, "
+            "Laura's of 2020-08-29 (DOC-366524A1), the only Laura report that prints Virginia (the FCC added Virginia "
+            "to Laura's reporting area on 2020-08-26, DA 20-962, and removed it on 2020-08-29, DA 20-988), so each is "
+            "listed in a single report (`n_reports_county` = 1); a sensitivity without single-report storm-counties is "
+            "in `docs/sensitivity_single_report_counties.csv`.")
+
+
 def copy_docs(T: Path) -> None:
     for name in ("analysis_plan.md", "analysis_plan_addendum_v2.md", "decisions.md", "data_sources.md",
                  "literature.md", "update_procedure.md", "external_validation.md", "restructure_plan.md",
                  "analysis_plan_addendum_4x.md", "scoping_4x.md", "roadmap_modules.md", "dirs_activations.csv", "changes_4_0_0_results.csv",
-                 "external_review_2026-11-27.zip",
-                 "scoping_earlier_years.md"):
+                 "external_review_2026-11-27.zip", "sensitivity_single_report_counties.csv",
+                 "manual_downloads_needed.csv", "scoping_earlier_years.md"):
         copy(ROOT / "docs" / name, T / "docs" / name)
     copy(ROOT / "examples" / "quickstart.ipynb", T / "examples" / "quickstart.ipynb")
     copy(ROOT / "ruff.toml", T / "ruff.toml")
@@ -1109,6 +1123,7 @@ def datasheet_md(T: Path) -> None:
         f"(`data/analysis/dirs_county_day.csv`) from {v('n_reports_used')} reports for {v('n_storms')} storms, "
         f"{n0(v('n_counties'))} counties in ten states, reports dated {v('first_report')} to {v('last_report')}. "
         f"`storms.csv` has one row per storm in scope ({len(storms)}, including any with no usable report).",
+        virginia_sentence(ready),
         f"- **Fields.** Cell sites served and out, sites out by cause (damage, transport, power) where the FCC printed "
         f"them, sites on backup power where printed, and the report's validation status. The analysis-ready panel "
         f"(`panel_analysis_ready.csv` and `.parquet`) has the same {n0(len(ready))} rows and {ready.shape[1]} columns, "

@@ -930,6 +930,28 @@ CH8_SENSITIVITY_LABELS = [  # (key in results.json chapter_8.sensitivity, label 
 ]
 
 
+# the private project keeps docs/ beside src/; the data repository keeps it at its root, beside code/
+SENSITIVITY_SINGLE_REPORT = next((d / "docs" / "sensitivity_single_report_counties.csv" for d in (ROOT, ROOT.parent)
+                                  if (d / "docs" / "sensitivity_single_report_counties.csv").exists()),
+                                 ROOT / "docs" / "sensitivity_single_report_counties.csv")
+OUTSIDE_34KT_MEASURE = "chapter 7: peak share of sites out, outside 34 kt (%)"
+
+
+def outside_34kt_text(zone: dict) -> str:
+    """Chapter 7's outside-34-knot share as "under 1%" (Tim, 2026-11-28): the 0.7% stays in the chart and here, and the
+    range across the single-report and Virginia sensitivities comes from docs/sensitivity_single_report_counties.csv."""
+    sens = pd.read_csv(SENSITIVITY_SINGLE_REPORT, dtype=str, keep_default_na=False)
+    vals = sens[sens.measure == OUTSIDE_34KT_MEASURE].set_index("panel").value.astype(float)
+    if round(vals["published"], 2) != round(zone["value"], 2):
+        raise ValueError("docs/sensitivity_single_report_counties.csv is not from this results.json: rerun "
+                         "tools/single_report_sensitivity.py")
+    if vals.max() >= 1:
+        raise ValueError("the outside-34-knot share reaches 1% in a sensitivity: 'under 1%' no longer holds")
+    return (f"under 1% of sites out ({f1(zone['value'])}% in the chart, 95% interval {ci(zone)}; {f1(vals.min())}% to "
+            f"{f1(vals.max())}% when storm-counties listed in a single report, or Laura's Virginia rows, are left out: "
+            f"`docs/sensitivity_single_report_counties.csv` in the data repository)")
+
+
 def chapter8_claim(c8: dict) -> str:
     """Chapter 8's claim (Tim's wording, 2026-11-27, with every number from results.json); no "rule out" or
     "delay". The plan's all-flags display, whose lower end is much lower, is named beside it."""
@@ -942,8 +964,9 @@ def chapter8_claim(c8: dict) -> str:
     if not first.startswith("In this data, counties"):
         raise ValueError("chapter 8's stored headline changed; check the page's first sentence")
     first = "Under the main model, " + first[len("In this data, "):]  # Tim's wording, 2026-11-27
-    return (f"{first} Under the main model the most vulnerable quartile's hazard ratio is {f1(h['value'], 2)} "
-            f"({ci(h, 2)}), consistent with no difference. Under the plan's censoring and serious-flag sensitivities the "
+    return (f"{first} The most vulnerable quartile's hazard ratio is {f1(h['value'], 2)} "
+            f"({ci(h, 2)}), consistent with no difference. A ratio above 1 means faster recovery than the least "
+            f"vulnerable quartile, and below 1 means slower. Under the plan's censoring and serious-flag sensitivities the "
             f"lower end falls to {f1(low, 2)}, so a modest slowdown can't be excluded; without any flagged report (plan "
             f"item 5, a much smaller sample: {len(fl['storms_in_model'])} storms, {n0(fl['n_counties'])} storm-counties) "
             f"the ratio is {f1(allf['value'], 2)} ({ci(allf, 2)}). The raw curves suggest a slower "
@@ -1302,8 +1325,7 @@ def chapter_blocks(r: dict) -> dict:
     add = L.append
     z = c7["by_wind_zone"]
     add(f"**Claim.** Counties inside a storm's 64-knot winds had a peak of {f1(z['inside 64 kt']['value'])}% of cell sites "
-        f"out (95% interval {ci(z['inside 64 kt'])}); outside its 34-knot winds, {f1(z['outside 34 kt']['value'])}% "
-        f"(95% interval {ci(z['outside 34 kt'])}).\n")
+        f"out (95% interval {ci(z['inside 64 kt'])}); outside its 34-knot winds, {outside_34kt_text(z['outside 34 kt'])}.\n")
     add("**Exhibit.**\n\n[figure:fig-zone]\n\n[figure:fig-distance]\n")
     add(f"**What it means.** With wind zone in the model, the intervals for distance and for the storm's intensity "
         f"include no association (model in the methods). {c7['page_text']['storm_misses']}\n")
@@ -2496,6 +2518,36 @@ def write_og_image(r: dict) -> None:
         raise SystemExit(f"link preview is {Image.open(OG_IMAGE).size}, not {OG_SIZE}")
 
 
+RELEASE_RECORD = FIG_DIR / "hurricane-release.json"
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_release_record(figure_csvs: list) -> None:
+    """content/data/hurricane-release.json (4.0.0, Tim's instruction, 2026-11-28): the data release this page is built
+    from, the SHA-256 of the results.json the charts were made from and of the download, the download's row count,
+    and the SHA-256 of every chart data file. The site's tools/check_release_data.py checks it, on a fresh clone of the
+    site branch, against the data release's datapackage.json."""
+    version = re.search(r'^VERSION = "([^"]+)"', (ROOT / "src" / "14_data_repo.py").read_text(encoding="utf-8"),
+                        re.M).group(1)
+    charts = sorted(figure_csvs)
+    files = {f"content/data/{n}": _sha256(FIG_DIR / n) for n in charts}
+    for path in (LOOKUP_JSON, MAP_JSON):
+        files[path.relative_to(SITE).as_posix()] = _sha256(path)
+    with open(PANEL_PUBLIC, encoding="utf-8", newline="") as f:
+        rows = sum(1 for _ in f) - 1
+    record = {"data_release": version, "data_repository": DATA_REPO,
+              "results_json_sha256": _sha256(OUTPUT / "results.json"),
+              "download": {"path": PANEL_PUBLIC.relative_to(SITE).as_posix(),
+                           "release_path": "data/analysis/dirs_county_day.csv", "rows": rows,
+                           "sha256": _sha256(PANEL_PUBLIC)},
+              "chart_data_sha256": files}
+    RELEASE_RECORD.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
 def main():
     r = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))
     for i in range(1, 10):
@@ -2536,6 +2588,7 @@ def main():
     shutil.copyfile(PROCESSED / "dirs_county_day.csv", PANEL_PUBLIC)
     pointer = write_pointer()
     update_work_entry(r)
+    write_release_record(list(rows))
     print(f"page: {PAGE.relative_to(SITE)} (draft: {str(DRAFT).lower()}); work.yaml summary regenerated")
     print("figures verified:", verified)
     print("snapshot replaced by a pointer:", pointer.relative_to(SITE))
