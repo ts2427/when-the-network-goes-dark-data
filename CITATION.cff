@@ -3,7 +3,7 @@ message: "If you use these data or code, please cite them as below. Use the conc
 type: dataset
 title: "When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)"
 version: 4.0.0
-date-released: 2026-11-29
+date-released: 2026-11-28
 doi: "10.5281/zenodo.24477809"
 identifiers:
   - type: doi

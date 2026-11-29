@@ -46,7 +46,7 @@ DATE = "2026-11-22"
 # the concept DOI with "version 4.0.0"; the version DOI, once minted, is set in the site (site.yaml:
 # hurricane_version_doi), whose build adds it to the page (VERSION_DOI_TOKEN). Releasing never needs a commit to the
 # data repository after the tag (docs/update_procedure.md).
-RELEASE_DATE_4_0_0 = "2026-11-29"  # Tim to confirm
+RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28)
 UPDATED = RELEASE_DATE_4_0_0
 VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
