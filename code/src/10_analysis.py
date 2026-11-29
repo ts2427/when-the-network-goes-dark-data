@@ -58,6 +58,7 @@ BENIGN_FLAGS = [r"rows short of sites out", r"^FCC spelling", r"rows inside_spel
                 r"^listed more than once by the FCC", r"^in table, not in the report's list, listed exception",
                 r"^headline [\d.]+% vs [\d.]+% from the report's own totals",
                 r"^rows confirmed by the next report's previous-day column",
+                r"^confirmed across split lines", r"^listed, printed with no sites and no data row",  # 4.0.0
                 # a printed state total off from its own rows, checked (manifest/known_fcc_inconsistencies.csv)
                 r": printed total [\d,]+ vs [\d,]+ from its rows \(checked, every row confirmed\)$",
                 r"^every row confirmed by second reading$", r"^other states reconcile\)$"]
@@ -418,6 +419,14 @@ def _time_ci(draws: np.ndarray) -> tuple:
     return (_plain(lo) if np.isfinite(lo) else None, _plain(hi) if np.isfinite(hi) else None)
 
 
+def median_censored_high(values, censored) -> float:
+    """The median with every censored storm placed above every observed time (+inf); inf when that median is
+    censored. M11 (2026-11-28): the storm bootstrap of the median times uses this in every draw, the worst case, so no
+    draw is undefined (median_with_censoring left 643 of 2,000 draws undefined, read as +inf)."""
+    v, c = np.asarray(values, float), np.asarray(censored, bool)
+    return float(np.median(np.where(c, np.inf, v)))
+
+
 def median_with_censoring(values, censored) -> float | None:
     """Median across storms, given only when censoring cannot move it (correction, 2026-11-22): the median with
     each censored storm at its censoring time must equal the median with it above every time. Otherwise None
@@ -510,11 +519,12 @@ def chapter_4(panel: pd.DataFrame, storms: pd.DataFrame) -> dict:
         cens = [r[k]["censored"] for r in seen]
         rng = np.random.default_rng(SEED + int(label))
         idx = rng.integers(0, len(vals), size=(BOOTSTRAP_DRAWS, len(vals)))
-        boot = [median_with_censoring(np.array(vals)[j], np.array(cens)[j]) for j in idx]
-        boot = np.array([np.inf if b is None else b for b in boot])
+        boot = np.array([median_censored_high(np.array(vals)[j], np.array(cens)[j]) for j in idx])
         lo, hi = _time_ci(boot)
         heads[f"median_{k}"] = num(median_with_censoring(vals, cens), lo, hi, n=len(vals), unit="days since peak",
-                                   method="median across storms, censored storms above every observed time; storm bootstrap 95%",
+                                   method="median across storms, given only where censoring cannot move it; storm "
+                                          "bootstrap 95%, with each censored storm placed above every observed time in "
+                                          "every draw (the worst case)",
                                    n_censored=int(sum(cens)))
         drop = {}
         for r in seen:
@@ -1306,9 +1316,10 @@ def raw_by_quartile(recs: pd.DataFrame, seed: int, time_col="time", event_col="e
 
 def ch8_headline(hr_q4: dict) -> str:
     """Chapter 8 headline (2026-11-22; chosen by Tim from options proposed by Claude Code), with the bound taken from the Q4 hazard ratio's interval."""
-    return ("In this data, counties with higher social vulnerability did not take measurably longer for cell outages to "
-            "fall below 5% of sites. The estimates rule out a large delay for the most vulnerable quartile (a rate of "
-            f"recovery more than {ruled_out_pct(hr_q4['ci_low'])}% slower), though they can't rule out a smaller one.")
+    # 2026-11-28 (review, should-fix): "rule out a large delay" dropped; a rate a few percent slower is not large
+    return ("Under the main model, counties with higher social vulnerability did not take measurably longer for cell outages to "
+            "fall below 5% of sites. For the most vulnerable quartile, the 95% interval excludes a rate of recovery "
+            f"more than {ruled_out_pct(hr_q4['ci_low'])}% slower, but not a smaller slowdown.")
 
 
 def ruled_out_pct(lo: float) -> int:
@@ -1706,6 +1717,8 @@ FLAG_TYPES = [  # (pattern, label, class) for the validation table by flag type 
      "Known FCC inconsistency in a printed state total (rows confirmed)", "benign"),
     (r"^rows confirmed by the next report's previous-day column",
      "Rows confirmed by the next report's reprint (PDF rows broken)", "benign"),
+    (r"^confirmed across split lines", "Rows confirmed across lines the PDF text splits (4.0.0)", "benign"),
+    (r"^listed, printed with no sites and no data row", "Listed county printed with no sites (no data row)", "benign"),
     (r"^every row confirmed by second reading$|^other states reconcile\)$", None, None),  # parts of longer flags
 ]
 

@@ -2,19 +2,41 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24477809.svg)](https://doi.org/10.5281/zenodo.24477809) [![CI](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml/badge.svg)](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml)
 
-Version 3.2.1 (2026-11-27). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
+Version 4.0.0 (2026-11-28). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
 
 The data and code behind the page *When the Network Goes Dark* (https://thresholddatasciences.com/analysis/when-the-network-goes-dark/): a county-by-report panel of FCC DIRS cell-site outages for 22 storms in ten Gulf and Southeast states, 2017-2026, each report checked against its printed totals, joined to power outages (EAGLE-I), storm tracks (NHC), social vulnerability (CDC/ATSDR SVI) and broadband provider counts (FCC BDC). Every number on the page is in `data/analysis/results.json`, and `run_all.py` rebuilds it and the panel from `data/input/`.
 
 What the data can and cannot be used for, and their known limitations: `DATASHEET.md`.
 
-Associations, not causes. Each FCC report carries this caveat: "The number of cell site outages in a specific area does not necessarily correspond to the availability of wireless service to consumers in that area." So the counts here describe the network, not how many people lost service.
+## Scope
+
+A DIRS activation is included when it is for an Atlantic named storm, hurricane or tropical storm (a storm that never reaches hurricane strength is included too; every storm in this release did, at some point in its track, per HURDAT2), its activation date is in 2017-2026, and its public Communications Status Reports print county rows in at least one of the ten study states (Texas, Louisiana, Mississippi, Alabama, Florida, Georgia, South Carolina, North Carolina, Tennessee, Virginia). Within an included storm, a report whose rows all lie outside those states is kept in the manifest but not used, and rows outside them are dropped. The series starts in 2017 because the committed analysis plan (2026-11-22) fixed the scope at 2017-2026, the years whose report layouts the parser was built and checked on; the only 2016 activation, Matthew, has not been read and is planned as a separate module (docs/roadmap_modules.md). Other hazards (earthquakes, wildfires, winter storms, power shutoffs) and the territories are outside the rule. This dataset is the Gulf and Southeast hurricane subset of a larger public DIRS record: the FCC has also published status reports for activations in the territories and for other hazards (docs/dirs_activations.csv). Later extensions (Matthew 2016, the territories, other hazards) are planned as separate modules with their own versions, so the core numbers do not change when one is added (`docs/roadmap_modules.md`).
+
+### Report counts
+
+| Step | Reports | Which |
+|---|---|---|
+| In the manifest (`code/manifest/dirs_reports.csv`) | 181 | every FCC report listed from the FCC's storm pages (Nicholas's rows are in two of Ida's reports) |
+| Out of scope | 3 | Fiona 2022-09-24 (DOC-387555A1); Fiona 2022-09-26 (DOC-387584A1); Dorian 2019-08-29 (DOC-359363A1): outside the study area (Puerto Rico; Dorian's also the U.S. Virgin Islands); not parsed |
+| Validated (step 4) | 178 | parsed and checked |
+| Excluded | 0 | none |
+| Outside the study states | 4 | Irma 2017-09-07 (DOC-346607A1); Irma 2017-09-08 (DOC-346626A1); Irma 2017-09-09 (DOC-346632A1); Irma 2017-09-10 (DOC-346634A1): county rows only outside the ten study states |
+| Used (in `dirs_county_day.csv`) | 174 |  |
+
+In `storms.csv`, `n_reports` sums to 176, not 174: DOC-375778A1 and DOC-375808A1 are shared by Ida and Nicholas and counted for both.
+
+Counts used across this repository and the page: 178 reports in scope (validated); 174 of them have county rows in the study states (the panel); 177 print a headline percent of sites out (Nate's DOC-347137A1 prints none), the base of the headline checks; and the per-storm counts sum to 176 (the shared reports above).
+
+Associations, not causes. Every FCC report from 2018 on says: "The number of cell site outages in a specific area does not necessarily correspond to the availability of wireless service to consumers in that area." The 2017 reports carry no such caveat, but the same limit applies. So the counts here describe the network, not how many people lost service.
+
+The derived and analysis files (`data/analysis/`, `data/derived/`, the panel and `datapackage.json`) name no providers. The FCC source documents in `data/input/` are redistributed unmodified as public-domain government works; some of them name providers, and nothing derived from them carries those names.
 
 ## Which licence covers what
 
 | Part | Licence |
 |---|---|
-| `data/analysis/`, derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |
+| `data/analysis/`, `data/derived/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |
+| `data/raw/why_citations_*.csv` | CC BY 4.0, except the quotations, which are the sources' own words |
 | `code/`, `run_all.py` | MIT |
 | Third-party inputs in `data/input/` | their own terms; see `SOURCES.md` |
 
@@ -25,6 +47,10 @@ data/input/      every input, with INPUTS.csv (source, URL, retrieval time, SHA-
 data/analysis/   dirs_county_day.csv (the panel), storms.csv, results.json, validation/,
                  panel_analysis_ready.csv and .parquet (the panel with every covariate the analysis uses),
                  context/ (3.2.0: cable and wireline, FEMA Individual Assistance, NCEI hazard)
+data/derived/    4.0.0 checks and sensitivity tables (steps 20, 21 and 24): cause carry-over and
+                 quality flags, the Delta/Zeta PDF re-read, the external headline check, the
+                 Helene-Milton overlap display
+data/raw/        the citations log for the page's 'Why this happens' layer
 code/src/        numbered pipeline steps, load.py (load_panel(), clean_rows()); code/manifest/
                  hand-made tables; code/tests/
 examples/        quickstart.ipynb: load the panel and rebuild two headline figures
@@ -34,7 +60,9 @@ docs/            analysis plan (as committed, with SHA-256), addendum, decision 
                  update_procedure.md (how a new season and a new version are added and released),
                  external_validation.md (the check against the FCC's 2017 season report),
                  restructure_plan.md (the layout planned for 4.0.0), addendum 4.x-1 (as committed,
-                 with SHA-256) and scoping_4x.md (the sources considered for 3.2.0 and 4.0.0)
+                 with SHA-256) and scoping_4x.md (the sources considered for 3.2.0 and 4.0.0);
+                 tables (docs/*.csv): the storm inventory, the single-report sensitivity, every
+                 changed results.json value, the activations read and the manual downloads needed
 ERRATA.md        every change to a published number; CONTRIBUTING.md: how to report an error
 DATASHEET.md     the datasheet: motivation, composition, collection, uses not supported, known
                  limitations, distribution and maintenance
@@ -62,7 +90,7 @@ q = clean_rows(p, "standard")   # or "strict"
 | `standard` | rows with a time_flag: pre_onset_likely_marco, Laura's Aug 25, 2020 report (the FCC's combined Marco and Laura report, before Laura's day 0) | The rows behind every time-based result (steps 10 and 12 filter them the same way, with timed()): a report from before the storm's day 0 cannot be placed on its clock. Flagged reports are kept, as in the main analysis, because most flags are benign (see validation/validation_dirs.csv). Chapters 5 to 7 (causes, power, exposure) use every row. |
 | `strict` | everything standard drops, and every report whose report_status is flagged (keeping ok and known_fcc_inconsistency) | The sensitivity display 'without flagged reports': only reports that reconcile with their printed totals, or whose one inconsistency is a checked FCC misprint (manifest/known_fcc_inconsistencies.csv). It drops benign flags too (spelling variants, a footnote, causes over sites out), so it is cautious rather than a list of errors; serious flags alone are in validation/validation_dirs.csv. |
 
-`clean_rows(level="strict")` keeps 10 of 22 storms (46 of 169 reports, 2,370 of 10,051 rows), because most reports carry at least one flag, most of them benign; `standard` keeps 22 of 22 (9,891 rows). Use strict as a sensitivity check rather than as the main sample.
+`clean_rows(level="strict")` keeps 10 of 22 storms (47 of 174 reports, 2,518 of 11,296 rows), because most reports carry at least one flag, most of them benign; `standard` keeps 22 of 22 (11,136 rows). Use strict as a sensitivity check rather than as the main sample.
 
 `examples/quickstart.ipynb` loads the panel, rebuilds the recovery curves (with the median time to 50% restored) and the pooled cause shares with plain pandas, and checks both against `results.json`; CI runs it (`python -m pytest --nbmake examples/quickstart.ipynb`).
 
@@ -83,22 +111,23 @@ The FCC's own summary of the season, *2017 Atlantic Hurricane Season Impact on C
 | I39 | p. 14 chart: Percent of Cell Sites Out Per Day in Florida: 9/11 | 2017-09-11 | 27.1 | 27.40 | Not explained, as I37. |
 | I45 | p. 14 chart: Florida 9/17 | 2017-09-17 | 4.3 | 3.96 | Possibly Florida and the USVI together: the Sep 17 report prints 4.0% for Florida (584 of 14,730 sites), while Florida and the USVI together give 4.29% (637 of 14,836). That reading is not confirmed: the chart's other Florida points are Florida alone. |
 
-Since 3.2.0, three more checks (`code/src/15b_external_michael_olukola.py`, exploratory). The FCC's report on Hurricane Michael (DOC-357387A1, May 2019) gives 12 figures in its text: 8 can be tested, of which 7 match or are consistent and 1 differs (M5a, explained in `docs/external_validation.md`); 4 are statements with no number to test and are shown beside our series. Olukola et al. (2026): the Helene peak (4,562 sites out, 28 September 2024) and sites in the reporting area (37,717, 12.1% out) match an independent extraction exactly; the cause split is the comparison already on the page, and the county-day counts are defined differently. Their Irma peak (4,370 sites out, 11 September 2017) matches our report's rows, counting Puerto Rico and the U.S. Virgin Islands, which are outside the panel. FCC 21-99 cites Ida's report of August 31, 2021 for 699 sites out for power against 354 for damage and transport: those are the report's Louisiana totals, and our county rows sum to the same. Tables: `data/analysis/validation/external_validation_fcc_michael.csv`, `external_validation_olukola.csv` and `external_validation_fcc_21_99.csv`.
+Since 3.2.0, three more checks (`code/src/15b_external_michael_olukola.py`, exploratory). The FCC's report on Hurricane Michael (DOC-357387A1, May 2019) gives 12 figures in its text: 8 can be tested, of which 7 match or are consistent and 1 differs (M5a, explained in `docs/external_validation.md`); 4 are statements with no number to test and are shown beside our series. Olukola et al. (2026): the Helene peak (4,562 sites out, 28 September 2024) and sites in the reporting area (37,717, 12.1% out) match an independent extraction exactly; the cause split is the comparison already on the page, and their North Carolina and Tennessee county-day counts equal ours. Their Irma peak (4,370 sites out, 11 September 2017) matches our report's rows, counting Puerto Rico and the U.S. Virgin Islands, which are outside the panel. FCC 21-99 cites Ida's report of August 31, 2021 for 699 sites out for power against 354 for damage and transport: those are the report's Louisiana totals, and our county rows sum to the same. Tables: `data/analysis/validation/external_validation_fcc_michael.csv`, `external_validation_olukola.csv` and `external_validation_fcc_21_99.csv`.
 
 ## Context tables (3.2.0)
 
 Exploratory, under addendum 4.x-1: descriptive tables added in 3.2.0. No published result reads them, and no association with cell outages has been computed. Variables: `CODEBOOK.md`.
 
 - `data/analysis/context/dirs_cable_wireline.csv`: cable and wireline subscribers out, 233 rows from 178 reports, by area as printed (the whole disaster area, or state rows). Where a report prints the previous day's figure it is checked against the previous report: 45 match, 1 do not (flagged, not corrected).
-- `data/analysis/context/fema_ia_county_storm.csv`: FEMA Individual Assistance by storm and county (2,158 storm-counties, 537 with IA declared), from OpenFEMA RI-IHP v2 and Housing Assistance Renters v2; rows that name no single county (tribal areas, statewide, other states) are counted in `fema_ia_set_aside.csv`.
-- `data/analysis/context/hazard_ncei_county_storm.csv`: surge, flood and wind flags and damage by storm and county (2,158 storm-counties), from NOAA NCEI Storm Events. Damage from county events is in `damage_property_usd` and `damage_crops_usd`; damage from zone events is in the `zone_..._unallocated` columns, undivided, with `zone_n_counties`, and must never be summed across counties. `hazard_ncei_storm_summary.csv` gives each storm's window and the zone events not mapped. The NCEI files are not redistributed (no licence or use statement was found), so the reproduction test compares this table only when they are supplied (`NCEI_RAW_DIR`). No high-water marks: both USGS sources refused automated requests.
+- `data/analysis/context/fema_ia_county_storm.csv`: FEMA Individual Assistance by storm and county (2,375 storm-counties, 537 with IA declared), from OpenFEMA RI-IHP v2 and Housing Assistance Renters v2; rows that name no single county (tribal areas, statewide, other states) are counted in `fema_ia_set_aside.csv`.
+- `data/analysis/context/hazard_ncei_county_storm.csv`: surge, flood and wind flags and damage by storm and county (2,375 storm-counties), from NOAA NCEI Storm Events. Damage from county events is in `damage_property_usd` and `damage_crops_usd`; damage from zone events is in the `zone_..._unallocated` columns, undivided, with `zone_n_counties`, and must never be summed across counties. `hazard_ncei_storm_summary.csv` gives each storm's window and the zone events not mapped. The NCEI files are not redistributed (no licence or use statement was found), so the reproduction test compares this table only when they are supplied (`NCEI_RAW_DIR`). No high-water marks: both USGS sources refused automated requests.
 
 ## Related work
 
 To our knowledge, this is the first openly licensed, versioned, DOI-archived county-by-report panel of FCC DIRS cell-site outages spanning multiple hurricanes and states, validated against the reports' printed totals. The other DIRS-derived compilations we found cover a single storm (Helene) or a single state (Florida); for a ten-hurricane county-level study (Du, 2024) we found no public data release.
 
-- Olukola, O., Addeh, O. D., Konan, E. A., & Rahimi, N. (2026). *The towers were standing: A cause decomposition of cellular outages during Hurricane Helene* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944 Helene only, from the same FCC reports; the preprint gives no link to its dataset, which is not yet deposited. This page uses it as a check (chapter 4 and the methods).
-- Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. https://doi.org/10.1061/AJRUA6.RUENG-1285 Ten hurricanes in eight states at county level, to predict outages; we found no public data release. This work is a checked record of the outages the FCC reported, not a prediction.
+- Olukola, O., Addeh, O. D., Konan, E. A., & Rahimi, N. (2026). *The towers were standing: A cause decomposition of cellular outages during Hurricane Helene* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944 Helene only, from the same FCC reports; its abstract says the dataset is released, and its arXiv record links none (checked November 28, 2026). This dataset adds 22 storms, county reports linked to power outages (EAGLE-I), storm hazard (NHC tracks and wind fields) and social vulnerability (SVI), and a public, versioned release. This page uses it as a check (chapter 4 and the methods).
+- Andrews, J. R. (2026, July 7). Which communities go dark in a storm? *Digital Beat*. Benton Institute for Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm A related effort: a census-tract index of broadband outage risk (HABRI) for North Carolina and Tennessee, built from public pre-storm data and checked against Helene, including the county outage reports providers filed with the FCC; it estimates risk, where this work records the outages the FCC reported.
+- Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. https://doi.org/10.1061/AJRUA6.RUENG-1285 Ten hurricanes in eight states at county level, to predict outages; I found no public data release. This work is a checked record of the outages the FCC reported, not a prediction.
 - Anonymous. (n.d.). *grid-to-lifeline-site: Interactive companion site, cross-infrastructure dependency and resilience across nine Florida hurricanes* [Source code]. GitHub. Retrieved November 25, 2026, from https://github.com/ac5907846/grid-to-lifeline-site Florida only, the companion to a manuscript under review, with no licence stated; this work covers ten states under CC BY 4.0.
 - Reed, D. A., & Wang, S. (2018). Numerical modeling of power delivery and telecommunications infrastructure for Hurricanes Harvey and Irma. In *Forensic Engineering 2018* (pp. 1008–1016). American Society of Civil Engineers. https://doi.org/10.1061/9780784482018.097 Models power and telecommunications for two 2017 storms; this work records what the reports show for every storm in scope.
 - Feeny, N., White, A., & Guikema, S. (2026). A quantitative spatial approach to estimate cellular network coverage during natural hazards using publicly available data. *Journal of Infrastructure Preservation and Resilience, 7*, 14. https://doi.org/10.1186/s43065-026-00176-0 Simulates where cell coverage is likely to be lost (Ann Arbor, Michigan, under high winds); this work uses observed outages.
@@ -108,7 +137,7 @@ To our knowledge, this is the first openly licensed, versioned, DOI-archived cou
 - U.S. Government Accountability Office. (2021). *Telecommunications: FCC assisted in Hurricane Maria network restoration, but a clarified disaster response role and enhanced communication are needed* (GAO-21-297). https://www.gao.gov/products/gao-21-297 An audit of the FCC's role after Hurricane Maria; not an outage dataset.
 - Peskin, A. H. (2025). *Cellular network outage reporting and restoration during disasters* (CRS Report R48776). Congressional Research Service. https://www.congress.gov/crs-product/R48776 A report to Congress on outage reporting; not a dataset.
 - Gallagher, J. C., & Peskin, A. H. (2024). *Restoration of cell phone services: Hurricane Helene* (CRS In Focus IF12779). Congressional Research Service. https://www.congress.gov/crs-product/IF12779 A brief for Congress on Helene's restoration; not a dataset.
-- Federal Communications Commission. (2021). *Resilient networks* (Notice of proposed rulemaking, FCC 21-99). https://docs.fcc.gov/public/attachments/FCC-21-99A1.pdf; Federal Communications Commission. (2024). *Resilient networks* (Second report and order, FCC 24-5), in force February 20, 2025 (Federal Register 2025-00495, 90 FR 6839); Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34). Federal Register 2026-13155, 91 FR 39516. The rules behind the reports; chapter 12 describes the periods they define.
+- Federal Communications Commission. (2021). *Resilient networks* (Notice of proposed rulemaking, FCC 21-99). https://docs.fcc.gov/public/attachments/FCC-21-99A1.pdf; Federal Communications Commission. (2024). *Resilient networks* (Second report and order, FCC 24-5), effective April 11, 2024 (Federal Register 2024-07402), with compliance required from February 20, 2025 (DA 25-74; Federal Register 2025-00495, 90 FR 6839); Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34). Federal Register 2026-13155, 91 FR 39516. The rules behind the reports; chapter 12 describes the periods they define.
 
 ## Analysis plan
 
@@ -137,11 +166,11 @@ The 3.2.0 context tables follow addendum 4.x-1, committed on its own (2026-11-25
 | NWS zone-county file (3.2.0) | `data/input/nws/` | NOAA/NWS | Public domain | yes | 0.4 MB |
 | NCEI Storm Events details 2017-2026 (3.2.0) | not included (135 MB) | NOAA/NCEI | no licence or use statement found | no: download the c20261119 files and set NCEI_RAW_DIR | 135 MB |
 
-Exact attribution for each source: `SOURCES.md`. Variables: `CODEBOOK.md` and `datapackage.json`.
+Exact attribution for each source: `SOURCES.md`. Variables: `CODEBOOK.md` and `datapackage.json`. How the code and documentation were made, including the AI assistance and who decided what: `AI_ASSISTANCE.md` and `docs/decisions.md`.
 
 ## Computational requirements
 
-- Python 3.13 (tested with 3.13.2 on Windows 11). Reproduced on Windows and Linux: CI rebuilds everything and runs the reproduction tests on windows-latest and ubuntu-latest with Python 3.13 on every push (badge above).
+- Python 3.13 (tested with 3.13.2) on Windows 11; the code uses no platform-specific calls. CI runs the tests and a full rebuild on windows-latest and ubuntu-latest (badge above).
 - Packages: `requirements.txt` (exact versions of the packages used) and `requirements.lock` (every package, including dependencies, pinned with SHA-256 hashes for Windows, Linux and macOS; generated with `uv pip compile requirements.txt --universal --generate-hashes --python-version 3.13 -o requirements.lock`). For an exact environment: `python -m pip install --require-hashes -r requirements.lock`.
 - Memory: about 4 GB. Disk: about 200 MB for the repository and `build/`.
 - Run time: 18.8 minutes for `run_all.py`, measured on the author's Windows 11 laptop on 2026-11-25 (most of it is parsing the reports in steps 3 and 17 and the bootstrap in step 10).
@@ -165,23 +194,30 @@ python -m ruff check code examples run_all.py        # lint (ruff.toml)
 
 | # | Script | Arguments | Does |
 |---|---|---|---|
-| 1 | `02b_reporting_areas.py` |  | each storm's reporting area from the FCC notices (rewrites code/manifest tables; the test checks they are unchanged) |
-| 2 | `03_parse_dirs.py` |  | parse every DIRS report (text first, PDF fallback) into county rows and totals |
-| 3 | `04_validate_dirs.py` |  | reconcile county rows with each report's printed totals; validation tables |
-| 4 | `05_fips.py` |  | county names to FIPS |
-| 5 | `06_eaglei.py` |  | match EAGLE-I (from the published extract) to each report's as-of time |
-| 6 | `07_nhc.py` |  | tracks, wind radii, distance to track, day 0 |
-| 7 | `08_fema_svi_bdc.py` |  | ACS, SVI and OpenFEMA declarations (from the stored files; no request is made) |
-| 8 | `09_build_panel.py` |  | the panel, the storm table and dirs_county_day.csv |
-| 9 | `10_analysis.py` | 3 4 5 6 7 8 9 | chapters 3-9 to results.json |
-| 10 | `10_analysis.py` | 1 2 | chapters 1 and 2 (run second so results.json keeps the published key order) |
-| 11 | `12_v2_analysis.py` | v2_1 v2_2 v2_3 v2_5_groups v2_5 report_card | chapters 10-14 to results.json |
-| 12 | `12b_analysis_ready.py` |  | the analysis-ready panel (CSV and Parquet): the panel with every covariate |
-| 13 | `15_external_validation.py` |  | external check against the FCC's 2017 season report (Harvey and Irma figures) |
-| 14 | `16_fema_ia.py` |  | v3.2.0: FEMA Individual Assistance by storm and county (from the stored OpenFEMA responses) |
-| 15 | `17_cable_wireline.py` |  | v3.2.0: cable and wireline subscribers out, per report and area |
-| 16 | `18_hazard_ncei.py` |  | v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI files are supplied: they are not redistributed) |
-| 17 | `15b_external_michael_olukola.py` |  | v3.2.0: external checks against the FCC's Michael report and Olukola et al. (2026) |
+| 1 | `01_check_manifest.py` |  | 4.0.0: the report manifest; fails on any report whose status is not ok, excluded or out_of_scope |
+| 2 | `02b_reporting_areas.py` |  | each storm's reporting area from the FCC notices (rewrites code/manifest tables; the test checks they are unchanged) |
+| 3 | `03_parse_dirs.py` |  | parse every DIRS report (text first, PDF fallback) into county rows and totals |
+| 4 | `04_validate_dirs.py` |  | reconcile county rows with each report's printed totals; validation tables |
+| 5 | `05_fips.py` |  | county names to FIPS |
+| 6 | `06_eaglei.py` |  | match EAGLE-I (from the published extract) to each report's as-of time |
+| 7 | `07_nhc.py` |  | tracks, wind radii, distance to track, day 0 |
+| 8 | `08_fema_svi_bdc.py` |  | ACS, SVI and OpenFEMA declarations (from the stored files; no request is made) |
+| 9 | `09_build_panel.py` |  | the panel, the storm table and dirs_county_day.csv |
+| 10 | `10_analysis.py` | 3 4 5 6 7 8 9 | chapters 3-9 to results.json |
+| 11 | `10_analysis.py` | 1 2 | chapters 1 and 2 (run second so results.json keeps the published key order) |
+| 12 | `12_v2_analysis.py` | v2_1 v2_2 v2_3 v2_5_groups v2_5 report_card | chapters 10-14 to results.json |
+| 13 | `12b_analysis_ready.py` |  | the analysis-ready panel (CSV and Parquet): the panel with every covariate |
+| 14 | `15_external_validation.py` |  | external check against the FCC's 2017 season report (Harvey and Irma figures) |
+| 15 | `16_fema_ia.py` |  | v3.2.0: FEMA Individual Assistance by storm and county (from the stored OpenFEMA responses) |
+| 16 | `17_cable_wireline.py` |  | v3.2.0: cable and wireline subscribers out, per report and area |
+| 17 | `18_hazard_ncei.py` |  | v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI files are supplied: they are not redistributed) |
+| 18 | `15b_external_michael_olukola.py` |  | v3.2.0: external checks against the FCC's Michael report and Olukola et al. (2026) |
+| 19 | `19_activations.py` |  | 4.0.0: the DIRS activation inventory, from the manifest, the parsed tables and the FCC listing (to build/docs) |
+| 20 | `20_overlap_sensitivity.py` |  | 4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived) |
+| 21 | `21_cause_quality_check.py` |  | 4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read needs poppler's pdftotext and is skipped without it (to build/derived) |
+| 22 | `22_single_report_sensitivity.py` |  | 4.0.0: storm-counties listed in a single report (to build/docs) |
+| 23 | `23_storm_inventory.py` |  | 4.0.0: the storm coverage inventory, from stored files only (to build/docs) |
+| 24 | `24_external_headline_check.py` |  | 4.0.0: our numbers against figures the FCC states in text (to build/derived) |
 
 `code/tests/test_reproduction.py` then compares `build/` with `data/analysis/`: `dirs_county_day.csv`, `storms.csv` and the validation tables byte for byte, `results.json` with numbers within a relative 1e-8 (absolute 1e-12 near zero) and everything else exactly, and the analysis-ready panel value by value. `code/tests/test_datapackage.py` checks `datapackage.json` with frictionless (`frictionless validate datapackage.json`: 0 errors).
 
@@ -232,7 +268,7 @@ The page numbers its chapters 1 to 12 (since November 25, 2026). The keys of `re
 
 ## How to cite
 
-The repository is archived on Zenodo. Cite the concept DOI for the data and code in general, and the version DOI when you use specific numbers:
+The repository is archived on Zenodo. For specific numbers, cite the version DOI shown on the Zenodo record of the version you used; for the work in general, cite the concept DOI:
 
 - In general (all versions; resolves to the latest): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809
 - Version 2.0.0: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 2.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477811
@@ -242,13 +278,18 @@ The repository is archived on Zenodo. Cite the concept DOI for the data and code
 - Version 3.1.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24537335
 - Version 3.2.0: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24542647
 - Version 3.2.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24595378
+- Version 4.0.0 (this one): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 4.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809 (the concept DOI with the version number; the version's own DOI is on its Zenodo record once it is published, and nothing in this archive needs it).
 
 `CITATION.cff` lists every DOI, and GitHub's "Cite this repository" button reads it.
 
 ## Corrections and contributing
 
-Every correction made so far is in `ERRATA.md` (generated from the decision log). To report a data error, use the issue form described in `CONTRIBUTING.md`; a change to a published number is a new major version.
+Every correction made so far is in `ERRATA.md` (generated from the decision log). To report a data error, use the issue form described in `CONTRIBUTING.md`.
+
+## Versions
+
+major: an existing published value, or the meaning of a variable, changes; minor: rows, storms, files or variables are added and every existing published value is unchanged; patch: no value changes (bytes may change, for example a format or documentation fix, and the changelog says so) (`CHANGELOG.md`).
 
 ## Disclosure
 
-The author works in the telecommunications industry. This analysis was done independently, on personal time, using only publicly available government data. It uses no employer data or confidential information, and the views are the author's alone. The author has no financial interest in any FCC proceeding. AI assistance: `AI_ASSISTANCE.md`.
+Unfunded work on public data. The views are the author's alone. Contact: timothy@thresholddatasciences.com. AI assistance: `AI_ASSISTANCE.md`.

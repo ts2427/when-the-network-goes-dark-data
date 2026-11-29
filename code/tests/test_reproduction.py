@@ -3,20 +3,35 @@
 CSVs must match byte for byte. results.json: numbers within a relative 1e-8 (or 1e-12 absolute, for values that are
 zero up to floating-point noise), everything else exactly (platforms' math libraries differ in the last bits). The
 analysis-ready panel: value by value at the same tolerance."""
+import importlib.util
 import json
+import os
 import sys
 from pathlib import Path
 
 import pytest
 
 REPO = Path(__file__).resolve().parents[2]
-BUILD = REPO / "build"
+BUILD = Path(os.environ.get("WTNGD_BUILD", str(REPO / "build")))  # the same folder run_all.py and config.py use
 PUBLISHED = REPO / "data" / "analysis"
 sys.path.insert(0, str(REPO / "code" / "src"))
 from compare import ATOL, RTOL, differences  # noqa: E402
 
 NOT_BUILT = "needs build/ (not committed): run python run_all.py first"
 built = pytest.mark.skipif(not (BUILD / "output" / "results.json").exists(), reason=NOT_BUILT)
+
+
+@built
+def test_build_is_from_a_complete_run_of_this_code():
+    """4.0.0: a stale or partial build/ can neither pass nor fail the comparisons below unnoticed."""
+    stamp_file = BUILD / "run_stamp.json"
+    assert stamp_file.exists(), "build/ has no run_stamp.json: rerun python run_all.py"
+    stamp = json.loads(stamp_file.read_text(encoding="utf-8"))
+    spec = importlib.util.spec_from_file_location("run_all", REPO / "run_all.py")
+    run_all = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(run_all)
+    assert stamp["complete"], "run_all.py did not finish: rerun it"
+    assert stamp["code_sha256"] == run_all.code_digest(), "code/src or code/manifest changed since the run: rerun"
 CSV_PAIRS = [("processed/dirs_county_day.csv", "dirs_county_day.csv"), ("processed/storms.csv", "storms.csv")] + [
     (f"output/{n}", f"validation/{n}") for n in ("validation_dirs.csv", "validation_summary.csv",
                                                  "excluded_reports.csv", "area_status_counts.csv",
@@ -48,6 +63,29 @@ def test_ncei_tables_match_published_when_built(built_path, published):
     if not (BUILD / built_path).exists():
         pytest.skip("needs the NCEI Storm Events files (not redistributed): set NCEI_RAW_DIR and run step 18")
     assert (BUILD / built_path).read_bytes() == (PUBLISHED / published).read_bytes(), built_path
+
+
+# 4.0.0 (M2): steps 20 to 24 write to build/derived and build/docs; each file must match its published copy byte for
+# byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
+DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
+                 "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv"]
+PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
+           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
+
+
+@built
+@pytest.mark.parametrize("built_path, published", PAIRS_4, ids=[p for p, _ in PAIRS_4])
+def test_derived_and_docs_tables_match_published(built_path, published):
+    assert (BUILD / built_path).read_bytes() == published.read_bytes(), built_path
+
+
+@built
+def test_pdf_recheck_matches_published_when_built():
+    got = BUILD / "derived" / "delta_zeta_pdf_check.csv"
+    if not got.exists():
+        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read")
+    assert got.read_bytes() == (REPO / "data" / "derived" / "delta_zeta_pdf_check.csv").read_bytes()
 
 
 @built

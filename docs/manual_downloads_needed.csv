@@ -1,0 +1,34 @@
+doc_id,url,purpose,part
+page:lowell,https://www.fcc.gov/lowell,"activation inventory, Hurricane Lowell: dirs activation date, first report, last report, geography, n reports, table columns; the exclusion reason depends on it",D
+page:bavi,https://www.fcc.gov/bavi,"activation inventory, Super Typhoon Bavi: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:sinlaku,https://www.fcc.gov/sinlaku,"activation inventory, Super Typhoon Sinlaku: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:fern,https://www.fcc.gov/fern,"activation inventory, Winter Storm Fern: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:Apr-2025-Severe-Weather,https://www.fcc.gov/Apr-2025-Severe-Weather,"activation inventory, April 2025 Severe Weather: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:ky_floods_2025,https://www.fcc.gov/ky_floods_2025,"activation inventory, Kentucky Floods 2025: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:ernesto,https://www.fcc.gov/ernesto,"activation inventory, Tropical Storm Ernesto: dirs activation date, first report, last report, geography, n reports, table columns; the exclusion reason depends on it",D
+page:nm-wildfires-june-2024,https://www.fcc.gov/nm-wildfires-june-2024,"activation inventory, New Mexico Wildfires - June 2024: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:lee,https://www.fcc.gov/lee,"activation inventory, Hurricane Lee: dirs activation date, first report, last report, geography, n reports, table columns; the exclusion reason depends on it",D
+page:hilary,https://www.fcc.gov/hilary,"activation inventory, Tropical Storm Hilary: dirs activation date, first report, last report, geography, n reports, table columns; the exclusion reason depends on it",D
+page:HawaiiWildfires,https://www.fcc.gov/HawaiiWildfires,"activation inventory, Hawaii Wildfires: dirs activation date, first report, last report, n reports",D
+page:mawar,https://www.fcc.gov/mawar,"activation inventory, Super Typhoon Mawar: dirs activation date, first report, last report, n reports, table columns",D
+page:nm-wildfires-may-2022,https://www.fcc.gov/nm-wildfires-may-2022,"activation inventory, New Mexico Wildfires - May 2022: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:PR-Power-Outage-2022,https://www.fcc.gov/PR-Power-Outage-2022,"activation inventory, PR Power Outage 2022: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:WinterStormJanuary2022,https://www.fcc.gov/WinterStormJanuary2022,"activation inventory, Winter Storm - January 2022: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:kytornadoes,https://www.fcc.gov/kytornadoes,"activation inventory, Kentucky Tornadoes: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:henri,https://www.fcc.gov/henri,"activation inventory, Tropical Storm Henri: dirs activation date, first report, last report, geography, n reports, table columns; the exclusion reason depends on it",D
+page:uri,https://www.fcc.gov/uri,"activation inventory, Winter Storm Uri: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:laura,https://www.fcc.gov/laura,"activation inventory, Tropical Storm Laura - Puerto Rico, USVI Impact: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:midwest-derecho,https://www.fcc.gov/midwest-derecho,"activation inventory, Midwest Derecho: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:isaias-2020,https://www.fcc.gov/isaias-2020,"activation inventory, Tropical Storm Isaias: dirs activation date, first report, last report, n reports",D
+page:PRearthquake,https://www.fcc.gov/PRearthquake,"activation inventory, Puerto Rico Earthquakes: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:powershutoff,https://www.fcc.gov/powershutoff,"activation inventory, California Power Shutoffs: dirs activation date, first report, last report, geography, n reports, table columns",D
+page:lane,https://www.fcc.gov/lane,"activation inventory, Hurricane Lane: dirs activation date, first report, last report, geography, n reports, table columns; the exclusion reason depends on it",D
+page:maria,https://www.fcc.gov/maria,"activation inventory, Hurricane Maria: dirs activation date, first report, last report",D
+page:matthew,https://www.fcc.gov/matthew,"activation inventory, Hurricane Matthew: dirs activation date, first report, last report, geography",D
+matthew-2016-reports,https://www.fcc.gov/matthew (lists the reports; PDFs on transition.fcc.gov),"scoping the 2016 module (docs/scoping_earlier_years.md, item a): the 8 reports' dates, link pattern and table layout",D
+pnasnexus-pgad295,https://academic.oup.com/pnasnexus/article/doi/10.1093/pnasnexus/pgad295/7286530,"Ganz et al. (2023), full article; refused HTTP 403 on 2026-11-28; the abstract in the DOI record is used",A
+s44212-024-00051-x,https://link.springer.com/10.1007/s44212-024-00051-x,"Gupta et al. (2024), full article; disallowed by robots.txt on 2026-11-28, not requested; the abstract in the DOI record is used",A
+su11020516,https://www.mdpi.com/2071-1050/11/2/516,"Mitsova et al. (2019), full article; challenge page on 2026-11-28; the abstract in the DOI record is used",A
+opencellid-licence,https://opencellid.org/,"OpenCelliD licence (the datasheet licence note); robots.txt disallows automated access, not requested on 2026-11-28",C
+CRS-IF12779,https://www.congress.gov/crs-product/IF12779,"CRS IF12779, Helene state percentages for the external headline check (data/derived/external_headline_check.csv); congress.gov refused automated reads (HTTP 403, 2026-11-27)",F
+CADC-07-1475-2009-07-31,https://www.cadc.uscourts.gov/ (docket 07-1475),"CTIA v. FCC, No. 07-1475, order filed July 31, 2009 (dismissal as moot and vacatur), cited by FCC 21-99; not on the court opinion site; the page quotes FCC 21-99 for it",A

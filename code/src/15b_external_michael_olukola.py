@@ -187,7 +187,8 @@ def check_olukola(f: pd.DataFrame) -> pd.DataFrame:
             nc = int((p.state == "North Carolina").sum())
             tn = int((p.state == "Tennessee").sum())
             rec["ours"] = f"NC {nc:,}; TN {tn:,}; all six states {len(p):,} ({p.doc_id.nunique()} reports)"
-            rec["status"] = WORDS
+            # M5 (2026-11-28): scored on the two states' counts, now that every Helene report is in use
+            rec["status"] = "match" if r.theirs.startswith(f"NC {nc}; TN {tn};") else "differs"
         else:
             raise SystemExit(f"{r.id}: unknown measure {r.measure}")
         if rec["status"] not in SCORED_OK | {WORDS} and not r.explanation:
@@ -249,8 +250,8 @@ def markdown(m: pd.DataFrame, o: pd.DataFrame, f: pd.DataFrame) -> str:
         "**Result.** The Helene peak (4,562 sites out, 28 September 2024) and the sites in the reporting area (37,717, "
         "12.1% out) match an independent extraction exactly, and so does Irma's peak (4,370 sites out on 11 September "
         "2017, counting Puerto Rico and the U.S. Virgin Islands, which are in the report but outside the panel). The "
-        "cause split is already published in chapter 4; the county-day counts are defined differently and are shown, "
-        "not scored.", "",
+        "cause split is already published in chapter 4, and their North Carolina and Tennessee county-day counts equal "
+        "ours (scored since 4.0.0).", "",
         "| # | Storm | Figure | Where | Theirs | Ours | Status | Explanation |", "|---|---|---|---|---|---|---|---|"]
     for r in o.itertuples():
         lines.append(f"| {r.id} | {r.storm} | {r.figure} | {r.where} | {r.theirs} | {r.ours} | {r.status} | "
@@ -270,6 +271,78 @@ def markdown(m: pd.DataFrame, o: pd.DataFrame, f: pd.DataFrame) -> str:
     return "\n".join(lines) + "\n"
 
 
+REVIEW = ROOT / "manifest" / "external_review_2026-11-27.csv"  # the review's own reported results (its README)
+REVIEW_ARCHIVE = "docs/external_review_2026-11-27.zip"  # file paths made relative (tools/review_archive_relative.py)
+RERUN = ROOT / "manifest" / "external_review_rerun_4_0_0.csv"
+EENEWS_SOURCE = ("Frank, T. (2019, October 8). Hello? There's a hurricane and my phone won't work. *E&E News* "
+                 "(Climatewire). https://www.eenews.net/articles/hello-theres-a-hurricane-and-my-phone-wont-work/")
+EENEWS_SHARE = 70  # the article's figure, as read 2026-11-27 (docs/literature.md); its text is not copied
+EENEWS_DATE = "2018-10-17"  # one week after Michael's landfall (October 10, 2018)
+
+
+def review_section() -> list:
+    """4.0.0 (Tim's item 14): the independent re-extraction, described as what it is."""
+    t = pd.read_csv(REVIEW, dtype=str, keep_default_na=False)
+    lines = [
+        "", "# Second extraction: a re-extraction of the panel by an AI review agent (4.0.0)", "",
+        "**What it is.** On 2026-11-27 an AI review agent checked the published v3.2.1 panel against the FCC's "
+        "reports without using this project's parsing code: its own extractor (pdftotext -layout text of each PDF, "
+        "table rows matched by regular expressions, names split across lines rebuilt from neighbouring lines), its "
+        f"own scripts and its own sample. Its scripts, sample and results, with a README, are in `{REVIEW_ARCHIVE}`; "
+        "when it was published, the scripts' absolute file paths were made relative and nothing else was changed "
+        "(the README says so). "
+        "It is a code path separate from this project's. The second extraction and the pre-release reviews were run "
+        "by AI review agents, not people: an AI review agent wrote and ran these scripts. It is **not** a human-keyed "
+        "sample; nothing has been peer reviewed, and a hand-keyed validation sample is planned.", "",
+        "**What it reported** (its README; v3.2.1 panel):", "",
+        "| Check | What | n | Result |", "|---|---|---|---|"]
+    lines += [f"| {r.check} | {r.what} | {r.n} | {r.result} |" for r in t.itertuples()]
+    lines += [
+        "", "It also found that four excluded reports (Laura, 2020-08-28 to 08-30; Helene, 2024-10-04) were legible "
+        "and excluded by this project's own checker, not by FCC errors, and that a one-cell FCC total misprint "
+        "(Helene, 2024-10-03) was treated differently from Harvey's. Version 4.0.0 corrects both (`ERRATA.md`).", "",
+        "**Rerun against 4.0.0** (2026-11-27, the review's own whole-panel scripts unchanged except for paths, with "
+        "poppler's pdftotext 26.09.0 for Windows). Xpdf's pdftotext lays text out differently and is not a fair rerun: "
+        "with it, the same scripts report thousands of mismatches even against the v3.2.1 panel the review found "
+        "clean. With poppler they first reproduce the review's v3.2.1 result, then check the 4.0.0 panel, including "
+        "the 1,245 restored rows:", "",
+        "| Panel | Rows | Matched on a line | Matched by name rebuild | Field mismatches | Not found | Note |",
+        "|---|---|---|---|---|---|---|"]
+    r = pd.read_csv(RERUN, dtype=str, keep_default_na=False)
+    lines += [f"| {x.panel} | {int(x.rows):,} | {int(x.matched_on_a_line):,} | {int(x.matched_by_name_rebuild):,} | "
+              f"{x.field_mismatches} | {x.not_found} | {x.note} |" for x in r.itertuples()]
+    return lines
+
+
+def eenews_section() -> list:
+    """4.0.0 (Tim's item 15): context only, not scored."""
+    p = panel("Michael")
+    rows = p[p.state.eq("Florida") & p.county.str.upper().isin(["BAY", "GULF"])]
+    lines = ["", "# Context: E&E News on Michael, one week after landfall (4.0.0)", "",
+             f"**Source.** {EENEWS_SOURCE} Read 2026-11-27 (VERIFIED in `docs/literature.md`). Citing FCC records, "
+             f"the article puts the share of wireless sites not working in Bay and Gulf counties, Florida, one week "
+             f"after Michael's landfall at {EENEWS_SHARE}%. Context only, not scored; no data were changed.", "",
+             "| Report | Bay | Gulf | Bay and Gulf |", "|---|---|---|---|"]
+    for date, g in rows.groupby("report_date"):
+        if not "2018-10-15" <= date <= "2018-10-19":
+            continue
+        cells = []
+        for name in ("BAY", "GULF"):
+            x = g[g.county.str.upper() == name]
+            cells.append(f"{int(x.sites_out.sum()):,} of {int(x.sites_served.sum()):,} "
+                         f"({100 * x.sites_out.sum() / x.sites_served.sum():.1f}%)")
+        both = f"{int(g.sites_out.sum()):,} of {int(g.sites_served.sum()):,} ({100 * g.sites_out.sum() / g.sites_served.sum():.1f}%)"
+        lines.append(f"| {date} {g.doc_id.iloc[0]} | {cells[0]} | {cells[1]} | {both} |")
+    day = rows[rows.report_date == EENEWS_DATE]
+    pct = 100 * day.sites_out.sum() / day.sites_served.sum()
+    lines += ["", f"Side by side for {EENEWS_DATE}: the article's {EENEWS_SHARE}% against {pct:.1f}% in the "
+              "FCC's daily report of that date for the two counties together. The FCC's own Michael report (rows M1 "
+              "and M2 above, citing the same daily report) says over 46% for Bay County and nearly 35% for Gulf "
+              "County, which match the daily report's rows. The article does not say which record or measure gives "
+              f"{EENEWS_SHARE}%, so the difference is shown and not explained."]
+    return lines
+
+
 def main():
     m = check_michael(pd.read_csv(MICHAEL, dtype=str, keep_default_na=False))
     o = check_olukola(pd.read_csv(OLUKOLA, dtype=str, keep_default_na=False))
@@ -278,7 +351,7 @@ def main():
     o.to_csv(OUT_OLUKOLA, index=False, lineterminator="\n")
     f.to_csv(OUT_21_99, index=False, lineterminator="\n")
     figures = pd.read_csv(s15.FIGURES, dtype=str, keep_default_na=False)
-    text = s15.markdown(s15.check(figures)) + markdown(m, o, f)
+    text = s15.markdown(s15.check(figures)) + markdown(m, o, f) + "\n".join(review_section() + eenews_section()) + "\n"
     s15.OUT_MD.write_text(text, encoding="utf-8", newline="\n")
     print(m[["id", "fcc_value", "ours", "status"]].to_string(index=False))
     print(o[["id", "theirs", "ours", "status"]].to_string(index=False))

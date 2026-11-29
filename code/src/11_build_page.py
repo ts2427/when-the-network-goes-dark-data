@@ -21,7 +21,9 @@ from pathlib import Path
 
 import pandas as pd
 
-from config import DOWNLOADS_LOG, OPENFEMA_DISCLAIMER, OUTPUT, PROCESSED, RAW, ROOT
+import why_layer as why_text
+
+from config import DOCS, DOWNLOADS_LOG, OPENFEMA_DISCLAIMER, OUTPUT, PROCESSED, RAW, ROOT
 
 SITE = ROOT.parent
 SNAPSHOT = SITE / "demos" / "hurricane_resilience"
@@ -39,7 +41,14 @@ MAP_SCALE = "steps"  # Tim's choice, 2026-11-23 (option B), from the panel's ove
 MAP_SCALE_TEXT = {"cap50": "the same fixed scale for every storm, from 0% to 50% and above",
                   "steps": "fixed steps for every storm: 0%, under 5%, 5–15%, 15–30%, 30–50% and 50% or more"}
 DATE = "2026-11-22"
-UPDATED = "2026-11-25"
+# Release mechanics (round 2, 2026-11-28, replacing the reserved-DOI plan): Zenodo's GitHub integration mints the
+# version DOI only when the release is published, so nothing archived needs it. The page and every archived file cite
+# the concept DOI with "version 4.0.0"; the version DOI, once minted, is set in the site (site.yaml:
+# hurricane_version_doi), whose build adds it to the page (VERSION_DOI_TOKEN). Releasing never needs a commit to the
+# data repository after the tag (docs/update_procedure.md).
+RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28)
+UPDATED = RELEASE_DATE_4_0_0
+VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
 WORK_YAML = SITE / "content" / "work.yaml"
 WORK_URL = f"/analysis/{SLUG}/"
@@ -47,18 +56,18 @@ WORK_URL = f"/analysis/{SLUG}/"
 # archiving tag v2.0.0 = commit f587207; v2.1.0 is record 24480432, tag v2.1.0 = commit 0311a8b (2026-11-23);
 # v3.0.0 is record 24514963, tag v3.0.0 = commit 7d54a2b (2026-11-24); concept record 24477809 resolves to the latest.
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
-DATA_VERSION = "3.2.1"
-CONTEXT_VERSION = DATA_VERSION  # the context tables and added checks are in this version (since 3.2.0)
+DATA_VERSION = "4.0.0"
+CONTEXT_VERSION = "3.2.0"  # the version that added the context tables (CHANGELOG [3.2.0])
 REPO_URL = f"{DATA_REPO}/tree/v{DATA_VERSION}"  # the files that produced the numbers on this page
 CONCEPT_DOI = "10.5281/zenodo.24477809"  # every version; resolves to the latest
 # Every archived version and its DOI, each read from its Zenodo record. Add a version only after its release.
 VERSION_DOIS = {"2.0.0": "10.5281/zenodo.24477811", "2.1.0": "10.5281/zenodo.24480432",
                 "3.0.0": "10.5281/zenodo.24514963", "3.1.0": "10.5281/zenodo.24534469",
                 "3.1.1": "10.5281/zenodo.24537335", "3.2.0": "10.5281/zenodo.24542647",
-                "3.2.1": "10.5281/zenodo.24595378"}
-VERSION_DOI = VERSION_DOIS[DATA_VERSION]  # the version whose files produced the numbers on this page
-ZENODO_FILE = {"url": "https://zenodo.org/api/records/24595378/files/ts2427/when-the-network-goes-dark-data-v3.2.1.zip/content",
-               "bytes": 128623231, "md5": "b37b51e90529d27462e844973265f10b"}
+                "3.2.1": "10.5281/zenodo.24595378"}  # 4.0.0's is minted at release and set in the site, never here
+VERSION_DOI = VERSION_DOIS.get(DATA_VERSION)  # None for 4.0.0: the page cites the concept DOI with the version
+# The archive's zip has a URL only once its Zenodo record exists; the page's own CSV stays the dataset's download.
+ZENODO_FILE = None
 DATASET_TITLE = ("When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)")
 TOLERANCE = 0.051  # figure values are rounded to one decimal
 # Methods note, v2.2.0 (docs/decisions.md, 2026-11-24): wording only; no interval changes.
@@ -74,7 +83,6 @@ BOOTSTRAP_METHODS = (
     "models in chapters 7, 8 and 13 use storm- or county-clustered intervals. This is a note on the method, not a "
     "change to any result.")
 EAGLEI_DOIS = ["10.1038/s41597-024-03095-5", "10.6084/m9.figshare.24237376", "10.13139/ORNLNCCS/3012826"]
-VIEWS_LINE = "Independent analysis using public data. Views are my own and not those of any employer."
 
 
 # ---------------------------------------------------------------- formatting --
@@ -285,7 +293,34 @@ def excluded_days(r: dict) -> dict:
     return out
 
 
+def peak_headline_footnote(r: dict) -> tuple[str, str]:
+    """(marker, footnote) when the report holding the largest peak prints a headline share that disagrees with its
+    own table (4.0.0, Tim's item 18: Helene, Sep 28, 2024). Every figure is read here: the headline sentence from the
+    report's own text, the table's sum from the published panel."""
+    lc = r["chapter_3"]["headlines"]["largest_peak_sites_out"]
+    storm = next(s for s in r["chapter_3"]["storms"] if s["storm"] == lc["storm"])
+    doc = storm["peak_doc_id"]
+    v = pd.read_csv(OUTPUT / "validation_dirs.csv", dtype=str, keep_default_na=False).set_index("doc_id").loc[doc]
+    if not v.stated_pct_out or abs(float(v.stated_pct_out) - float(v.computed_pct_out)) <= 0.2:
+        return "", ""
+    raw = (RAW / "dirs" / f"{doc}.txt").read_bytes()
+    text = " ".join((raw.decode("utf-16") if b"\x00" in raw[:400] else raw.decode("utf-8", "replace")).split())
+    m = re.search(r"(\d+(?:\.\d+)?)% \(up from (\d+(?:\.\d+)?)% yesterday\) of the cell sites", text)
+    if not m or abs(float(m.group(1)) - float(v.stated_pct_out)) > 1e-9:
+        raise ValueError(f"{doc}: the headline sentence was not found as checked on 2026-11-27")
+    p = pd.read_csv(PROCESSED / "dirs_county_day.csv", usecols=["doc_id", "sites_served", "sites_out"])
+    t = p[p.doc_id == doc]
+    out, served = int(t.sites_out.sum()), int(t.sites_served.sum())
+    date = storm["peak_report_date"]
+    return "[^peak-headline]", (
+        f"[^peak-headline]: The FCC's own text in that report ({lc['storm']}, {date}, {doc}) says "
+        f"\"{m.group(1)}% (up from {m.group(2)}% yesterday)\" of cell sites were out, while its table gives "
+        f"{f1(100 * out / served)}% ({n0(out)} of {n0(served)}). The page uses the table, as for every report; the "
+        "report is flagged as a headline mismatch (methods).")
+
+
 def excluded_days_text(r: dict) -> str:
+    """The excluded reports' days, by storm; empty when none is excluded (4.0.0)."""
     parts = []
     for storm, xs in excluded_days(r).items():
         if xs:
@@ -293,7 +328,7 @@ def excluded_days_text(r: dict) -> str:
             span = f"day {d[0]}" if len(d) == 1 else (f"days {d[0]}–{d[-1]}" if d == list(range(d[0], d[-1] + 1))
                                                       else "days " + _and([str(v) for v in d]))
             parts.append(f"{storm} {span}")
-    return _and(parts)
+    return _and(parts) if parts else ""
 
 
 def _verb(measure: dict, one: str, many: str) -> str:
@@ -436,7 +471,7 @@ def figures_front_matter(verified: dict, r: dict) -> list:
         fig("fig-peaks", "interval", "hurricane-peaks.csv", "storm", "peak_pct_out",
             "Peak share of cell sites out, by storm",
             "Share of sites served that were out in each storm's report with the most sites out, percent, with 95% "
-            "county-bootstrap intervals. Storms in date order. " + BOOTSTRAP_CAPTION, dirs, lo="ci95_low",
+            "county-resampling ranges (a county bootstrap of the printed total). Storms in date order. " + BOOTSTRAP_CAPTION, dirs, lo="ci95_low",
             hi="ci95_high",
             vertical_labels=True),
         fig("fig-restored", "interval", "hurricane-restored.csv", "storm", "restored_pct_counties_stay_out",
@@ -446,7 +481,7 @@ def figures_front_matter(verified: dict, r: dict) -> list:
             f"restored. {not_shown}", dirs, lo="low",
             hi="restored_pct_counties_restored", vertical_labels=True),
         fig("fig-causes", "bar", "hurricane-causes.csv", "cause", "pct_of_sites_out",
-            "Loss of commercial power is the largest cause the FCC records",
+            "Lost power at the site is the largest cause the FCC records",
             f"Shares of cell sites out, pooled over {n_causes} storms with cause columns, percent. Over-attribution is shown "
             "beside the others and never netted against unattributed sites.", dirs),
         fig("fig-power", "column", "hurricane-power-lags.csv", "hours_before_report", "median_rank_correlation",
@@ -466,15 +501,16 @@ def figures_front_matter(verified: dict, r: dict) -> list:
             "Every storm's reports, day by day",
             "Each row is a storm, in date order; each cell is one FCC report, by calendar days since the storm's 34-knot "
             "winds first reached a study-state county (day 0; see the methods), shaded by the share of sites served that were out. Blank cells: no FCC report that day. "
-            f"Crossed cells: an FCC report that exists but is excluded ({excluded_days_text(r)}; listed in the methods). "
+            + (f"Crossed cells: an FCC report that exists but is excluded ({excluded_days_text(r)}; listed in the "
+               "methods). " if excluded_days_text(r) else "No report is excluded. ") +
             f"{outlined_cell_text(r)}"
             "Rule periods are marked at the right. Late dark cells can reflect a reporting area narrowed to a few "
             "hard-hit counties (Laura).",
             dirs, row="storm", col="day", value="pct_out", group="period", legend_label="% of sites out",
             flag="flag", flag_label="combined Marco–Laura report, before Laura's winds arrived",
-            x_label="Days since 34-kt winds arrived", blank_label="no report", excluded_label="report excluded",
+            x_label="Days since 34-kt winds arrived", blank_label="no report",
             description="A grid of storms by days since their 34-knot winds arrived. Darker cells mean a larger share of cell sites out in "
-                        f"that day's report; crossed cells are excluded reports; {outlined_cell_text(r, short=True)}"
+                        f"that day's report; {outlined_cell_text(r, short=True)}"
                         "rows end where the FCC's reports for that storm end."),
         fig("fig-isaias-map", "map", "hurricane-isaias-map.csv", "county", "peak_pct_out",
             "Isaias: peak share of cell sites out by county, with the storm's track",
@@ -562,8 +598,8 @@ SUPERSEDED_NOTES = [  # (condition on an entry, note appended on the page; {n_ex
     (lambda d, w: d < "2026-11-23" and "landfall" in w and not w.startswith(EXHIBIT_DECISIONS),
      "Superseded: day 0 is now the first time 34-knot winds reach a study-state county (2026-11-23 corrections)."),
     (lambda d, w: w.startswith("DEVIATION from the plan (Validation: 'every report in scope must pass step 4"),
-     "Superseded by the combined correction of 2026-11-24 below: {n_excluded} reports are now excluded, and Nate's "
-     "report is in use.")]
+     "Superseded by the combined correction of 2026-11-24 below, and by the 4.0.0 corrections of 2026-11-27: "
+     "{n_excluded} reports are now excluded, and Nate's report is in use.")]
 # Log entries the page shows beside the corrections because a correction refers to them ("the entry ... above")
 AUDIT_ALSO = ("Found while building the 3.2.0 cable and wireline table",  # "the entry of 2026-11-25 above"
               "3.0.0 engineering: each storm's bootstrap seed")  # "(engineering change, 2026-11-24 below"
@@ -571,6 +607,11 @@ AUDIT_ALSO = ("Found while building the 3.2.0 cable and wireline table",  # "the
 
 def superseded_note(date: str, what: str, n_excluded: int = 0) -> str:
     return next((f" *{n.format(n_excluded=n_excluded)}*" for c, n in SUPERSEDED_NOTES if c(date, what)), "")
+
+
+TOTAL_COLUMN_WORDS = {"sites_served": "sites served", "sites_out": "sites out", "out_damage": "sites out due to damage",
+                      "out_transport": "sites out due to transport", "out_power": "sites out due to power",
+                      "on_backup_power": "sites on backup power"}
 
 
 def audit_rows(decisions: str, kind: str) -> list:
@@ -705,6 +746,22 @@ def bdc_methods_line() -> str:
 
 
 PLAN_COMMIT = {"hash": "9fc17a4", "date": "November 22, 2026"}  # test: tests/test_build_page.py checks it in git
+# The page's statement on the plan (Tim's wording, 2026-11-28, M10), with the timestamp caveat; the quotation from the
+# plan is no longer on the page. The last sentence keeps the plan's own caveat (it lists what was seen before it).
+PLAN_STATEMENT = ("The analysis plan was committed before the analyses it specifies were run. The commit is in a "
+                  "private repository, so its date is the author's own record; the first public copy, with its "
+                  "SHA-256, is version 2.0.0 (November 23, 2026), and the hash shows the file has not changed since. "
+                  "The plan lists the figures that had been seen before it was committed; it is not blind to them.")
+
+
+def plan_seen_sentence() -> str:
+    """Round 2 (2026-11-28): one sentence on what the plan says was seen, linking the plan's full list."""
+    return ("Before it was committed, some figures from the Isaias, Michael, Helene, Debby, Ian and Fiona reports had "
+            "been seen; after it was committed and before chapter 3 was computed, every report's parsed county rows "
+            "and totals, each storm's day-by-day overall % out and the validation summaries were seen. The full list is "
+            f"in [`docs/analysis_plan.md`]({DATA_REPO}/blob/v{DATA_VERSION}/docs/analysis_plan.md).")
+DECISION_LOG_LINE = ("The full decision log, with who proposed and who decided each step, is in the data repository: "
+                     "`docs/decisions.md`.")
 PLAN_SENTENCE = ("The analysis plan was committed on November 22, 2026, in the project's private version-controlled repository ("
                  "commit 9fc17a4), before any recovery outcome was computed. The plan file as committed is published in the data repo"
                  "sitory with its SHA-256, so it can be checked against later changes.")
@@ -713,20 +770,32 @@ FINAL_REPORT_SENTENCE = ("The FCC's order FCC 26-34 (adopted May 20, 2026; in ef
                          "of deactivation.")
 FCC_CAVEAT = ("The number of cell site outages in a specific area does not necessarily correspond to the availability of "
               "wireless service to consumers in that area.")
-DISCLOSURE = ("The author works in the telecommunications industry. This analysis was done independently, on personal time, "
-              "using only publicly available government data. It uses no employer data or confidential information, and "
-              "the views are the author's alone. The author has no financial interest in any FCC proceeding.")
+# M23: the caveat is in every stored report from 2018 on and in none of the 24 reports of 2017 (checked 2026-11-28)
+FCC_CAVEAT_SENTENCE = (f"Every FCC report from 2018 on says: \"{FCC_CAVEAT}\" The 2017 reports carry no such caveat, but "
+                       "the same limit applies.")
+# Tim's wording, 2026-11-28 (author decisions): the page's one disclosure line; the README and the DATASHEET use
+# FUNDING_AND_INTERESTS. Neither mentions an employer.
+FUNDING = "None."
+CONTACT_EMAIL = "timothy@thresholddatasciences.com"
+DISCLOSURE = "Unfunded work on public data. The views are the author's alone."  # Tim's wording, round 2
+FUNDING_AND_INTERESTS = DISCLOSURE  # the same sentence in the README and the DATASHEET
 # (citation, how it differs from this work): each citation VERIFIED in docs/literature.md; the sentences say only
 # what was read (2026-11-25 entries there). Shared with the README and the datasheet (step 14).
 RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or official page (docs/literature.md)
     ("Olukola, O., Addeh, O. D., Konan, E. A., & Rahimi, N. (2026). *The towers were standing: A cause decomposition "
      "of cellular outages during Hurricane Helene* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944",
-     "Helene only, from the same FCC reports; the preprint gives no link to its dataset, which is not yet deposited. "
-     "This page uses it as a check (chapter 4 and the methods)."),
+     "Helene only, from the same FCC reports; its abstract says the dataset is released, and its arXiv record links "
+     "none (checked November 28, 2026). This dataset adds {n_storms} storms, county reports linked to power outages "
+     "(EAGLE-I), storm hazard (NHC tracks and wind fields) and social vulnerability (SVI), and a public, versioned "
+     "release. This page uses it as a check (chapter 4 and the methods)."),
+    (why_text.BENTON,
+     "A related effort: a census-tract index of broadband outage risk (HABRI) for North Carolina and Tennessee, built "
+     "from public pre-storm data and checked against Helene, including the county outage reports providers filed with "
+     "the FCC; it estimates risk, where this work records the outages the FCC reported."),
     ("Du, A. (2024). Data-driven telecommunication outage prediction during hurricane events. *ASCE-ASME Journal of "
      "Risk and Uncertainty in Engineering Systems, Part A: Civil Engineering, 10*(3), 04024046. "
      "https://doi.org/10.1061/AJRUA6.RUENG-1285",
-     "Ten hurricanes in eight states at county level, to predict outages; we found no public data release. This work "
+     "Ten hurricanes in eight states at county level, to predict outages; I found no public data release. This work "
      "is a checked record of the outages the FCC reported, not a prediction."),
     ("Anonymous. (n.d.). *grid-to-lifeline-site: Interactive companion site, cross-infrastructure dependency and "
      "resilience across nine Florida hurricanes* [Source code]. GitHub. Retrieved November 25, 2026, from "
@@ -767,19 +836,22 @@ RELATED_WORK_ITEMS = [  # APA 7 (3.2.1), each checked against its DOI or officia
      "A brief for Congress on Helene's restoration; not a dataset."),
     ("Federal Communications Commission. (2021). *Resilient networks* (Notice of proposed rulemaking, FCC 21-99). "
      "https://docs.fcc.gov/public/attachments/FCC-21-99A1.pdf; Federal Communications Commission. (2024). *Resilient "
-     "networks* (Second report and order, FCC 24-5), in force February 20, 2025 (Federal Register 2025-00495, 90 FR "
-     "6839); Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34). "
+     "networks* (Second report and order, FCC 24-5), effective April 11, 2024 (Federal Register 2024-07402), with "
+     "compliance required from February 20, 2025 (DA 25-74; Federal Register 2025-00495, 90 FR 6839); Federal Communications Commission. (2026). *Resilient networks* (Third report and order, FCC 26-34). "
      "Federal Register 2026-13155, 91 FR 39516.",
      "The rules behind the reports; chapter 12 describes the periods they define."),
 ]
-RELATED_WORK = [f"{c} {d}" for c, d in RELATED_WORK_ITEMS]
+def related_work_items() -> list:
+    """RELATED_WORK_ITEMS with the storm count from results.json (every number on the page from code)."""
+    n = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))["chapter_1"]["headlines"]["n_storms"]["value"]
+    return [(c, d.replace("{n_storms}", str(n))) for c, d in RELATED_WORK_ITEMS]
 # README and datasheet only, not a page headline (Tim's wording, 2026-11-25)
 NOVELTY = ("To our knowledge, this is the first openly licensed, versioned, DOI-archived county-by-report panel of FCC "
            "DIRS cell-site outages spanning multiple hurricanes and states, validated against the reports' printed "
            "totals. The other DIRS-derived compilations we found cover a single storm (Helene) or a single state "
            "(Florida); for a ten-hurricane county-level study (Du, 2024) we found no public data release.")
-AI_LINE = ("Code was written with the help of an AI coding assistant; every number on this page is generated by that "
-           "code from public data and was checked independently against its sources.")
+# The page does not mention AI (Tim, 2026-11-28); the data repository's AI_ASSISTANCE.md does.
+CODE_LINE = "Every number on this page is generated by the code in the data repository from public data."
 
 
 def exhibit_decisions(decisions: str) -> list:
@@ -849,10 +921,10 @@ def earlier_origins_line(c8: dict) -> str:
         return re.search(r"more than (\d+)% slower", headline).group(1) + "%"
     now = bound(c8["page_text"]["headline"])
     short = {"original": "the original rule", "landfall_or_closest_approach": "the first correction"}
-    then = _and([f"\"more than {bound(x['headline'])} slower\" under {short[k]}" for k, x in e.items()])
+    then = _and([f"{bound(x['headline'])} under {short[k]}" for k, x in e.items()])
     head = (" The headline is the same under all three rules." if same else
-            f" The headline's wording is the same under all three rules; only its bound moves: {then}, and "
-            f"\"more than {now} slower\" now.")
+            f" Under all three rules the most vulnerable quartile's interval excludes only a rate of recovery more than "
+            f"a few percent slower: {then}, and {now} now.")
     return ("Day 0 was redefined twice after results were seen (methods). The second- to fourth-quartile hazard ratios "
             "were " + "; ".join(f"{hrs(x)} under {names[k]}" for k, x in e.items()) + "." + head)
 
@@ -894,22 +966,51 @@ CH8_SENSITIVITY_LABELS = [  # (key in results.json chapter_8.sensitivity, label 
 ]
 
 
+# the private project keeps docs/ beside src/; the data repository keeps it at its root, beside code/
+SENSITIVITY_SINGLE_REPORT = next((d / "docs" / "sensitivity_single_report_counties.csv" for d in (ROOT, ROOT.parent)
+                                  if (d / "docs" / "sensitivity_single_report_counties.csv").exists()),
+                                 ROOT / "docs" / "sensitivity_single_report_counties.csv")
+OUTSIDE_34KT_MEASURE = "chapter 7: peak share of sites out, outside 34 kt (%)"
+
+
+def outside_34kt_text(zone: dict) -> str:
+    """Chapter 7's outside-34-knot share (Tim's wording, 2026-11-28, replacing "under 1%", which the interval's upper
+    end of 1.5% contradicts). The point value and interval come from results.json; the range across the single-report
+    and Virginia sensitivities from docs/sensitivity_single_report_counties.csv. The build stops if the printed range
+    does not match the CSV and the published results."""
+    sens = pd.read_csv(SENSITIVITY_SINGLE_REPORT, dtype=str, keep_default_na=False)
+    vals = sens[sens.measure == OUTSIDE_34KT_MEASURE].set_index("panel").value.astype(float)
+    if round(vals["published"], 2) != round(zone["value"], 2):
+        raise ValueError("docs/sensitivity_single_report_counties.csv is not from this results.json: rerun "
+                         "src/22_single_report_sensitivity.py")
+    point, lo, hi = f1(zone["value"]), f1(zone["ci_low"]), f1(zone["ci_high"])
+    s_lo, s_hi = f1(vals.min()), f1(vals.max())
+    text = (f"about {point}% of sites out (95% interval {lo}% to {hi}%; {s_lo}% to {s_hi}% in the sensitivity checks: "
+            f"`docs/sensitivity_single_report_counties.csv` in the data repository)")
+    printed = re.fullmatch(r"about ([\d.]+)% of sites out \(95% interval ([\d.]+)% to ([\d.]+)%; ([\d.]+)% to "
+                           r"([\d.]+)% in the sensitivity checks: .+\)", text)
+    if printed is None or printed.groups() != (f1(vals["published"]), lo, hi, s_lo, s_hi) or point != printed[1]:
+        raise ValueError("chapter 7's printed range does not match docs/sensitivity_single_report_counties.csv and the "
+                         "published results")
+    return text
+
+
 def chapter8_claim(c8: dict) -> str:
     """Chapter 8's claim (Tim's wording, 2026-11-27, with every number from results.json); no "rule out" or
     "delay". The plan's all-flags display, whose lower end is much lower, is named beside it."""
     h = c8["headlines"]["hazard_ratios"][Q4]
-    low = min(c8["sensitivity"][k]["hazard_ratios"][Q4]["ci_low"] for k in CH8_SENSITIVITIES_IN_CLAIM)
+    lows = ch8_lower_ends(c8)
     fl = c8["sensitivity"]["without_flagged_reports"]
     allf = fl["hazard_ratios"][Q4]
     raw = c8["headlines"]["raw_by_quartile"]
     first = c8["page_text"]["headline"].split(". ")[0] + "."
-    if not first.startswith("In this data, counties"):
+    if not first.startswith("Under the main model, counties"):  # Tim's wording (2026-11-27), stored since 2026-11-28
         raise ValueError("chapter 8's stored headline changed; check the page's first sentence")
-    first = "Under the main model, " + first[len("In this data, "):]  # Tim's wording, 2026-11-27
-    return (f"{first} Under the main model the most vulnerable quartile's hazard ratio is {f1(h['value'], 2)} "
-            f"({ci(h, 2)}), consistent with no difference. Under the plan's censoring and serious-flag sensitivities the "
-            f"lower end falls to {f1(low, 2)}, so a modest slowdown can't be excluded; without any flagged report (plan "
-            f"item 5, a much smaller sample: {len(fl['storms_in_model'])} storms, {n0(fl['n_counties'])} storm-counties) "
+    return (f"{first} The most vulnerable quartile's hazard ratio is {f1(h['value'], 2)} "
+            f"({ci(h, 2)}), consistent with no difference. A ratio above 1 means faster recovery than the least "
+            f"vulnerable quartile, and below 1 means slower. Under the plan's censoring and serious-flag sensitivities the "
+            f"lower end falls to {lows}, so a modest slowdown can't be excluded; without any flagged report (plan "
+            f"item 5, a much smaller sample: {len(fl['storms_in_model'])} storms, {n0(fl['n_counties'])} counties) "
             f"the ratio is {f1(allf['value'], 2)} ({ci(allf, 2)}). The raw curves suggest a slower "
             f"start in the first three days: {100 * raw['Q4 (most)']['share_below_5pct_by_day_3']['value']:.0f}% of the "
             f"most vulnerable quartile's storm-counties were below 5% by day 3, against "
@@ -944,10 +1045,12 @@ def lead_finding(r: dict) -> str:
     peaks = {s["storm_key"]: s["peak_sites_out"] for s in r["chapter_3"]["storms"]}
     times = {s["storm_key"]: s["time_to_50pct_restored"]["value"] for s in r["chapter_4"]["storms"]
              if s["time_to_50pct_restored"]["value"] is not None}
-    largest = sorted(times, key=lambda k: -(peaks[k]["value"] if isinstance(peaks[k], dict) else peaks[k]))[:3]
-    big = sorted(times[k] for k in largest)[1]  # the middle of the three
+    # the five storms with the most sites out at their peak (round 2, 2026-11-28: over three, all took 3 days)
+    largest = sorted(times, key=lambda k: -(peaks[k]["value"] if isinstance(peaks[k], dict) else peaks[k]))[:5]
+    lo, hi = round(min(times[k] for k in largest)), round(max(times[k] for k in largest))
+    took = (f"about {NUMBER_WORD[lo]} days" if lo == hi else f"{NUMBER_WORD[lo]} to {NUMBER_WORD[hi]} days")
     return (f"In the median storm, half the sites out at the peak report were back by the {ORDINAL[round(t50)]} daily "
-            f"report after it; the largest storms took about {NUMBER_WORD[round(big)]} days.")
+            f"report after it; the largest storms took {took}.")
 
 
 def causes_finding(r: dict) -> str:
@@ -957,8 +1060,114 @@ def causes_finding(r: dict) -> str:
     d = c5["pooled_all_storms"]["damage"]
     return (f"In the {n} storms whose reports print causes ({first} on), lost power and lost network connections, not "
             f"damage to the sites themselves ({f1(d['value'])}% of sites out, 95% interval {f1(d['ci_low'])} to "
-            f"{f1(d['ci_high'])}), account for most outages, and county-reports with more electricity customers "
-            f"without power tend to have more cell sites out.")
+            f"{f1(d['ci_high'])}), account for most reported site outages (site-reports, pooled), and county-reports "
+            f"where a larger share of electricity customers had no power tend to have a larger share of cell sites out.")
+
+
+def ch8_lower_ends(c8: dict) -> str:
+    """Round 2 (2026-11-28): the censoring and serious-flag displays' lower ends, each as the table rounds it."""
+    cw = c8["sensitivity"]["censored_worst_case"]["hazard_ratios"][Q4]["ci_low"]
+    sf = c8["sensitivity"]["without_serious_flag_reports"]["hazard_ratios"][Q4]["ci_low"]
+    return f"{f1(cw, 2)} (censoring) and {f1(sf, 2)} (without serious-flag reports)"
+
+
+def researcher_svi_bounds(r: dict) -> str:
+    """M13 (2026-11-28): the sensitivity lower ends for the researchers' bullet, from results.json."""
+    c8 = r["chapter_8"]
+    fl = c8["sensitivity"]["without_flagged_reports"]
+    return (f"to {ch8_lower_ends(c8)}, and to "
+            f"{f1(fl['hazard_ratios'][Q4]['ci_low'], 2)} without any flagged report ({len(fl['storms_in_model'])} "
+            f"storms), so neither a modest nor a large slowdown can be excluded")
+
+
+def distance_sentence(c7: dict) -> str:
+    """M25 (2026-11-28): chapter 7's distance and intensity intervals, main fit and the serious-flag display."""
+    o = c7["headlines"]["odds_ratios"]
+    s = c7["sensitivity"]["without_serious_flag_reports"]["odds_ratios"]["log1p_dist_km"]
+    def has_one(x):
+        return x["ci_low"] <= 1 <= x["ci_high"]
+    if not (has_one(o["log1p_dist_km"]) and has_one(o["wind_per_10kt"])) or has_one(s):
+        raise ValueError("chapter 7's distance or intensity intervals changed: reword its What it means")
+    return ("With wind zone in the model, the intervals for distance and for the storm's intensity include 1 (no "
+            "association) in the main fit (model in the methods). Without seriously flagged reports, distance's odds "
+            f"ratio is {f1(s['value'], 2)} ({ci(s, 2)}), so a distance gradient within wind zones can't be ruled out.")
+
+
+def served_drop_sentence() -> str:
+    """Should-fix (2026-11-28): a fall in sites served can look like recovery. Michael's counties listed in every one
+    of its reports, from the panel: sites served and sites out between its reports of 2018-10-23 and 2018-10-24."""
+    p = pd.read_parquet(PROCESSED / "panel.parquet", columns=["storm", "doc_id", "fips", "report_date", "sites_served",
+                                                              "sites_out"])
+    m = p[p.storm == "Michael"]
+    n = m.groupby("fips").doc_id.nunique()
+    always = n[n == m.doc_id.nunique()].index
+    a = m[m.fips.isin(always)].groupby(m.report_date.astype(str))[["sites_served", "sites_out"]].sum()
+    s0, s1 = a.loc["2018-10-23"], a.loc["2018-10-24"]
+    fall = 100 * (1 - s1.sites_served / s0.sites_served)
+    if not fall >= 5:
+        raise ValueError("Michael's sites served no longer fall on 2018-10-24: reword chapter 4's What it means")
+    return (f"A change in reporting can look like recovery: in Michael's {len(always)} counties listed in every one of "
+            f"its reports, sites served fell from {n0(s0.sites_served)} to {n0(s1.sites_served)} ({fall:.0f}%) between "
+            f"the reports of 2018-10-23 and 2018-10-24, the same day sites out fell from {n0(s0.sites_out)} to "
+            f"{n0(s1.sites_out)}.")
+
+
+def single_report_sentence() -> str:
+    """Round 2 (2026-11-28): the single-report display's headline effect and the Virginia displays, from
+    docs/sensitivity_single_report_counties.csv (step 22)."""
+    s = pd.read_csv(SENSITIVITY_SINGLE_REPORT, dtype=str, keep_default_na=False)
+    m = s[s.measure == "chapter 3: median storm peak % out (headline)"].set_index("panel")
+    pub, one = m.loc["published"], m.loc["without storm-counties in a single report"]
+    va = [m.loc[k] for k in m.index if "Virginia" in k]
+    n_pub, n_one = int(pub["sample"].split()[0]), int(one["sample"].split()[0])
+    if n_pub - n_one != 1 or any(v.value != pub.value for v in va):
+        raise ValueError("docs/sensitivity_single_report_counties.csv changed: reword the single-report sentence")
+    return (f"Without the storm-counties listed in only one report of their storm, the median storm peak is "
+            f"{float(one.value):.1f}% (published {float(pub.value):.1f}%; {n_one} storms, as Nate, which has a single "
+            f"report, drops out); without the 102 Virginia counties new in 4.0.0, or without all 131 Virginia "
+            f"rows of the restored Laura report, it stays {float(pub.value):.1f}% "
+            "(`docs/sensitivity_single_report_counties.csv`).")
+
+
+def overlap_sentence() -> str:
+    """M12 (2026-11-28): the plan's Helene-Milton overlap display, run late, from data/derived (step 20)."""
+    s = pd.read_csv(why_text._derived("sensitivity_helene_milton_overlap.csv"), dtype=str, keep_default_na=False)
+    pub, alt = (s[s.panel == "published"].set_index("measure").value,
+                s[s.panel != "published"].set_index("measure").value)
+    name = s[s.panel != "published"].panel.iloc[0]
+    m = re.fullmatch(r"without the (\d+) Helene-Milton overlap counties \(of Milton's (\d+)\)", name)
+    if m is None:
+        raise ValueError("data/derived/sensitivity_helene_milton_overlap.csv: unexpected panel name")
+    k3, k4 = "chapter 3: median storm peak % out (headline)", "chapter 4: median time to 50% restored (days since peak)"
+    k7, k8 = "chapter 7: odds ratio zone_inside 64 kt", "chapter 8: hazard ratio svi_Q4 (most) (main model)"
+    km, kh = "chapter 3: peak % out, Milton", "chapter 3: peak % out, Helene"
+
+    def one(x, d=1):
+        return f"{float(x):.{d}f}"
+    return (f"The plan's display without the Helene-Milton overlap counties was missed and run late (2026-11-28; "
+            f"`DEVIATIONS.md`): without the {m[1]} counties listed in both storms' reports (of Milton's {m[2]}), the "
+            f"median storm peak is {one(alt[k3])}% (published {one(pub[k3])}%): Milton's own peak falls from "
+            f"{one(pub[km])}% to {one(alt[km])}% on its {s[(s.panel != 'published') & (s.measure == km)].iloc[0]['sample'].split()[0]} "
+            f"remaining counties, and Helene's rises from {one(pub[kh])}% to {one(alt[kh])}%; the median time to 50% restored "
+            f"{one(alt[k4])} days (published {one(pub[k4])}), the odds ratio inside 64-knot winds {one(alt[k7])} "
+            f"(published {one(pub[k7])}), and the most vulnerable quartile's hazard ratio {alt[k8]} (published "
+            f"{pub[k8]}); every value is in `data/derived/sensitivity_helene_milton_overlap.csv`.")
+
+
+def svi_finding(r: dict) -> str:
+    """The overview's social-vulnerability bullet (M13, 2026-11-28), every number from results.json."""
+    c8 = r["chapter_8"]
+    h = c8["headlines"]["hazard_ratios"][Q4]
+    fl = c8["sensitivity"]["without_flagged_reports"]["hazard_ratios"][Q4]
+    raw = c8["headlines"]["raw_by_quartile"]
+    q4 = raw["Q4 (most)"]["share_below_5pct_by_day_3"]["value"]
+    others = [v["share_below_5pct_by_day_3"]["value"] for q, v in raw.items() if q != "Q4 (most)"]
+    if not q4 < min(others):
+        raise ValueError("the most vulnerable quartile no longer starts more slowly: reword the overview's SVI bullet")
+    return ("Under the main model, counties with higher social vulnerability did not take measurably longer for cell "
+            f"outages to fall below 5% of sites (hazard ratio {f1(h['value'], 2)}, {ci(h, 2)}), but the data cannot "
+            f"rule out a delay: in the plan's smallest sensitivity sample the ratio is {f1(fl['value'], 2)} "
+            f"({ci(fl, 2)}), and the most vulnerable counties started more slowly in the first three days.")
 
 
 def peak_is_last(r: dict) -> list:
@@ -980,9 +1189,62 @@ def opening_numbers(r: dict) -> dict:
     h1, h4 = r["chapter_1"]["headlines"], r["chapter_4"]["headlines"]
     t90 = h4["n_storms_reaching_90pct_restored"]
     return {"n_reports": h1["n_reports_used"]["value"], "n_storms": h1["n_storms"]["value"],
+            "n_in_scope": h1["n_reports_in_scope"]["value"],
             "first_year": h1["first_report"][:4], "last_year": h1["last_report"][:4],
             "median_t50": f1(h4["median_time_to_50pct_restored"]["value"], 0),
             "n90_low": t90["min"], "n90_high": t90["max"], "n_storms_recovery": t90["n"]}
+
+
+def storm_counties(text: str) -> str:
+    """M14 (2026-11-28): chapter 12's counts are storm-county pairs; results.json's stored sentences say "counties"."""
+    out = re.sub(r"\bcounties\b", "storm-counties", text)
+    if out.count("storm-counties") == 0:
+        raise ValueError("chapter 12's stored sentence has no county count: check the storm-county wording")
+    return out
+
+
+def worst_case_order(o: dict) -> str:
+    """Should-fix (2026-11-28): the count of cell-first against power-first if every undetermined storm-county had
+    been power-first."""
+    c, p, u = (o["orders"][k]["count"] for k in ("cell_first", "power_first", "undetermined"))
+    lead = "lead" if p + u > c else "trail"
+    return (f"If every undetermined storm-county had been power-first, power outages would {lead} {p + u} to {c}, so "
+            "the order is not settled by this data.")
+
+
+def backup_sentence(text: str) -> str:
+    """M18 (2026-11-28): Laura's backup-power column is printed in two reports, one of them the combined Marco-Laura
+    report; results.json's stored sentence says one."""
+    old = "and in one report each for Laura and Delta."
+    if old not in text:
+        raise ValueError("chapter 6's stored sentence changed: check the Laura wording (M18)")
+    return text.replace(old, "in two reports for Laura (one of them the combined Marco–Laura report of 2020-08-25) and "
+                             "in one for Delta.")
+
+
+def backup_footnote(text: str) -> str:
+    old = "Laura: its one report with backup power prints it for"
+    return text.replace(old, "Laura: apart from the combined Marco–Laura report, its one report with backup power "
+                             "prints it for") if text.startswith(old) else text
+
+
+def multiplicity_sentence(n: dict) -> str:
+    """Should-fix (2026-11-28): the chapter's exploratory comparisons, counted from results.json: every provider-measure
+    hazard ratio (not the SVI ones) in the main model and its sensitivity displays."""
+    est = []
+
+    def walk(o):
+        if isinstance(o, dict):
+            if isinstance(o.get("hazard_ratios"), dict):
+                est.extend(v for k, v in o["hazard_ratios"].items() if not k.startswith("svi_"))
+            for x in o.values():
+                walk(x)
+    walk({"model": n["model"], "sensitivity": n["sensitivity"]})
+    excl = [x for x in est if x["ci_low"] > 1 or x["ci_high"] < 1]
+    slower = sum(x["ci_high"] < 1 for x in excl)
+    return (f"The main model and its sensitivity displays give {len(est)} exploratory provider-measure estimates, with "
+            f"no adjustment for multiplicity; {len(excl)} of their intervals exclude 1, {slower} of them in the slower "
+            "direction.")
 
 
 def pct1(x) -> str:
@@ -1010,8 +1272,8 @@ def v2_opening(r: dict) -> list:
         f"- The FCC printed sites operating on backup power for {len(b['headlines']['storms_collected'])} of "
         f"{len(b['headlines']['storms_collected']) + len(b['headlines']['storms_not_collected'])} storms; the most in one "
         f"report was {n0(top['value'])} sites, in {top['storm']}.",
-        f"- Where the order could be determined ({det} of {o['n']} counties), cell outages fell below 5% of sites first "
-        f"in {o['orders']['cell_first']['count']} counties and power outages fell below 5% of customers first in "
+        f"- Where the order could be determined ({det} of {o['n']} storm-counties), cell outages fell below 5% of sites "
+        f"first in {o['orders']['cell_first']['count']} storm-counties and power outages fell below 5% of customers first in "
         f"{o['orders']['power_first']['count']}; in {o['orders']['same_report']['count']} both fell below 5% in the same "
         f"report. The two are measured on different scales (cell sites served, electricity meters), so this is not the "
         f"order in which people got service back.",
@@ -1029,17 +1291,17 @@ def opening_section(r: dict) -> list:
         "During major storms the FCC tracks cell-site outages and publishes a daily report. But it publishes them one "
         "PDF at a time, storm by storm, in formats that change from year to year, so nobody can easily see the whole "
         "picture.\n",
-        f"I put them side by side: {n['n_reports']} FCC reports from {n['n_storms']} hurricanes, "
-        f"{n['first_year']}–{n['last_year']}, checked line by line against the originals and linked to power-outage, "
-        "storm-track and social-vulnerability data. The page asks four questions: How much of the network goes dark? "
+        f"I put them side by side: {n['n_reports']} of the {n['n_in_scope']} FCC reports in scope, from {n['n_storms']} "
+        f"hurricanes, {n['first_year']}–{n['last_year']}, linked to power-outage, storm-track and social-vulnerability "
+        "data. Every county row was checked by script against a second, separately coded extraction of the original "
+        "reports, and against the reports' printed totals. This work has not been peer reviewed (Validation, in the "
+        "Data & methods tab). The page asks four questions: How much of the network goes dark? "
         "How fast does it come back? What takes it down? Who waits longest?\n",
         "### What I found\n",
         '<div id="what-version-2-adds"></div>\n',  # the old "What version 2 adds" anchor, now part of this list
         f"- {lead_finding(r)}",
         f"- {causes_finding(r)}",
-        "- Under the main model, counties with higher social vulnerability did not take measurably longer for cell "
-        "outages to fall below 5% of "
-        "sites.",
+        f"- {svi_finding(r)}",
         f"- The FCC's reporting often ended before recovery could be confirmed: only {n['n90_low']} to {n['n90_high']} "
         f"of {n['n_storms_recovery']} storms reached 90% restored within the reports.",
         *[x.replace("- ", "- *Exploratory.* ", 1) + (peak_is_last_note(r) if "last public report" in x else "")
@@ -1047,13 +1309,13 @@ def opening_section(r: dict) -> list:
         f"\nThese count cell sites as the FCC's reports do: {FCC_CAVEAT_SHORT}. Each finding's uncertainty and limits "
         "are given in its chapter.\n",
         "### How to read it\n",
-        "Everything here is descriptive: it shows what happened together, not what caused what. I wrote the analysis "
-        "plan before computing any recovery result, but after seeing some figures while building and checking the "
-        "parser (listed in the audit trail). Every later change, including two changes to how days are counted, is "
-        f"logged with its date. Each FCC report says: \"{FCC_CAVEAT}\" Every number is generated by code, and each "
+        "Everything here is descriptive: it shows what happened together, not what caused what. The analysis plan "
+        "was written and committed before any recovery result was computed, but after some figures had been seen while "
+        "the parser was built and checked (the plan lists them). Every later change, including two changes to how days "
+        f"are counted, is logged with its date. {FCC_CAVEAT_SENTENCE} Every number is generated by code, and each "
         "chapter states its limits. "
         f"{EXPLORATORY_NOTE} {BOOTSTRAP_READING} The data and code are public and archived on Zenodo; how to cite "
-        "them is at the end of the page. It's written for emergency managers, utilities, carriers, regulators, "
+        "them is in the Data & methods tab. It's written for emergency managers, utilities, carriers, regulators, "
         "and anyone who has lost signal in a storm.\n",
     ]
 
@@ -1085,12 +1347,23 @@ def chapter_blocks(r: dict) -> dict:
     shared = c1["reports_shared_by_two_storms"]
     add(f"**Claim.** The FCC's Disaster Information Reporting System (DIRS) publishes, for each activated storm, a "
         f"daily county table of cell sites served and out. Of {h1['n_reports_in_scope']['value']} reports in scope, "
-        f"{h1['n_reports_excluded']['value']} are excluded (they fail validation; listed in the methods) and "
-        f"{len(none)} have county rows only outside the ten study states ({', '.join(sorted({x['storm'] for x in none}))}, "
+        + (f"{h1['n_reports_excluded']['value']} are excluded (they fail validation; listed in the methods) and "
+           if h1['n_reports_excluded']['value'] else "none is excluded (every one passes validation) and ")
+        + f"{len(none)} have county rows only outside the ten study states ({', '.join(sorted({x['storm'] for x in none}))}, "
         f"{none[0]['report_date']} to {none[-1]['report_date']}: Puerto Rico and the U.S. Virgin Islands), leaving "
         f"{h1['n_reports_used']['value']} reports for {h1['n_storms']['value']} storms: "
         f"{n0(h1['n_county_days']['value'])} county-report rows in {n0(h1['n_counties']['value'])} counties of ten Gulf "
         f"and Southeast states.\n")
+    rc = r["v2_1_1_report_card"]["all_reports"]
+    no_head = pd.read_csv(OUTPUT / "validation_dirs.csv", dtype=str, keep_default_na=False).query("stated_pct_out == ''")
+    if len(no_head) != rc["headline_not_printed"]["count"]:
+        raise ValueError("validation_dirs.csv and the report card disagree on reports with no headline")
+    add(f"Note on counts. The page counts {h1['n_reports_in_scope']['value']} reports in scope. "
+        f"{h1['n_reports_used']['value']} of them have county rows in the study states; "
+        f"{rc['headline_mismatch']['of']} print a headline percent of sites out ("
+        + ", ".join(f"{x.storm}'s {x.doc_id}" for x in no_head.itertuples())
+        + " prints none), the base of the headline checks; and the per-storm table below sums to "
+        f"{h1['n_reports_used']['value'] + shared['n']} because {shared['n']} reports are shared by Ida and Nicholas.\n")
     rows = [(s["storm"], s.get("rule_period") or "–", s["dirs_activation_date"], s.get("n_reports", 0),
              s.get("n_counties", 0), f"{s.get('first_report', '–')} to {s.get('last_report', '–')}" if s.get("in_panel") else "–",
              len(re.findall(r"\(\d{4}-\d\d-\d\d\)", s["excluded_reports"])))
@@ -1106,11 +1379,13 @@ def chapter_blocks(r: dict) -> dict:
     add("**What it means.** The tables combine all providers, so no single company's network is visible. Coverage "
         "changes during a storm: counties join and leave the reporting area, and the FCC narrows the area as outages "
         "fall. Reporting was voluntary before February 20, 2025 and mandatory after; from June 30, 2026, FCC 26-34 "
-        "exempts providers that do not own their own facilities (DIRS stays mandatory for those that do). So who "
+        "exempts providers that do not own or operate their own facilities or infrastructure in the activation area "
+        "(DIRS stays mandatory for those that do). So who "
         "reports can change between storms. FCC 26-34 also ended the DIRS final report, a filing that, like every "
         "DIRS filing, is presumptively confidential (FCC 26-34, citing 47 CFR 0.457(d)(1)(vi) and 4.2); the public "
         "reports never included it, so ending it does not change what this page can see. "
-        "The page groups storms by these rule periods, using each storm's DIRS activation date:\n")
+        "MDRI is the FCC's Mandatory Disaster Response Initiative (FCC 22-50). The page groups storms by these rule "
+        "periods, using each storm's DIRS activation date:\n")
     for code, label in PERIOD_LABELS.items():
         add(f"- **{code}:** {label}")
     add("")
@@ -1139,9 +1414,12 @@ def chapter_blocks(r: dict) -> dict:
     L = S[3] = []
     add = L.append
     lc, mp = h3["largest_peak_sites_out"], h3["median_peak_pct_out"]
+    note_mark, note = peak_headline_footnote(r)
     add(f"**Claim.** At their peaks, between {f1(mp['min'])}% and {f1(mp['max'])}% of the cell sites in storms' "
         f"reporting areas were out; the median across {mp['n']} storms is {f1(mp['value'])}% (95% interval {ci(mp)}). "
-        f"Helene had the most sites out, {n0(lc['value'])} (95% interval {n0(lc['ci_low'])} to {n0(lc['ci_high'])}).\n")
+        f"{lc['storm']} had the most sites out, {n0(lc['value'])}.{note_mark}\n")
+    if note:
+        add(note + "\n")
     add("**Exhibit.**\n\n[figure:fig-peaks]\n")
     prow = []
     for s in c3["storms"]:
@@ -1150,7 +1428,7 @@ def chapter_blocks(r: dict) -> dict:
                      f"{n0(s['peak_sites_out']['value'])} ({n0(s['peak_sites_out']['ci_low'])} to {n0(s['peak_sites_out']['ci_high'])})",
                      f"{f1(s['peak_pct_out']['value'])}", n0(s["sites_served_at_peak"]["value"]),
                      n0(c["value"]) if c["value"] is not None else "not printed"))
-    add(table(["Storm", "Period", "Peak report", "Days since 34-kt winds arrived", "Sites out (95% interval)", "% out", "Sites served",
+    add(table(["Storm", "Period", "Peak report", "Days since 34-kt winds arrived", "Sites out (95% county-resampling range)", "% out", "Sites served",
                "Cable and wireline subscribers out (report area)"], prow))
     add(f"\n{origin_sentence(r)}")
     tf = time_flag_notes(r)
@@ -1172,8 +1450,10 @@ def chapter_blocks(r: dict) -> dict:
     t50, t90 = h4["median_time_to_50pct_restored"], h4["n_storms_reaching_90pct_restored"]
     sd = h4["median_site_days_lost"]
     add(f"**Claim.** Half of the sites out at a storm's peak were back within a median of {f1(t50['value'], 0)} days "
-        f"(95% interval {ci(t50, 0)}; {t50['n_censored']} of {t50['n']} storms never reached half while their reports "
-        f"ran). Only {t90['value']} of {t90['n']} storms reached 90% restored before their reports ended: {t90['min']} if "
+        f"(95% interval {ci(t50, 0)}, with the {'one' if t50['n_censored'] == 1 else t50['n_censored']} censored "
+        f"storm{'s' if t50['n_censored'] != 1 else ''} "
+        f"placed above every observed time; {t50['n_censored']} of {t50['n']} storms never reached half while their "
+        f"reports ran). Only {t90['value']} of {t90['n']} storms reached 90% restored before their reports ended: {t90['min']} if "
         f"counties that leave the reports are counted as still out, {t90['max']} if they are counted as restored. "
         f"{t90['note']}\n")
     add("**Exhibit.**\n\n[figure:fig-curves]\n\n[figure:fig-restored]\n")
@@ -1201,8 +1481,10 @@ def chapter_blocks(r: dict) -> dict:
         f"from which the share restored stays "
         f"past the threshold in every later report; the true time falls after the report before. Site-days lost "
         f"(median {n0(sd['value'])}, range {n0(sd['min'])} to {n0(sd['max'])}, {sd['n']} storms) count only to each "
-        f"storm's last report. These medians, ranges and counts leave out {_and([x['storm'] for x in left])} (note "
+        f"storm's last report. {served_drop_sentence()} These medians, ranges and counts leave out "
+        f"{_and([x['storm'] for x in left])} (note "
         f"above).\n")
+    add(why_text.recovery_box(r))
 
     # 5
     L = S[5] = []
@@ -1210,14 +1492,15 @@ def chapter_blocks(r: dict) -> dict:
     p = c5["headlines"]["pooled_all_storms"]
     nc = [x["storm"] for x in c5["headlines"]["not_collected"]]
     ext = c5["external_check"]
-    add(f"**Claim.** In the FCC's cause columns, loss of commercial power accounts for {f1(p['power']['value'])}% of "
-        f"cell sites out (95% interval {ci(p['power'])}), loss of transport (backhaul) {f1(p['transport']['value'])}%, "
-        f"and damage to the site {f1(p['damage']['value'])}% (95% interval {ci(p['damage'])}), pooled over the "
-        f"{p['power']['n']} storms whose reports print causes "
-        f"({min(int(s['storm_key'][4:8]) for s in c5['storms'])} on) (each site "
-        f"counts once for every report in which it is out). {f1(p['unattributed']['value'])}% have no cause given, and "
+    add(f"**Claim.** Counting each site once for every report in which it is out, sites out for power (no power at "
+        f"the site; the reports do not say whether grid or backup failed) account for {f1(p['power']['value'])}% of "
+        f"cell sites out in the FCC's cause columns (95% interval {ci(p['power'])}), loss of transport (backhaul) "
+        f"{f1(p['transport']['value'])}%, and damage to the site {f1(p['damage']['value'])}% (95% interval "
+        f"{ci(p['damage'])}), pooled over the {p['power']['n']} storms whose reports print causes "
+        f"({min(int(s['storm_key'][4:8]) for s in c5['storms'])} on). {f1(p['unattributed']['value'])}% have no cause given, and "
         f"causes exceed sites out by {f1(p['overattributed']['value'])}%, consistent with some sites counted under more "
         f"than one cause.\n")
+    add(why_text.cause_sensitivity_line(r))
     add("**Exhibit.**\n\n[figure:fig-causes]\n")
     crow = [(s["storm"], *(f1(s["pooled_over_reports"][k]["value"]) for k in ("power", "transport", "damage", "unattributed",
                                                                             "overattributed")))
@@ -1231,6 +1514,7 @@ def chapter_blocks(r: dict) -> dict:
         f"page's Helene shares are damage {f1(ext['ours_converted']['damage'])}%, power "
         f"{f1(ext['ours_converted']['power'])}% and transport {f1(ext['ours_converted']['transport'])}%, against their "
         f"{f1(ext['paper']['damage'])}%, {f1(ext['paper']['power'])}% and {f1(ext['paper']['transport'])}%.\n")
+    add(why_text.causes_box(r))
 
     # 6
     L = S[6] = []
@@ -1260,12 +1544,12 @@ def chapter_blocks(r: dict) -> dict:
     L = S[7] = []
     add = L.append
     z = c7["by_wind_zone"]
-    add(f"**Claim.** Counties inside a storm's 64-knot winds had a peak of {f1(z['inside 64 kt']['value'])}% of cell sites "
-        f"out (95% interval {ci(z['inside 64 kt'])}); outside its 34-knot winds, {f1(z['outside 34 kt']['value'])}% "
-        f"(95% interval {ci(z['outside 34 kt'])}).\n")
+    add(f"**Claim.** Counties inside a storm's 64-knot winds (within the NHC's 64-knot wind radius for the county's "
+        f"quadrant at some point on the track) had a peak of {f1(z['inside 64 kt']['value'])}% of cell sites "
+        f"out (95% interval {ci(z['inside 64 kt'])}); outside its 34-knot winds, {outside_34kt_text(z['outside 34 kt'])}.\n")
     add("**Exhibit.**\n\n[figure:fig-zone]\n\n[figure:fig-distance]\n")
-    add(f"**What it means.** With wind zone in the model, the intervals for distance and for the storm's intensity "
-        f"include no association (model in the methods). {c7['page_text']['storm_misses']}\n")
+    add(f"**What it means.** {distance_sentence(c7)} {c7['page_text']['storm_misses']}\n")
+    add(why_text.exposure_box(r))
 
     # 8
     L = S[8] = []
@@ -1493,7 +1777,7 @@ for its numbers, and the cause shares where the report gives them. The table und
 the chosen report. Drawn in your browser from the published data for all {n_s} storms, with county shapes from the
 Census Bureau; the map's code, shapes and data are all served from this site. {data['note']}
 
-Across all {n0(data['distribution']['n_county_reports'])} county-reports, {100 * data['distribution']['share_zero']:.1f}%
+Across the map's {n0(data['distribution']['n_county_reports'])} county-reports (all but the combined Marco–Laura report), {100 * data['distribution']['share_zero']:.1f}%
 show 0% of sites out and {100 * data['distribution']['share_50_or_more']:.1f}% show 50% or more.
 
 <div class="storm-map" data-src="/static/data/{MAP_JSON.name}" data-topo="/static/data/{MAP_TOPO.name}" data-scale="{MAP_SCALE}">
@@ -1507,7 +1791,7 @@ show 0% of sites out and {100 * data['distribution']['share_50_or_more']:.1f}% s
 <p class="storm-map-status" role="status" aria-live="polite"></p>
 <figure class="storm-map-figure"><div class="storm-map-svg"></div>
 <div class="storm-map-tip" aria-hidden="true" hidden></div></figure>
-<details class="fig-data"><summary>View data table for this report</summary><div class="table-scroll storm-map-table"></div></details>
+<details class="fig-data"><summary>View data table for this report</summary><div class="table-scroll storm-map-table" tabindex="0" role="region" aria-label="Data table: the chosen report's counties"></div></details>
 <noscript><p>The map needs JavaScript. The same data is in the <a href="/static/data/{PANEL_PUBLIC.name}">county-report
 panel (CSV)</a>.</p></noscript>
 </div>
@@ -1563,7 +1847,7 @@ def v2_blocks(r: dict) -> dict:
     add = L.append
     b = r["v2_2_backup_power"]
     pb = b["page_text"]
-    add(f"**Claim.** {pb['collected_sentence']}\n")
+    add(f"**Claim.** {backup_sentence(pb['collected_sentence'])}\n")
     add("**Exhibit.**\n")
     left = set(pb["left_out_of_comparisons"])
     rows = [(x["storm"], f"{x['n_reports_collected']} of {x['n_reports']}", n0(x["most_sites_on_backup"]["value"]),
@@ -1575,7 +1859,7 @@ def v2_blocks(r: dict) -> dict:
     add(table(["Storm", "Reports with backup power", "Most sites on backup power in one report", "Report (days since "
                "34-kt winds arrived)", "Sites served in the counties reporting it", "Share of those sites served"], rows))
     for fn in pb["footnotes"]:
-        add(f"\nNote. {fn}")
+        add(f"\nNote. {backup_footnote(fn)}")
     partial = [x for x in b["storms"] if x["any_partial_report"]]
     if partial:
         add("\n**Sensitivity.** With every county in the report as the denominator (printed value or not): " + "; ".join(
@@ -1592,23 +1876,24 @@ def v2_blocks(r: dict) -> dict:
     t = r["v2_3_power_cell_timing"]
     p3 = t["page_text"]
     o = t["headlines"]
-    add(f"**Claim.** {p3['finding']} {p3['undetermined']}\n")
+    add(f"**Claim.** {storm_counties(p3['finding'])} {storm_counties(p3['undetermined'])} {worst_case_order(o)}\n")
     add(f"{p3['scale_caution']}\n")
     add("**Exhibit.**\n")
     lab = {"power_first": "Power fell below 5% first", "same_report": "Same report",
            "cell_first": "Cell fell below 5% first", "undetermined": "Undetermined (censoring)"}
-    add(table(["Order", "Counties", "Share (95% storm-bootstrap interval)"],
+    add(table(["Order", "Storm-counties", "Share (95% storm-bootstrap interval)"],
               [(lab[k], v["count"], f"{pct1(v['share'])} ({pct1(v['ci_low'])} to {pct1(v['ci_high'])})")
                for k, v in o["orders"].items()]))
     sens = t["sensitivity"]
     names = {"threshold_10pct": "Both thresholds at 10%", "first_crossing": "First crossing instead of staying below",
              "without_low_or_unknown_coverage": "Without low- and unknown-coverage EAGLE-I counties",
              "without_serious_flag_reports": "Without reports with a serious flag"}
-    add("\n" + table(["Sensitivity display", "Counties (storms)", "Power first", "Same report", "Cell first",
+    add("\n" + table(["Sensitivity display", "Storm-counties (storms)", "Power first", "Same report", "Cell first",
                        "Undetermined"],
                       [(names[k], f"{v['n']} ({v['n_storms']})", *(pct1(v["orders"][x]["share"]) for x in lab))
                        for k, v in sens.items() if k in names]))
-    add("\nBy rule period, shown and not compared: " + "; ".join(p3["rule_periods_shown_not_compared"]) + ".\n")
+    add("\nBy rule period, shown and not compared: " + "; ".join(storm_counties(x) for x in
+                                                                p3["rule_periods_shown_not_compared"]) + ".\n")
     add(f"**What it means.** {p3['not_measured']} Storms without EAGLE-I data "
         f"({_and(t['storms_without_power_data'])}) are not included"
         + (f", and {_and(t['storms_without_counties_at_risk'])} "
@@ -1623,7 +1908,7 @@ def v2_blocks(r: dict) -> dict:
     p5 = n["page_text"]
     G = n["groups"]
     add(f"**Claim.** {p5['finding']}\n")
-    add(f"{p5['limits']}\n")
+    add(f"{p5['limits']} {multiplicity_sentence(n)}\n")
     add("**Exhibit.**\n")
     hr = n["model"].get("hazard_ratios", {})
     rows = []
@@ -1738,7 +2023,7 @@ def lookup_section(data: dict) -> str:
 
 Choose any of the {n_c} counties in the FCC's reports to see each storm's share of the county's cell sites out, report
 by report, by days since the storm's 34-knot winds first reached a study-state county. Points are the FCC's reports;
-lines join only consecutive reports of that storm at most 1.5 days apart, so a missing or excluded report leaves a gap. Built in the browser from the published data, with its code and data
+lines join only consecutive reports of that storm at most 1.5 days apart, so a gap means the FCC published no report in between. Built in the browser from the published data, with its code and data
 served from this site. {data['note']}
 
 <div class="county-lookup" data-src="/static/data/{LOOKUP_JSON.name}">
@@ -1746,7 +2031,7 @@ served from this site. {data['note']}
 <select id="county-lookup-select" disabled><option value="">Loading counties…</option></select>
 <p class="county-lookup-status" role="status" aria-live="polite"></p>
 <div class="county-lookup-panels"></div>
-<details class="fig-data"><summary>View data table</summary><div class="table-scroll county-lookup-table"></div></details>
+<details class="fig-data"><summary>View data table</summary><div class="table-scroll county-lookup-table" tabindex="0" role="region" aria-label="Data table: the chosen county's reports"></div></details>
 <noscript><p>The lookup needs JavaScript. The same data is in the <a href="{data['source']}">county-report panel
 (CSV)</a>.</p></noscript>
 </div>
@@ -1868,7 +2153,7 @@ PARTS = [  # (part heading, [(page number, title, block, old anchor id, explorat
         (11, "How complete the reports are", 14, "14-how-complete-are-the-fccs-public-reports", True),
         (12, "Did the rules help?", 9, "9-did-the-rules-help", False)]),
 ]
-SUBSECTION_12 = ("Which comes back first: power or cell service?", "12-which-comes-back-first-power-or-cell-service")
+SUBSECTION_12 = ("Which falls below 5% first: cell-site outages or power outages?", "12-which-comes-back-first-power-or-cell-service")
 
 
 def renumber(text: str, refs=PAGE_CHAPTER_REFS) -> str:
@@ -1911,11 +2196,11 @@ def takeaways(r: dict) -> list:
          f"34-knot winds.", [4, 10, 7]),
         ("carriers",
          f"In the {n_causes} storms whose reports print causes ({first_cause} on), most sites out are attributed to lost "
-         f"power and lost backhaul, not damage to the site itself: commercial power accounts for "
-         f"{f1(c5['power']['value'])}% of sites out, transport (backhaul) for {f1(c5['transport']['value'])}%, and site "
+         f"power and lost backhaul, not damage to the site itself: power accounts for "
+         f"{f1(c5['power']['value'])}% of reported site outages (site-reports, pooled), transport (backhaul) for {f1(c5['transport']['value'])}%, and site "
          f"damage for {f1(c5['damage']['value'])}% (95% interval {f1(c5['damage']['ci_low'])} to "
-         f"{f1(c5['damage']['ci_high'])}). Within a storm, county-reports with more electricity customers without power "
-         f"tend to have more cell sites out (median rank correlation {f1(rho['value'], 2)}). These describe what the "
+         f"{f1(c5['damage']['ci_high'])}). Within a storm, county-reports where a larger share of electricity customers "
+         f"had no power tend to have a larger share of cell sites out (median rank correlation {f1(rho['value'], 2)}). These describe what the "
          f"reports record together; they do not show which measure would have kept sites up.", [5, 6]),
         ("regulators",
          f"The public record often ends before recovery is complete, and what it prints varies. Cause columns appear in "
@@ -1926,7 +2211,7 @@ def takeaways(r: dict) -> list:
          f"The panel supports descriptive work, within known limits. Its counts agree with the FCC's own 2017 season "
          f"report in {agree} of {compared} comparable figures. Under the main model the most vulnerable SVI quartile's "
          f"hazard ratio is {f1(hq['value'], 2)} ({ci(hq, 2)}), consistent with no difference; the plan's sensitivity "
-         f"displays bring the lower end down, so a modest slowdown can't be excluded. Mobile-provider counts show no "
+         f"displays bring the lower end down, {researcher_svi_bounds(r)}. Mobile-provider counts show no "
          f"consistent difference. Counties "
          f"leaving the reports are censored, not recovered, and the county bootstrap treats counties within a storm as "
          f"independent, so some intervals may be narrow.", ["external", 8, 13]),
@@ -1957,12 +2242,23 @@ def page_body(r: dict, mdata: dict, lookup: dict, methods: str) -> str:
             L += blocks[key]
             if key == 6:
                 L += [f"#### {SUBSECTION_12[0]} {{#{SUBSECTION_12[1]}}}\n", EXPLORATORY_TAG, *v2[12]]
+                L.append(why_text.power_box(r))
+            if key == 8:
+                L.append(why_text.svi_box(r))
+            if key == 13:
+                L.append(why_text.providers_box(r))
+            if key == 11:
+                L += why_text.backup_section(r)
             if key == 14:
                 L.append(external_check_paragraph())
     L += takeaways_section(r)
     L.append(lookup_section(lookup))
     cut = methods.index("### Audit trail")
-    L.append(methods[:cut])
+    c5 = r["chapter_5"]
+    first = min(c5["storms"], key=lambda s: s["storm_key"][4:8] + s["storm_key"])
+    L.append(methods[:cut].rstrip("\n") + "\n\n" + why_text.cause_field_limitations(
+        r, first["storm"], int(first["storm_key"][4:8]), c5["fcc_multiple_causes_note_text"]) + "\n" + why_text.GAP_AUDIT
+        + "\n")
     reader = renumber("\n".join(L) + "\n" + MARK + "\n" + tail_sections())  # the dated logs keep their numbers
     head, tail = reader.split(MARK)
     i = head.index("## Methods {#methods-data-and-licenses}")  # collapsed after renumbering (it reads the bold leads)
@@ -2021,7 +2317,8 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
     add("## Methods {#methods-data-and-licenses}\n")
     add(f"**Analysis plan.** The plan was committed on {PLAN_COMMIT['date']}, in the project's private "
         f"version-controlled repository (commit {PLAN_COMMIT['hash']}), before any recovery result was computed, and "
-        f"after some figures had been seen while building and checking the parser (listed in the audit trail). The plan "
+        f"after some figures had been seen while building and checking the parser (listed in "
+        f"[`docs/analysis_plan.md`]({DATA_REPO}/blob/v{DATA_VERSION}/docs/analysis_plan.md)). The plan "
         f"file as committed is published in the data repository "
         f"(`docs/analysis_plan_as_committed_{PLAN_COMMIT['hash']}.md`), SHA-256 "
         f"`{PLAN_SHA256}`, so it can be checked against later changes.\n")
@@ -2063,59 +2360,46 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
         "dropping one storm at a time; holding each county's sites served at its peak value; best and worst cases for "
         "censored counties; with and without low-coverage EAGLE-I counties; with and without flagged reports, and "
         "without reports with a serious flag; without the report kept by the state_total_missing rule; and EAGLE-I with "
-        "a missing record treated as zero.\n")
+        f"a missing record treated as zero. {overlap_sentence()} {single_report_sentence()}\n")
     add(f"**Intervals.** {BOOTSTRAP_METHODS}\n")
-    add(f"**What the FCC's numbers measure.** Each FCC report carries this caveat: \"{FCC_CAVEAT}\" So the counts here "
-        f"describe the network, not how many people lost service.\n")
+    add(f"**What the FCC's numbers measure.** {FCC_CAVEAT_SENTENCE} So the counts here describe the network, not how "
+        f"many people lost service.\n")
     add(f"**EAGLE-I denominators.** {r['chapter_6']['page_text']['methods_denominator_note']}\n")
     add(f"**Mobile and fixed providers (chapter 13).** {bdc_methods_line()}\n")
 
     val = r["chapter_1"]["validation"]
     add("**Validation.** Every in-scope report was checked against its own printed totals: " +
         ", ".join(f"{n0(v)} {_status_label(k, v)}" for k, v in val["status_counts"].items()) +
-        ". Flags on the reports used, by type (a report can carry several):\n")
+        f". This work has not been peer reviewed; a hand-keyed validation sample is planned. Flags on the reports "
+        f"used ({r['chapter_1']['headlines']['n_reports_used']['value']} reports in the panel; the chapter on how "
+        f"complete the reports are counts all {r['chapter_1']['headlines']['n_reports_in_scope']['value']}), by type "
+        f"(a report can carry several):\n")
     add(table(["Flag", "Kind", "Reports"], [(f["flag"], f["class"], f["n_reports"]) for f in val["flag_types_in_reports_used"]]))
     known = val["known_fcc_inconsistencies"]
     if known:
         add(f"\nThe known FCC inconsistenc{'y' if len(known) == 1 else 'ies'}, each checked against the PDF:")
     for k in known:
         head = re.search(r"headline ([\d.]+)% vs ([\d.]+)%", k["detail"])
-        total = re.search(r"(\w[\w ]*?) sites_served: printed total ([\d,]+) vs ([\d,]+) from its rows", k["detail"])
+        total = re.search(r"(\w[\w ]*?) (sites_served|sites_out|out_damage|out_transport|out_power|on_backup_power): "
+                          r"printed total ([\d,]+) vs ([\d,]+) from its rows", k["detail"])
         if head:
             add(f"\n- {k['storm']}, {k['report_date']} ({k['doc_id']}): the headline states {head.group(1)}% of sites "
                 f"out against {head.group(2)}% computed from its own totals; the computed share is used.")
         elif total:
-            add(f"\n- {k['storm']}, {k['report_date']} ({k['doc_id']}): the printed {total.group(1)} total of sites "
-                f"served is {total.group(2)}, while its county rows, each confirmed in the PDF, add up to "
-                f"{total.group(3)}; the rows are used.")
+            add(f"\n- {k['storm']}, {k['report_date']} ({k['doc_id']}): the printed {total.group(1)} total of "
+                f"{TOTAL_COLUMN_WORDS[total.group(2)]} is {total.group(3)}, while its county rows, each confirmed in "
+                f"the PDF, add up to {total.group(4)}; the rows are used.")
         else:
             raise ValueError(f"known FCC inconsistency with no page wording: {k['detail']}")
     add("\n" + external_check_details())
     add(f"\nEach report's flags and reasons are in the snapshot's "
         f"[`data/analysis/validation/validation_dirs.csv`]({DATA_REPO}/blob/v{DATA_VERSION}/data/analysis/validation/"
         f"validation_dirs.csv). Excluded reports:\n")
-    add(table(["Report", "Storm", "Date", "Reason"],
-              [(e.doc_id, e.storm_name, e.report_date, e.reason) for e in excluded.itertuples()]))
-    trail = []
-    add = trail.append  # the four dated logs, in full, in the collapsible Audit trail at the end of the methods
-    add("\n**Deviations from the analysis plan**, each logged in `docs/decisions.md` before it was run:\n")
-    nx = len(excluded)
-    for no, date, what, why in audit_rows(decisions, "deviations"):
-        sup = next((v for k, v in SUPERSEDED.items() if what.startswith(k)), None)
-        add(f"- *{date}.* {what.split(':')[0]}: {sup}" if sup
-            else entry(date, what, why, superseded_note(date, what, nx), no))
-    add("\n**Decisions on the exhibits**, logged before the charts were built:\n")
-    for no, date, what, why in audit_rows(decisions, "exhibits"):
-        add(entry(date, what, why, superseded_note(date, what, nx), no))
-    add("\n**Corrections**, made after results or an independent check were seen, also logged (with an entry a "
-        "correction refers to):\n")
-    for no, date, what, why in audit_rows(decisions, "corrections"):
-        add(entry(date, what, why, superseded_note(date, what, nx), no))
-    add(f"\n**Seen before the plan was committed.** {PLAN_SENTENCE} It is not blind to some figures, as listed below. "
-        f"From the plan:\n")
-    for ln in neutral_plan(seen_before_registration(plan)).splitlines():
-        add("> " + ln if ln.strip() else ">")
-    add = L.append
+    if excluded.empty:  # 4.0.0: every report in scope passes
+        add("None: every report in scope passes validation.\n")
+    else:
+        add(table(["Report", "Storm", "Date", "Reason"],
+                  [(e.doc_id, e.storm_name, e.report_date, e.reason) for e in excluded.itertuples()]))
     add(f"\n**Data and licenses.** The cleaned county-report panel (DIRS fields only, with `out_unattributed` and "
         f"`out_overattributed` kept apart) is published under CC BY 4.0: "
         f"[download the CSV](/static/data/{PANEL_PUBLIC.name}). The code is MIT-licensed. FCC DIRS reports and NHC "
@@ -2129,18 +2413,15 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
         f"only as a check and is not redistributed. FCC Broadband Data Collection public data (National Broadband Map, "
         f"[https://broadbandmap.fcc.gov/data-download](https://broadbandmap.fcc.gov/data-download)) were obtained through "
         f"the FCC's Public Data API under the FCC API terms of service accepted for the account, and are used for "
-        f"provider counts only; no provider is named and the files are not redistributed. The map is drawn with D3 and topojson-client (ISC licence), served from this site. {AI_LINE} "
-        f"{VIEWS_LINE}\n")
+        f"provider counts only; no provider is named and the files are not redistributed. The map is drawn with D3 and topojson-client (ISC licence), served from this site. {CODE_LINE}\n")
     add(reproduce_line())
     add(context_tables_line())
     add(f"**Datasheet.** What the data can and cannot be used for, its known limitations and how it is maintained: "
         f"[`DATASHEET.md`]({DATA_REPO}/blob/v{DATA_VERSION}/DATASHEET.md) in the data repository.\n")
     add(f"**Disclosure.** {DISCLOSURE}\n")
-    add("### Audit trail {#audit-trail}\n")
-    add(AUDIT_TRAIL_LEAD + "\n")
-    add('<details class="audit-trail" markdown="1">\n<summary>Show the dated logs</summary>\n')
-    L.extend(trail)
-    add("\n</details>\n")
+    add("### Audit trail {#audit-trail}\n")  # the heading and its id stay, so links to the audit trail still work
+    add(f"{PLAN_STATEMENT} {plan_seen_sentence()}\n")
+    add(f"{DECISION_LOG_LINE}\n")
     return "\n".join(L)
 
 
@@ -2159,16 +2440,51 @@ def context_tables_line() -> str:
             f"[`data/analysis/context/`]({DATA_REPO}/tree/v{CONTEXT_VERSION}/data/analysis/context).\n")
 
 
+COVERAGE_ID = "storm-coverage-and-known-gaps"
+
+
+def coverage_section() -> str:
+    """The Coverage & gaps tab's summary (review should-fix, 2026-11-28): counts from docs/storm_inventory.csv and the
+    gap audit's own headings, so the tab is readable without opening the files."""
+    inv = pd.read_csv(DOCS / "storm_inventory.csv", dtype=str, keep_default_na=False)
+    n = inv.status.value_counts()
+    audit = (DOCS / "gap_audit_2026-11-28.md").read_text(encoding="utf-8")
+    gaps = re.findall(r"^## \d+\. (.+)$", audit, re.M)
+
+    def named(status):
+        return [f"{e.event} ({e.year})" for e in inv[inv.status == status].itertuples()]
+    words = {"included": "are in this dataset", "out of scope": "are other hazards, out of scope here",
+             "pending manual download": "are pending: their FCC pages or reports have not been read",
+             "candidate module": "are candidate modules", "not retrievable": "cannot be obtained"}
+    if set(n.index) - set(words):
+        raise ValueError(f"docs/storm_inventory.csv has a status the page does not describe: {set(n.index) - set(words)}")
+    parts = "; ".join(f"{n[k]} {words[k]}" for k in words if k in n)
+    gone = "; ".join(f"{e.event} ({e.year}): {re.sub(r' \(Tim[^)]*\)', '', e.reason[0].lower() + e.reason[1:])}"
+                     for e in inv[inv.status == "not retrievable"].itertuples())
+    return (f"## Storm coverage and known gaps {{#{COVERAGE_ID}}}\n\n"
+            f"The FCC's listing and the stored files give {len(inv)} events. Of these, {parts}.\n\n"
+            f"- **Candidate modules:** {_and(named('candidate module'))}. Each would be added beside the existing "
+            f"files, so no published value would change.\n"
+            f"- **Pending:** {_and(named('pending manual download'))}.\n"
+            f"- **Cannot be obtained:** {gone}.\n\n"
+            f"The gap audit records, for each of {len(gaps)} gaps, what was searched, what was found and not found, and "
+            f"what has not been searched yet: {_and(gaps)}.\n")
+
+
 def tail_sections() -> str:
     """Related work, Sources (with the former Method and Data sources boxes merged in), the How to cite marker,
     Download the data, and If this were your data (2026-11-25 restructure)."""
     L = []
     add = L.append
+    add(coverage_section())
     add("## Related work\n")
-    add(details("Show related work", "\n".join(f"- {item}" for item in RELATED_WORK), "section-collapse"))
+    add(details("Show related work", "\n".join(f"- {c} {d}" for c, d in related_work_items()), "section-collapse"))
     add("")
     add("## Sources\n")
     add(details("Show sources", "\n".join(f"- {line}" for line in sources_list()), "section-collapse"))
+    add("")
+    add("## References\n")  # the works cited in "Why this happens", the backup-power section and the cause limitations
+    add(details("Show references", "\n".join(f"- {line}" for line in why_text.REFERENCES), "section-collapse"))
     add("")
     add(CITE_MARKER)
     add("## Download the data\n")
@@ -2276,7 +2592,7 @@ def work_what(r: dict) -> str:
     """The Work card's "what it is" line (wording: Tim, 2026-11-25), numbers from results.json."""
     h1 = r["chapter_1"]["headlines"]
     return (f"Full study and open dataset: {h1['n_storms']['value']} storms and {h1['n_reports_used']['value']} FCC "
-            f"reports, checked line by line, released with a DOI.")
+            f"reports, checked against a second extraction and their printed totals, released with a DOI.")
 
 
 def update_work_entry(r: dict, path: Path = WORK_YAML) -> None:
@@ -2333,17 +2649,18 @@ def front_matter(r: dict, figs: list) -> str:
 
 def reproduce_line() -> str:
     return (f"**Reproduce it.** The inputs, code and outputs are in the data repository "
-            f"[ts2427/when-the-network-goes-dark-data]({DATA_REPO}), archived on Zenodo. Version {DATA_VERSION}, which "
-            f"produced every number on this page, is [doi:{VERSION_DOI}](https://doi.org/{VERSION_DOI}) "
-            f"([files at tag v{DATA_VERSION}]({REPO_URL})); [doi:{CONCEPT_DOI}](https://doi.org/{CONCEPT_DOI}) always "
-            f"resolves to the latest version. `python run_all.py` rebuilds the panel and `results.json` from the archived "
+            f"[ts2427/when-the-network-goes-dark-data]({DATA_REPO}), archived on Zenodo. Version {DATA_VERSION} "
+            f"produced every number on this page ([files at tag v{DATA_VERSION}]({REPO_URL})); cite it as "
+            f"[doi:{CONCEPT_DOI}](https://doi.org/{CONCEPT_DOI}), version {DATA_VERSION} (the concept DOI, which "
+            f"resolves to the latest version).{VERSION_DOI_TOKEN} `python run_all.py` rebuilds the panel and `results.json` from the archived "
             f"inputs, and a test checks the rebuilt files against the published ones byte for byte.\n")
 
 
 def dataset_citations() -> dict:
     who = "Spivey, T. D. (2026)."
     return {"general": f"{who} {DATASET_TITLE} [Data set]. Zenodo. https://doi.org/{CONCEPT_DOI}",
-            "version": f"{who} {DATASET_TITLE} (Version {DATA_VERSION}) [Data set]. Zenodo. https://doi.org/{VERSION_DOI}"}
+            "version": f"{who} {DATASET_TITLE} (Version {DATA_VERSION}) [Data set]. Zenodo. "
+                       f"https://doi.org/{VERSION_DOI or CONCEPT_DOI}"}
 
 
 def dataset_meta(r: dict) -> dict:
@@ -2365,7 +2682,8 @@ def dataset_meta(r: dict) -> dict:
         "temporal_coverage": f"{panel.report_date.min()}/{panel.report_date.max()}",
         "spatial_coverage": sorted(panel.state.unique()),
         "variables": [{"name": n, "description": d, "unit": u} for n, _, d, u, _ in step14.PANEL_FIELDS],
-        "distribution": {"url": ZENODO_FILE["url"], "bytes": ZENODO_FILE["bytes"], "format": "application/zip"},
+        **({"distribution": {"url": ZENODO_FILE["url"], "bytes": ZENODO_FILE["bytes"], "format": "application/zip"}}
+           if ZENODO_FILE else {}),
         # the page's own CSV of the panel (DIRS fields), a direct download for dataset search (2026-11-25)
         "panel_csv": {"path": "/static/data/" + PANEL_PUBLIC.name, "bytes": PANEL_PUBLIC.stat().st_size,
                       "format": "text/csv", "name": "County-report panel, DIRS fields only (CSV)"},
@@ -2383,7 +2701,7 @@ The code and data for *When the Network Goes Dark*
 It holds every input (with source, URL, retrieval time and SHA-256), the pipeline, the published panel and
 `results.json`, and a one-command rebuild that is tested against the published files. It is archived on Zenodo:
 
-- Version {DATA_VERSION}, which produced the numbers on the page: https://doi.org/{VERSION_DOI}
+- Version {DATA_VERSION}, which produced the numbers on the page: https://doi.org/{VERSION_DOI or CONCEPT_DOI}
 - All versions (resolves to the latest): https://doi.org/{CONCEPT_DOI}
 
 The earlier snapshot that was here is in this repository's git history.
@@ -2451,6 +2769,48 @@ def write_og_image(r: dict) -> None:
         raise SystemExit(f"link preview is {Image.open(OG_IMAGE).size}, not {OG_SIZE}")
 
 
+RELEASE_RECORD = FIG_DIR / "hurricane-release.json"
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def write_release_record(figure_csvs: list) -> None:
+    """content/data/hurricane-release.json (4.0.0, Tim's instruction, 2026-11-28): the data release this page is built
+    from, the SHA-256 of the results.json the charts were made from and of the download, the download's row count,
+    and the SHA-256 of every chart data file. The site's tools/check_release_data.py checks it, on a fresh clone of the
+    site branch, against the data release's datapackage.json."""
+    version = re.search(r'^VERSION = "([^"]+)"', (ROOT / "src" / "14_data_repo.py").read_text(encoding="utf-8"),
+                        re.M).group(1)
+    charts = sorted(figure_csvs)
+    files = {f"content/data/{n}": _sha256(FIG_DIR / n) for n in charts}
+    for path in (LOOKUP_JSON, MAP_JSON):
+        files[path.relative_to(SITE).as_posix()] = _sha256(path)
+    with open(PANEL_PUBLIC, encoding="utf-8", newline="") as f:
+        rows = sum(1 for _ in f) - 1
+    record = {"data_release": version, "data_repository": DATA_REPO,
+              "results_json_sha256": _sha256(OUTPUT / "results.json"),
+              "download": {"path": PANEL_PUBLIC.relative_to(SITE).as_posix(),
+                           "release_path": "data/analysis/dirs_county_day.csv", "rows": rows,
+                           "sha256": _sha256(PANEL_PUBLIC)},
+              "chart_data_sha256": files}
+    RELEASE_RECORD.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+GUARD_TERMS = ["AI", "artificial intelligence", "assistant", "LLM", "language model", "Claude", "Anthropic", "ChatGPT",
+               "employer", "cable operator", "works for"]
+
+
+def guard_page(page: str) -> None:
+    """The AI and employer terms (the site's page_guard.py also checks provider names in the built HTML)."""
+    for no, line in enumerate(page.splitlines(), 1):
+        for t in GUARD_TERMS:
+            if re.search(rf"(?<![\w&-]){re.escape(t)}(?![\w&-])", line, re.I):
+                raise SystemExit(f"page line {no} contains {t!r}; reword the source")
+
+
 def main():
     r = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))
     for i in range(1, 10):
@@ -2480,17 +2840,16 @@ def main():
                               pd.read_csv(OUTPUT / "excluded_reports.csv", keep_default_na=False))
     body = page_body(r, mdata, lookup, methods)
     page = front_matter(r, figs) + "\n" + body + "\n"
-    # The page, audit trail included, does not name the coding assistant (the AI line discloses its use, and
-    # AI_ASSISTANCE.md names the tool); the log calls it "the AI coding assistant" (2026-11-27). A hit stops the
-    # build with its page line.
-    for no, line in enumerate(page.splitlines(), 1):
-        if "claude" in line.lower():
-            raise SystemExit(f"page line {no} names the coding assistant; reword the source (docs/decisions.md)")
+    # The page mentions neither AI nor the author's employer (Tim, 2026-11-28); AI_ASSISTANCE.md in the data
+    # repository carries the AI disclosure. A hit stops the build with its page line. The site build runs the same
+    # guard on the built HTML (threshold-site/page_guard.py).
+    guard_page(page)
     PAGE.write_text(page, encoding="utf-8", newline="\n")
     PANEL_PUBLIC.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(PROCESSED / "dirs_county_day.csv", PANEL_PUBLIC)
     pointer = write_pointer()
     update_work_entry(r)
+    write_release_record(list(rows))
     print(f"page: {PAGE.relative_to(SITE)} (draft: {str(DRAFT).lower()}); work.yaml summary regenerated")
     print("figures verified:", verified)
     print("snapshot replaced by a pointer:", pointer.relative_to(SITE))

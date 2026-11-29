@@ -4,7 +4,7 @@ Generated from `datapackage.json` by `code/src/14_data_repo.py`; edit the packag
 
 ## `data/analysis/dirs_county_day.csv`
 
-One row per county per FCC DIRS report in use (169 reports, 22 storms).
+One row per county per FCC DIRS report in use (174 reports, 22 storms).
 
 Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 
@@ -21,7 +21,8 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 | `as_of_imputed` | boolean |  | True when as_of_utc was set to 12:00 Eastern because the report prints no time. |  |
 | `report_status` | string |  | Validation status of the report (step 4): ok, flagged (a check raised a note) or known_fcc_inconsistency (a stated total the FCC's own rows do not sum to, listed in code/manifest/known_fcc_inconsistencies.csv). | Excluded reports are not in the file. |
 | `state` | string |  | State, as printed. | Ten study states only. |
-| `county` | string |  | County as printed by the FCC (upper case). | Spellings vary between reports; use fips. |
+| `county` | string |  | County as printed by the FCC; case and suffix vary by report format. | Use fips or county_name_census. |
+| `county_name_census` | string |  | The county's 2020 Census name for its FIPS code (NAMELSAD form, e.g. "Baldwin County", "Orleans Parish"), from data/input/census/national_county2020.txt. | Added in 4.0.0. One name per FIPS across every report. |
 | `fips` | string |  | Five-digit county FIPS code (with leading zero). | Mapped from the printed name with code/manifest/fips_exceptions.csv. |
 | `sites_served` | integer | sites | Cell sites served in the county, as reported. | The denominator differs by storm and report; compare percentages with care. Cell sites as reported by providers to the FCC; a site out is not a count of people without service (the FCC's caveat). |
 | `sites_out` | integer | sites | Cell sites out of service in the county, as reported. | Cell sites as reported by providers to the FCC; a site out is not a count of people without service (the FCC's caveat). |
@@ -54,7 +55,7 @@ Primary key: `storm_key`. Missing value code: empty cell.
 | `landfall_source` | string |  | Which rule set day 0. |  |
 | `previous_landfall_utc` | datetime | UTC | Day 0 under the original rule (kept for chapter 8's comparison). | Superseded; not used for the main results. |
 | `interim_landfall_utc` | datetime | UTC | Day 0 under the first 2026-11-23 rule (kept for comparison). | Superseded; not used for the main results. |
-| `n_reports` | integer | reports | Reports in the panel. | Blank for storms not in the panel. |
+| `n_reports` | integer | reports | Reports in the panel. | Blank for storms not in the panel. DOC-375778A1 and DOC-375808A1 are shared by Ida and Nicholas and counted for both, so the column sums to more than the reports used (README, Report counts). |
 | `n_counties` | integer | counties | Counties in the panel. | Blank for storms not in the panel. |
 | `first_report` | date |  | First report date in the panel. |  |
 | `last_report` | date |  | Last report date in the panel. | The FCC's last public report, not the end of outages. |
@@ -80,7 +81,8 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 | `as_of_imputed` | boolean |  | True when as_of_utc was set to 12:00 Eastern because the report prints no time. |  |
 | `report_status` | string |  | Validation status of the report (step 4): ok, flagged (a check raised a note) or known_fcc_inconsistency (a stated total the FCC's own rows do not sum to, listed in code/manifest/known_fcc_inconsistencies.csv). | Excluded reports are not in the file. |
 | `state` | string |  | State, as printed. | Ten study states only. |
-| `county` | string |  | County as printed by the FCC (upper case). | Spellings vary between reports; use fips. |
+| `county` | string |  | County as printed by the FCC; case and suffix vary by report format. | Use fips or county_name_census. |
+| `county_name_census` | string |  | The county's 2020 Census name for its FIPS code (NAMELSAD form, e.g. "Baldwin County", "Orleans Parish"), from data/input/census/national_county2020.txt. | Added in 4.0.0. One name per FIPS across every report. |
 | `fips` | string |  | Five-digit county FIPS code (with leading zero). | Mapped from the printed name with code/manifest/fips_exceptions.csv. |
 | `sites_served` | integer | sites | Cell sites served in the county, as reported. | The denominator differs by storm and report; compare percentages with care. Cell sites as reported by providers to the FCC; a site out is not a count of people without service (the FCC's caveat). |
 | `sites_out` | integer | sites | Cell sites out of service in the county, as reported. | Cell sites as reported by providers to the FCC; a site out is not a count of people without service (the FCC's caveat). |
@@ -150,7 +152,7 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 
 ## `data/analysis/panel_analysis_ready.parquet`
 
-The same table as panel_analysis_ready.csv, with its types (UTC datetimes, nullable integers) and full float precision. SHA-256 a60d61b6f9a7a0c5306ea5010e7b733afd428c84c439f3483d93dca35bc26195; 668614 bytes.
+The same table as panel_analysis_ready.csv, with its types (UTC datetimes, nullable integers) and full float precision. A missing float is NaN, which frictionless reads as the text nan, so nan is a missing value here (4.0.0). SHA-256 722d9b6700e690dd4c17b7d824d48431acab833e39fb8d62e835c1a212b66ac4; 742466 bytes.
 
 Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 
@@ -167,7 +169,8 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 | `as_of_imputed` | boolean |  | True when as_of_utc was set to 12:00 Eastern because the report prints no time. |  |
 | `report_status` | string |  | Validation status of the report (step 4): ok, flagged (a check raised a note) or known_fcc_inconsistency (a stated total the FCC's own rows do not sum to, listed in code/manifest/known_fcc_inconsistencies.csv). | Excluded reports are not in the file. |
 | `state` | string |  | State, as printed. | Ten study states only. |
-| `county` | string |  | County as printed by the FCC (upper case). | Spellings vary between reports; use fips. |
+| `county` | string |  | County as printed by the FCC; case and suffix vary by report format. | Use fips or county_name_census. |
+| `county_name_census` | string |  | The county's 2020 Census name for its FIPS code (NAMELSAD form, e.g. "Baldwin County", "Orleans Parish"), from data/input/census/national_county2020.txt. | Added in 4.0.0. One name per FIPS across every report. |
 | `fips` | string |  | Five-digit county FIPS code (with leading zero). | Mapped from the printed name with code/manifest/fips_exceptions.csv. |
 | `sites_served` | integer | sites | Cell sites served in the county, as reported. | The denominator differs by storm and report; compare percentages with care. Cell sites as reported by providers to the FCC; a site out is not a count of people without service (the FCC's caveat). |
 | `sites_out` | integer | sites | Cell sites out of service in the county, as reported. | Cell sites as reported by providers to the FCC; a site out is not a count of people without service (the FCC's caveat). |
@@ -349,6 +352,371 @@ Primary key: `storm_key`. Missing value code: empty cell.
 | `zone_events_unmapped` | integer | events | Zone events in the storm's states whose zone is not in bp16ap26.dbx. |  |
 | `zone_events_name_differs` | integer | events | Zone events set aside because their NCEI zone name names none of the counties bp16ap26.dbx gives the zone (renumbered zones, place-named zones, misspellings). |  |
 
+## `data/analysis/validation/validation_dirs.csv`
+
+One row per report: its status, what confirmed its rows and every failure and flag. Written by code/src/04_validate_dirs.py.
+
+Primary key: `doc_id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | FCC EDOCS document ID of the report. |  |
+| `storm` | string |  | Storm of the report, as in the manifest (Ida for the reports Ida and Nicholas share). | Added in 4.0.0. |
+| `status` | string |  | ok, flagged, known_fcc_inconsistency, excluded or fail (fail stops the build). |  |
+| `n_rows` | integer | rows | County rows parsed. |  |
+| `second_reading` | string |  | What confirmed every row: pdf_plain_text (the PDF's plain text, independent of the parse, which used the .txt or the PDF's table cells), or, where the parse itself used plain PDF text, txt, pdfium (PDFium's text) or pdf_cells (both pdfplumber readings), joined by "and". | Added in 4.0.0. |
+| `fcc_multiple_causes_note` | boolean |  | The report prints the FCC's note that a site can be out for more than one cause. |  |
+| `computed_pct_out` | number | percent | Sites out over sites served, from the county rows. |  |
+| `stated_pct_out` | number | percent | The report's printed headline share of sites out. | Blank where none is printed. |
+| `pct_out_used` | number | percent | The share used: always computed from the rows. |  |
+| `sites_unattributed` | integer | cell sites | Sum over rows of sites out with no cause given. | Blank where the report prints no causes. |
+| `sites_overattributed` | integer | cell sites | Sum over rows of causes in excess of sites out. | Blank where the report prints no causes. |
+| `failures` | string |  | Why the report fails, if it does; ';'-separated. |  |
+| `flag_reasons` | string |  | Known FCC inconsistencies and flags; ';'-separated. |  |
+
+## `data/analysis/validation/validation_summary.csv`
+
+One row per report: county rows and how their causes compare with sites out. n/a where the report prints no causes. Column names without spaces since 4.0.0.
+
+Primary key: `report`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `report` | string |  | Storm, date and DOC ID. |  |
+| `rows` | integer | rows | County rows. |  |
+| `rows_causes_exact` | integer | rows | Rows whose causes sum to sites out. | n/a: no causes printed. |
+| `rows_causes_short_by_1` | integer | rows | Rows whose causes fall short of sites out by 1. |  |
+| `rows_causes_short_by_more` | integer | rows | Rows whose causes fall short by more than 1. |  |
+| `rows_causes_exceed_out` | integer | rows | Rows whose causes exceed sites out. |  |
+| `sites_with_no_cause` | string |  | Sites out with no cause, "N of M" sites out. |  |
+
+## `data/analysis/validation/excluded_reports.csv`
+
+manifest/excluded_reports.csv with each report's status and failures (empty in 4.0.0: every report in scope passes).
+
+Primary key: `doc_id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | FCC EDOCS document ID. |  |
+| `storm_name` | string |  | Storm. |  |
+| `report_date` | date |  | Report date. |  |
+| `reason` | string |  | Why it is excluded. |  |
+| `decided_on` | date |  | When the exclusion was decided. |  |
+| `status` | string |  | Its validation status. |  |
+| `failures` | string |  | Its failures. |  |
+
+## `data/analysis/validation/area_status_counts.csv`
+
+Counts of each report's rows inside the storm's notice area, inside under a spelling variant, outside it, or in the table but not the report's list.
+
+Primary key: `doc_id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | FCC EDOCS document ID. |  |
+| `inside` | integer | rows | Rows inside the notice area. |  |
+| `inside_spelling_variant` | integer | rows | Rows inside under a checked spelling variant. |  |
+| `outside_notice_area` | integer | rows | Rows outside the notice area (kept, flagged). |  |
+| `table_not_in_list` | integer | rows | Rows in the table but not the report's county list. |  |
+| `confirmed_by_second_reading` | boolean |  | Every row confirmed by the second reading. |  |
+
+## `data/analysis/validation/external_validation_fcc_2017.csv`
+
+One row per figure the source gives in its text; see docs/external_validation.md. Values are text, since some figures are ranges or words.
+
+Primary key: `id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `id` | string |  | Figure ID. |  |
+| `storm` | string |  | Storm. |  |
+| `where` | string |  | Page and paragraph in the source. |  |
+| `fcc_text` | string |  | The source's figure, as printed. |  |
+| `report_date` | date |  | Matching DIRS report date. |  |
+| `doc_id` | string |  | Matching DIRS report. |  |
+| `area` | string |  | State or area (';'-separated). |  |
+| `county` | string |  | County, where the figure is for one. |  |
+| `measure` | string |  | How the figure is tested. |  |
+| `fcc_value` | string |  | The source's value (text: some are ranges or words). |  |
+| `ours` | string |  | Our value. |  |
+| `ours_detail` | string |  | Our counts behind the value. |  |
+| `printed_in_report` | string |  | What the daily report prints. |  |
+| `source` | string |  | Where our value comes from. |  |
+| `status` | string |  | match, consistent, differs, or shown, not scored. |  |
+| `explanation` | string |  | Why a figure differs, where it does. |  |
+
+## `data/analysis/validation/external_validation_fcc_michael.csv`
+
+One row per figure the source gives in its text; see docs/external_validation.md. Values are text, since some figures are ranges or words.
+
+Primary key: `id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `id` | string |  | Figure ID. |  |
+| `where` | string |  | Page and paragraph in the source. |  |
+| `fcc_text` | string |  | The source's figure, as printed. |  |
+| `report_date` | date |  | Matching DIRS report date. |  |
+| `doc_id` | string |  | Matching DIRS report. |  |
+| `area` | string |  | State or area (';'-separated). |  |
+| `county` | string |  | County, where the figure is for one. |  |
+| `measure` | string |  | How the figure is tested. |  |
+| `fcc_value` | string |  | The source's value (text: some are ranges or words). |  |
+| `ours` | string |  | Our value. |  |
+| `ours_detail` | string |  | Our counts behind the value. |  |
+| `status` | string |  | match, consistent, differs, or shown, not scored. |  |
+| `explanation` | string |  | Why a figure differs, where it does. |  |
+
+## `data/analysis/validation/external_validation_olukola.csv`
+
+One row per figure the source gives in its text; see docs/external_validation.md. Values are text, since some figures are ranges or words.
+
+Primary key: `id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `id` | string |  | Figure ID. |  |
+| `storm` | string |  | Storm. |  |
+| `figure` | string |  | What is compared. |  |
+| `where` | string |  | Page and paragraph in the source. |  |
+| `theirs` | string |  | Their value. |  |
+| `ours` | string |  | Our value. |  |
+| `status` | string |  | match, consistent, differs, or shown, not scored. |  |
+| `explanation` | string |  | Why a figure differs, where it does. |  |
+
+## `data/analysis/validation/external_validation_fcc_21_99.csv`
+
+One row per figure the source gives in its text; see docs/external_validation.md. Values are text, since some figures are ranges or words.
+
+Primary key: `id`. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `id` | string |  | Figure ID. |  |
+| `where` | string |  | Page and paragraph in the source. |  |
+| `fcc_text` | string |  | The source's figure, as printed. |  |
+| `doc_id` | string |  | Matching DIRS report. |  |
+| `report_date` | date |  | Matching DIRS report date. |  |
+| `state` | string |  | State. |  |
+| `measure` | string |  | How the figure is tested. |  |
+| `fcc_value` | string |  | The source's value (text: some are ranges or words). |  |
+| `ours` | string |  | Our value. |  |
+| `ours_detail` | string |  | Our counts behind the value. |  |
+| `status` | string |  | match, consistent, differs, or shown, not scored. |  |
+| `explanation` | string |  | Why a figure differs, where it does. |  |
+
+## `data/derived/cause_carryover_check.csv`
+
+Counties listed in both storms of a pair (Laura then Delta, Sally then Zeta, Helene then Milton): the earlier storm's last report listing the county against the later storm's first. Written by code/src/21_cause_quality_check.py. Descriptive; no causal claim.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `pair` | string |  | See the resource description. |  |
+| `state` | string |  | See the resource description. |  |
+| `county` | string |  | See the resource description. |  |
+| `fips` | integer |  | See the resource description. |  |
+| `before_doc_id` | string |  | See the resource description. |  |
+| `before_report_date` | string |  | See the resource description. |  |
+| `before_sites_out` | integer |  | See the resource description. |  |
+| `before_damage` | integer |  | See the resource description. |  |
+| `before_transport` | integer |  | See the resource description. |  |
+| `before_power` | integer |  | See the resource description. |  |
+| `after_doc_id` | string |  | See the resource description. |  |
+| `after_report_date` | string |  | See the resource description. |  |
+| `after_sites_out` | integer |  | See the resource description. |  |
+| `after_damage` | integer |  | See the resource description. |  |
+| `after_transport` | integer |  | See the resource description. |  |
+| `after_power` | integer |  | See the resource description. |  |
+
+## `data/derived/cause_quality_flags.csv`
+
+anomalous or ok, with the reason; code/src/21_cause_quality_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `storm` | string |  | See the resource description. |  |
+| `state` | string |  | See the resource description. |  |
+| `flag` | string |  | See the resource description. |  |
+| `reason` | string |  | See the resource description. |  |
+
+## `data/derived/cause_shares_sensitivity.csv`
+
+Chapter 5's pooled shares (percent of site-reports), reproduced, then without the two flagged storms; code/src/21_cause_quality_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `panel` | string |  | See the resource description. |  |
+| `power` | number |  | See the resource description. |  |
+| `transport` | number |  | See the resource description. |  |
+| `damage` | number |  | See the resource description. |  |
+| `unattributed` | number |  | See the resource description. |  |
+| `overattributed` | number |  | See the resource description. |  |
+| `sites_out_report_sum` | integer |  | See the resource description. |  |
+| `n_storms` | integer |  | See the resource description. |  |
+| `n_reports` | integer |  | See the resource description. |  |
+
+## `data/derived/delta_zeta_pdf_check.csv`
+
+Every county row of DOC-367454A1 and DOC-367895A1 re-read with poppler's pdftotext and compared with the panel; code/src/21_cause_quality_check.py (needs pdftotext).
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `storm` | string |  | See the resource description. |  |
+| `state_county` | string |  | See the resource description. |  |
+| `in` | string |  | See the resource description. |  |
+| `sites_served_pdf` | integer |  | See the resource description. |  |
+| `sites_out_pdf` | integer |  | See the resource description. |  |
+| `out_damage_pdf` | integer |  | See the resource description. |  |
+| `out_transport_pdf` | integer |  | See the resource description. |  |
+| `out_power_pdf` | integer |  | See the resource description. |  |
+| `sites_served_panel` | integer |  | See the resource description. |  |
+| `sites_out_panel` | integer |  | See the resource description. |  |
+| `out_damage_panel` | integer |  | See the resource description. |  |
+| `out_transport_panel` | integer |  | See the resource description. |  |
+| `out_power_panel` | integer |  | See the resource description. |  |
+| `match` | string |  | See the resource description. |  |
+| `fields_differing` | string |  | See the resource description. |  |
+
+## `data/derived/external_headline_check.csv`
+
+One row per figure; match y, n or partial, each mismatch explained; code/src/24_external_headline_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `source` | string |  | See the resource description. |  |
+| `claim` | string |  | See the resource description. |  |
+| `our_value` | string |  | See the resource description. |  |
+| `match` | string |  | See the resource description. |  |
+| `note` | string |  | See the resource description. |  |
+
+## `data/derived/sensitivity_helene_milton_overlap.csv`
+
+The plan's display, run late (M12, 2026-11-28): chapters 3, 4, 7 and 8 with and without the counties listed in both storms' reports; code/src/20_overlap_sensitivity.py. Values are text (some are intervals or 'no median').
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `panel` | string |  | See the resource description. |  |
+| `measure` | string |  | See the resource description. |  |
+| `value` | string |  | See the resource description. |  |
+| `sample` | string |  | See the resource description. |  |
+
+## `data/raw/why_citations_2026-11-28.csv`
+
+One row per claim: the source, the quote that supports it and its status. The quotations are the sources' own words and are not covered by this dataset's licence.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `claim_id` | string |  | See the resource description. |  |
+| `page_section` | string |  | See the resource description. |  |
+| `claim_text` | string |  | See the resource description. |  |
+| `source_title` | string |  | See the resource description. |  |
+| `url` | string |  | See the resource description. |  |
+| `retrieved_utc` | string |  | See the resource description. |  |
+| `supporting_quote` | string |  | See the resource description. |  |
+| `status` | string |  | See the resource description. |  |
+| `note` | string |  | See the resource description. |  |
+
+## `docs/storm_inventory.csv`
+
+Every DIRS activation listed by the FCC or in the stored files, with its status; code/src/23_storm_inventory.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `event` | string |  | See the resource description. |  |
+| `year` | integer |  | See the resource description. |  |
+| `hazard_type` | string |  | See the resource description. |  |
+| `states_or_territories` | string |  | See the resource description. |  |
+| `in_dataset` | string |  | See the resource description. |  |
+| `report_count_known` | string |  | See the resource description. |  |
+| `has_county_tables` | string |  | See the resource description. |  |
+| `has_cause_columns` | string |  | See the resource description. |  |
+| `in_region` | string |  | See the resource description. |  |
+| `status` | string |  | See the resource description. |  |
+| `reason` | string |  | See the resource description. |  |
+| `example_doc_url` | string |  | See the resource description. |  |
+| `checked_utc` | string |  | See the resource description. |  |
+
+## `docs/dirs_activations.csv`
+
+Written by code/src/19_activations.py from the stored pages; an input to step 23.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `event` | string |  | See the resource description. |  |
+| `year` | integer |  | See the resource description. |  |
+| `event_type` | string |  | See the resource description. |  |
+| `nhc_id` | string |  | See the resource description. |  |
+| `dirs_activation_date` | string |  | See the resource description. |  |
+| `first_report` | string |  | See the resource description. |  |
+| `last_report` | string |  | See the resource description. |  |
+| `geography` | string |  | See the resource description. |  |
+| `n_reports` | string |  | See the resource description. |  |
+| `table_columns` | string |  | See the resource description. |  |
+| `decision` | string |  | See the resource description. |  |
+| `reason` | string |  | See the resource description. |  |
+| `page_url` | string |  | See the resource description. |  |
+| `on_fcc_listing` | string |  | See the resource description. |  |
+| `source` | string |  | See the resource description. |  |
+
+## `docs/sensitivity_single_report_counties.csv`
+
+code/src/22_single_report_sensitivity.py. Values are text (some are intervals).
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `panel` | string |  | See the resource description. |  |
+| `measure` | string |  | See the resource description. |  |
+| `value` | string |  | See the resource description. |  |
+| `sample` | string |  | See the resource description. |  |
+
+## `docs/changes_4_0_0_results.csv`
+
+One row per changed value, before and after.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `version` | string |  | See the resource description. |  |
+| `path` | string |  | See the resource description. |  |
+| `before` | string |  | See the resource description. |  |
+| `after` | string |  | See the resource description. |  |
+
+## `docs/manual_downloads_needed.csv`
+
+Requests refused or not made under the access rules, by part.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `url` | string |  | See the resource description. |  |
+| `purpose` | string |  | See the resource description. |  |
+| `part` | string |  | See the resource description. |  |
+
 ## Cleaning levels (`clean_rows`)
 
 `clean_rows(panel, level)` in `code/src/load.py` (since 3.1.0) drops rows of the analysis-ready panel at one of two levels; it never changes a value. The main analysis uses every row except as noted; the flags behind each report's status are in `data/analysis/validation/validation_dirs.csv`.
@@ -357,6 +725,23 @@ Primary key: `storm_key`. Missing value code: empty cell.
 |---|---|---|
 | `standard` | rows with a time_flag: pre_onset_likely_marco, Laura's Aug 25, 2020 report (the FCC's combined Marco and Laura report, before Laura's day 0) | The rows behind every time-based result (steps 10 and 12 filter them the same way, with timed()): a report from before the storm's day 0 cannot be placed on its clock. Flagged reports are kept, as in the main analysis, because most flags are benign (see validation/validation_dirs.csv). Chapters 5 to 7 (causes, power, exposure) use every row. |
 | `strict` | everything standard drops, and every report whose report_status is flagged (keeping ok and known_fcc_inconsistency) | The sensitivity display 'without flagged reports': only reports that reconcile with their printed totals, or whose one inconsistency is a checked FCC misprint (manifest/known_fcc_inconsistencies.csv). It drops benign flags too (spelling variants, a footnote, causes over sites out), so it is cautious rather than a list of errors; serious flags alone are in validation/validation_dirs.csv. |
+
+## Report counts
+
+From the manifest to the reports in `dirs_county_day.csv` (4.0.0):
+
+| Step | Reports | Which |
+|---|---|---|
+| In the manifest (`code/manifest/dirs_reports.csv`) | 181 | every FCC report listed from the FCC's storm pages (Nicholas's rows are in two of Ida's reports) |
+| Out of scope | 3 | Fiona 2022-09-24 (DOC-387555A1); Fiona 2022-09-26 (DOC-387584A1); Dorian 2019-08-29 (DOC-359363A1): outside the study area (Puerto Rico; Dorian's also the U.S. Virgin Islands); not parsed |
+| Validated (step 4) | 178 | parsed and checked |
+| Excluded | 0 | none |
+| Outside the study states | 4 | Irma 2017-09-07 (DOC-346607A1); Irma 2017-09-08 (DOC-346626A1); Irma 2017-09-09 (DOC-346632A1); Irma 2017-09-10 (DOC-346634A1): county rows only outside the ten study states |
+| Used (in `dirs_county_day.csv`) | 174 |  |
+
+In `storms.csv`, `n_reports` sums to 176, not 174: DOC-375778A1 and DOC-375808A1 are shared by Ida and Nicholas and counted for both.
+
+Counts used across this repository and the page: 178 reports in scope (validated); 174 of them have county rows in the study states (the panel); 177 print a headline percent of sites out (Nate's DOC-347137A1 prints none), the base of the headline checks; and the per-storm counts sum to 176 (the shared reports above).
 
 ## County-level cause columns, by storm
 
@@ -371,19 +756,19 @@ Which reports print sites out by cause (damage, transport, power) on each county
 | Michael | 2018-10-09 | 16 | 0 | 1,039 | 0 | 0 |
 | Barry | 2019-07-12 | 2 | 2 | 146 | 146 | 0 |
 | Dorian | 2019-08-27 | 5 | 5 | 363 | 363 | 0 |
-| Laura | 2020-08-24 | 12 | 12 | 881 | 881 | 2 |
+| Laura | 2020-08-24 | 15 | 15 | 1,874 | 1,874 | 2 |
 | Sally | 2020-09-14 | 7 | 7 | 136 | 136 | 0 |
 | Delta | 2020-10-08 | 5 | 5 | 216 | 216 | 1 |
 | Zeta | 2020-10-28 | 4 | 4 | 387 | 387 | 0 |
-| Ida | 2021-08-29 | 22 | 22 | 953 | 953 | 0 |
-| Nicholas | 2021-09-14 | 2 | 2 | 28 | 28 | 0 |
+| Ida | 2021-08-29 | 22 | 22 | 951 | 951 | 0 |
+| Nicholas | 2021-09-14 | 2 | 2 | 30 | 30 | 0 |
 | Ian | 2022-09-27 | 13 | 13 | 517 | 517 | 13 |
 | Nicole | 2022-11-09 | 2 | 2 | 68 | 68 | 2 |
 | Idalia | 2023-08-29 | 6 | 6 | 160 | 160 | 6 |
 | Beryl | 2024-07-08 | 6 | 6 | 33 | 33 | 6 |
 | Debby | 2024-08-04 | 5 | 5 | 339 | 339 | 5 |
 | Francine | 2024-09-11 | 3 | 3 | 105 | 105 | 3 |
-| Helene | 2024-09-25 | 22 | 22 | 2,332 | 2,332 | 22 |
+| Helene | 2024-09-25 | 24 | 24 | 2,584 | 2,584 | 24 |
 | Milton | 2024-10-07 | 5 | 5 | 260 | 260 | 5 |
 | Isaias | 2026-10-08 | 3 | 3 | 131 | 131 | 3 |
 
@@ -398,7 +783,7 @@ The rule periods in `rule_period` (by DIRS activation date) and which storms fal
 | MDRI + mandatory DIRS | 2025-02-20 | 2026-06-29 | none in scope |
 | Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) | 2026-06-30 | open | Isaias |
 
-- **Mandatory DIRS (FCC 24-5).** The Federal Register notice 2025-00495 (90 FR 6839) was published on January 21, 2025 and reads: "Effective February 20, 2025. Compliance with 47 CFR 4.18 ... is required as of February 20, 2025." No storm in scope has a DIRS activation in that period.
+- **Mandatory DIRS (FCC 24-5).** The rule itself took effect April 11, 2024 (Federal Register 2024-07402), with compliance deferred; the order allowed compliance no earlier than November 30, 2024. The Federal Register notice 2025-00495 (90 FR 6839) was published on January 21, 2025 and reads: "Effective February 20, 2025. Compliance with 47 CFR 4.18 ... is required as of February 20, 2025." No storm in scope has a DIRS activation in that period.
 - **FCC 26-34.** 47 CFR 4.18 is the mandatory DIRS reporting rule itself. The Federal Register publication 2026-13155 (91 FR 39516, June 30, 2026) reads: "Effective June 30, 2026, except for amendatory instruction 3 (47 CFR 4.18), which is delayed indefinitely." In force from June 30, 2026 (amendatory instruction 2): daily reports from facilities-based providers even when nothing changed, no DIRS final report, and no reporting by providers without their own facilities (FCC 26-34, paras. 26 and 41). Delayed (instruction 3): the restated list of what each provider type reports and new paragraph (c), public safety voice and broadband networks, after Paperwork Reduction Act review and a Public Notice, not before November 30, 2026 (para. 52). The streamlined filing itself (a dynamic form, fewer fields, finer location) waits for changes to DIRS announced by a further Public Notice (para. 41); none was found in the Federal Register through 2026-11-25 (the FCC's own site refuses automated requests and was not checked). So the stored label "Streamlined DIRS (FCC 26-34)" overstates what was in force when Isaias 2026, the only storm after the date, was reported (October 2026); it is shown here as "Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect)", and `results.json` keeps the stored label until the next major version.
 - **Layout.** Every storm from Barry (2019) on, including Isaias, prints cause columns on county rows; backup-power columns appear from Ian (2022) on (and in a few earlier reports, table above). Isaias's reports carry the same county-row columns as 2024's (cause and backup power, table above).
 

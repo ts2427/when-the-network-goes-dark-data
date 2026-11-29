@@ -1,0 +1,29 @@
+panel,measure,value,sample
+published,chapter 3: median storm peak % out (headline),9.83,22 storms
+published,"chapter 3: peak % out, Helene",12.10,322 counties
+published,"chapter 3: peak % out, Milton",12.30,52 counties
+published,chapter 4: median time to 50% restored (days since peak),2.0,20 storms
+published,chapter 4: median time to 90% restored (days since peak),no median (censored),20 storms
+published,chapter 7: exposure model storm-counties,2375,
+published,chapter 7: odds ratio log1p_dist_km,0.87,
+published,chapter 7: odds ratio wind_per_10kt,1.08,
+published,chapter 7: odds ratio zone_inside 64 kt,43.40,
+published,chapter 7: odds ratio zone_50-64 kt,21.23,
+published,chapter 7: odds ratio zone_34-50 kt,6.96,
+published,chapter 8: hazard ratio svi_Q2 (main model),0.96 (0.75 to 1.23),"832 storm-counties at risk; 2998 intervals, 479 counties in the model"
+published,chapter 8: hazard ratio svi_Q3 (main model),1.23 (0.97 to 1.57),"832 storm-counties at risk; 2998 intervals, 479 counties in the model"
+published,chapter 8: hazard ratio svi_Q4 (most) (main model),1.21 (0.95 to 1.53),"832 storm-counties at risk; 2998 intervals, 479 counties in the model"
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 3: median storm peak % out (headline),7.47,22 storms
+without the 47 Helene-Milton overlap counties (of Milton's 52),"chapter 3: peak % out, Helene",16.59,275 counties
+without the 47 Helene-Milton overlap counties (of Milton's 52),"chapter 3: peak % out, Milton",2.33,5 counties
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 4: median time to 50% restored (days since peak),2.0,20 storms
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 4: median time to 90% restored (days since peak),no median (censored),20 storms
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 7: exposure model storm-counties,2281,
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 7: odds ratio log1p_dist_km,0.91,
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 7: odds ratio wind_per_10kt,1.10,
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 7: odds ratio zone_inside 64 kt,53.93,
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 7: odds ratio zone_50-64 kt,23.32,
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 7: odds ratio zone_34-50 kt,8.07,
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 8: hazard ratio svi_Q2 (main model),1.01 (0.78 to 1.31),"778 storm-counties at risk; 2851 intervals, 479 counties in the model"
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 8: hazard ratio svi_Q3 (main model),1.18 (0.91 to 1.53),"778 storm-counties at risk; 2851 intervals, 479 counties in the model"
+without the 47 Helene-Milton overlap counties (of Milton's 52),chapter 8: hazard ratio svi_Q4 (most) (main model),1.22 (0.95 to 1.58),"778 storm-counties at risk; 2851 intervals, 479 counties in the model"

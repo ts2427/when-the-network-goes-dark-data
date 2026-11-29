@@ -1,11 +1,13 @@
 # Data license
 
-The author's data in this repository (everything in `data/analysis/`, the derived files in `data/input/` marked
-"derived" or "modified" in `data/input/INPUTS.csv`, `datapackage.json` and `CODEBOOK.md`) are licensed under the
+The author's data in this repository (everything in `data/analysis/` and `data/derived/`, the tables in `docs/`
+(`docs/*.csv`), the citations log `data/raw/why_citations_*.csv` except the quotations in it, which are the sources'
+own words, the derived files in `data/input/` marked "derived" or "modified" in `data/input/INPUTS.csv`,
+`datapackage.json` and `CODEBOOK.md`) are licensed under the
 Creative Commons Attribution 4.0 International license (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/ (legal code: https://creativecommons.org/licenses/by/4.0/legalcode).
 
-Attribute: Timothy D. Spivey, "When the Network Goes Dark" data, version 3.2.1 (2026). See `CITATION.cff`.
+Attribute: Timothy D. Spivey, "When the Network Goes Dark" data, version 4.0.0 (2026). See `CITATION.cff`.
 
 The third-party inputs in `data/input/` keep their own terms, listed with the exact attribution for each in
 `SOURCES.md`. U.S. federal government works (FCC, Census, NOAA/NHC, CDC/ATSDR, FEMA) are in the public domain in the

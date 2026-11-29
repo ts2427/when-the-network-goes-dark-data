@@ -220,7 +220,7 @@ def test_pointer_readme_names_the_repository_and_both_dois(tmp_path, monkeypatch
     dest = step11.write_pointer(tmp_path / "hurricane_resilience")
     text = dest.read_text(encoding="utf-8")
     assert [p.name for p in dest.parent.iterdir()] == ["README.md"]
-    for want in (step11.DATA_REPO, step11.CONCEPT_DOI, step11.VERSION_DOI):
+    for want in (step11.DATA_REPO, step11.CONCEPT_DOI, step11.VERSION_DOI or step11.CONCEPT_DOI):
         assert want in text
 
 
@@ -242,9 +242,12 @@ def test_dois_are_the_checked_concept_and_version_records():
                      cff.read_text(encoding="utf-8"))
     by_desc = {d: v for v, d in ids}
     assert step11.CONCEPT_DOI == next(v for v, d in ids if d.startswith("Concept DOI"))
-    assert step11.VERSION_DOI == by_desc[f"Version {step11.DATA_VERSION}"]
+    # round 2 (2026-11-28): a version's DOI is minted at its release, so the version being released has none here
+    # and is cited by the concept DOI with its version number
+    assert step11.VERSION_DOI == by_desc.get(f"Version {step11.DATA_VERSION}")
     c = step11.dataset_citations()
-    assert c["general"].endswith(step11.CONCEPT_DOI) and c["version"].endswith(step11.VERSION_DOI)
+    assert c["general"].endswith(step11.CONCEPT_DOI)
+    assert c["version"].endswith(step11.VERSION_DOI or step11.CONCEPT_DOI)
     assert f"Version {step11.DATA_VERSION}" in c["version"]
     assert step11.VERSION_DOIS["2.1.0"] == "10.5281/zenodo.24480432"
     assert step11.VERSION_DOIS["2.0.0"] == "10.5281/zenodo.24477811"
