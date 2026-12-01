@@ -5,10 +5,10 @@ Written by `src/23_storm_inventory.py` (2026-11-28; `code/src/` in the data repo
 | Status | Events |
 |---|---|
 | included | 22 |
-| out of scope | 14 |
-| pending manual download | 10 |
+| out of scope | 20 |
+| pending manual download | 5 |
 | candidate module | 4 |
-| not retrievable | 2 |
+| not retrievable | 1 |
 
 ## What is included
 
@@ -22,7 +22,10 @@ Written by `src/23_storm_inventory.py` (2026-11-28; `code/src/` in the data repo
 4. **Tropical Storm Laura, Puerto Rico and USVI (2020).** Territorial; its page was not read.
 5. **Tropical Storm Isaias (2020), Connecticut.** Outside the study states (Connecticut only); a test of extending the region.
 
-Other events on the FCC's listing are other hazards (out of scope here), Pacific typhoons and storms whose pages were not read (pending manual download); see the inventory.
+Other events on the FCC's listing are out of scope here (other hazards, or the Pacific basin) or pending a manual download (their pages or reports have not been read); see the inventory.
+
+- **Pending manual download (5):** Hurricane Matthew (2016), Tropical Storm Henri (2021), Hurricane Lee (2023), Tropical Storm Ernesto (2024), Hurricane Sandy (2012).
+- **Out of scope (20):** 6 in the Pacific basin, outside the Gulf/Southeast study region, and 14 other hazards.
 
 ## Known to be unavailable
 
