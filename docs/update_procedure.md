@@ -75,6 +75,20 @@ Power outages come from ORNL/DOE EAGLE-I, released yearly. The 2026 file is expe
    `pytest code/tests` (the rebuilt files must match the published ones byte for byte), and review the scan
    (no secrets, no provider IDs, no file over 50 MB).
 
+**Test environment (checked 2026-12-01).** The data repository's tests and this project's run as they are with this
+project's virtual environment: `.venv/Scripts/python.exe -m pytest -q` here, and from the data repository
+`<this project>/.venv/Scripts/python.exe -m pytest code/tests`. **No environment on the author's machine runs the
+site's tests as they are.** The site's page tests build the site with the Python that runs pytest, if it has jinja2.
+This project's `.venv` has pytest and jinja2 but not `markdown`, so 22 site tests error. The system Python 3.13 has
+`markdown`, jinja2 and PyYAML but not pytest. A workaround passes all of them (87 on 2026-12-01), run from the site:
+`PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 PYTHONPATH=<system Python 3.13>/Lib/site-packages <this project>/.venv/Scripts/python.exe -m pytest tests`.
+The fix is an environment for the site with its `requirements.txt` and pytest installed; nothing was installed.
+
+**pdftotext.** Step 21's PDF re-read needs poppler's pdftotext (26.09.0, installed with winget). Git Bash puts its own
+`pdftotext` (xpdf 4.00, a different program) first on the PATH, and its layout text misreads Delta's and Zeta's
+columns, so `delta_zeta_pdf_check.csv` comes out different and its reproduction test fails. Set `PDFTOTEXT` to
+poppler's `pdftotext.exe` before `run_all.py`.
+
 ## 6. Release steps
 
 Since 4.0.0 (Tim, 2026-11-28): the data repository archives to Zenodo through the GitHub integration, which mints the

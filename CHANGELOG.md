@@ -4,11 +4,13 @@ This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, st
 
 ## [4.0.0] - 2026-11-28
 
-Corrections from an independent fine-tooth review of v3.2.1 and a search of the wider public FCC record. **Published
-numbers change**, so this is a major version: headline values are in `ERRATA.md`; every changed `results.json`
-value (2,070) is in `docs/changes_4_0_0_results.csv`. The
-FCC's reports were not re-keyed: an independent re-extraction of all 10,051 v3.2.1 rows found no transcription error;
-the changes come from reports wrongly excluded, a parser gap and documentation errors.
+Corrections from reviews of v3.2.1 and of this release before it was published (2026-11-27, and two rounds on
+2026-11-28), run by AI review agents, not people (`AI_ASSISTANCE.md`; nothing has been peer reviewed), and a search of
+the wider public FCC record. **Published numbers change**, so this is a major version: headline values, and every value
+printed on the page that changed, are in `ERRATA.md`; every changed `results.json` value (2,070) is in
+`docs/changes_4_0_0_results.csv`. The FCC's reports were not re-keyed: a second extraction of all 10,051 v3.2.1 rows,
+run by an AI review agent with its own extractor and scripts, found no transcription error; the changes come from
+reports wrongly excluded, a parser gap, an interval method and documentation errors.
 
 ### Fixed (published values change)
 - Four reports were excluded by this project's own checker, not by FCC errors, and are restored: Laura 2020-08-28,
@@ -26,6 +28,11 @@ the changes come from reports wrongly excluded, a parser gap and documentation e
   schema constrains it to 0-100. No result used it.
 - Laura 2020-09-01 (DOC-366601A1): its printed time ("September1, 2020 at 12:00 p.m.") is read, so
   `as_of_imputed` is False.
+- The page's chapter 3 (`chapter_4`), the median time to 50% restored: its storm-bootstrap interval had no upper end
+  (643 of 2,000 draws had no finite median, because of the one censored storm, Nicholas). Each draw now places every
+  censored storm above every observed time (the worst case), and the method strings say so: 2 (from 2, no upper limit)
+  becomes 2 (1.98 to 3.0). The point value does not change; the time to 90% restored still has no median and no
+  interval (14 of 20 storms censored).
 
 ### Fixed (no value changes)
 - State-code total lines ("GA - 13083 1293 9.88% ...", Helene 2024-09-28) are read; the note that this report
@@ -39,21 +46,72 @@ the changes come from reports wrongly excluded, a parser gap and documentation e
   (later extensions as separate modules), a report-count reconciliation (README, `CODEBOOK.md`, `DATASHEET.md`),
   every validation table documented in `datapackage.json` and `CODEBOOK.md` (a `storm` column in
   `validation_dirs.csv`; no spaces in `validation_summary.csv`'s headers), and the Parquet resource's byte count.
-- The independent re-extraction and an E&E News comparison for Michael, in `docs/external_validation.md`.
+- The second extraction (run by an AI review agent, as above) and an E&E News comparison for Michael, in
+  `docs/external_validation.md`.
 - A version guard: `code/snapshots/` (the SHA-256 of every published file and a frozen `results.json`) and
   `code/tests/test_version_guard.py`.
 - `run_all.py` empties `build/` first and stamps the run; the reproduction tests read `WTNGD_BUILD` and fail on a
   stale or partial build. `01_check_manifest.py` fails on any report not confirmed, and runs first.
+- The page's "Why this happens" layer (`code/src/why_layer.py`) and its citations log,
+  `data/raw/why_citations_2026-11-28.csv`: each claim with its source, address, retrieval time, the quotation that
+  supports it and its status (85 claims: 71 verified, 6 softened, 3 pending manual download, 3 refused, 2 dropped).
+- `data/derived/` (new files; no existing value changes): `cause_quality_flags.csv` (Delta's and Zeta's cause fields
+  flagged "anomalous"), `cause_carryover_check.csv` (the counties listed in both storms' reports, for Laura to
+  Delta, Sally to Zeta and Helene to Milton), `delta_zeta_pdf_check.csv` (their rows re-read from the PDFs),
+  `cause_shares_sensitivity.csv` (the pooled cause shares with and without Delta and Zeta),
+  `sensitivity_helene_milton_overlap.csv` (the plan's Helene-Milton overlap display, run late and logged as a
+  deviation in `DEVIATIONS.md`) and `external_headline_check.csv` (our numbers beside figures the FCC states in text,
+  with each mismatch explained). The single-report sensitivity (the storm-counties listed in a single report, and the
+  Virginia rows of DOC-366524A1) is in `docs/sensitivity_single_report_counties.csv`.
+- `docs/storm_inventory.csv` (52 events from the FCC's DIRS listings, with what this dataset holds for each) and
+  `docs/STORM_COVERAGE.md`; the gap audit, `docs/gap_audit_2026-11-28.md` (what was searched, found and not found); and
+  `docs/manual_downloads_needed.csv` (sources that refused automated requests, to be downloaded by hand).
+- An analysis plan addendum, proposed and not yet run (`docs/analysis_plan.md`, "Addendum — proposed, not yet run
+  (2026-11-28)").
+- Steps 19 to 24 run in `run_all.py` (the activation inventory, the overlap display, the cause-quality checks, the
+  single-report sensitivity, the storm inventory and the external headline check), and the reproduction tests compare
+  their outputs byte for byte.
+- `datapackage.json` documents the new tables: the six in `data/derived/`, the citations log, `storm_inventory.csv`,
+  `dirs_activations.csv`, `sensitivity_single_report_counties.csv`, `changes_4_0_0_results.csv` and
+  `manual_downloads_needed.csv`.
+- `ERRATA.md`'s generated section: every value printed on the page that changed in 4.0.0, found by code
+  (`code/src/errata_check.py`), with a test that fails if one is missing.
+- The one-version-switch test (`test_one_version_switch` in `code/tests/test_review_fixes_4_0_0.py`): the page's data
+  version, `CITATION.cff`, `.zenodo.json` and the site's repository links name the same release, and no link targets a
+  branch.
 
 ### Changed (documentation)
-- The datasheet gives a contact, funding (none) and a competing-interests statement, which the README and the page
-  share; it names chapters by their `results.json` keys.
+- The datasheet gives a contact and the disclosure, which the README and the page share: "Unfunded work on public
+  data. The views are the author's alone." It names chapters by their `results.json` keys.
 - The versioning policy is stated exactly (top of this file).
+- The regulatory timeline (DATASHEET, CODEBOOK, README): FCC 24-5's rule took effect on April 11, 2024, with compliance
+  required from February 20, 2025; FCC 26-34 is in effect from June 30, 2026, except its revised reporting list (47 CFR
+  4.18), which is delayed.
+- The cause-field limitations (DATASHEET): the carry-over check reported plainly; Delta's and Zeta's high damage shares
+  remain unexplained.
+- One report count: 178 reports in scope, with a note for 174 (those with county rows in the study states), 176 (the
+  per-storm sum; Ida and Nicholas share two reports) and 177 (those that print a headline percent).
+- `AI_ASSISTANCE.md`: the author set the questions, the ground rules and the analysis plan, and made or approved the
+  analytical decisions; the second extraction and the pre-release reviews were run by AI review agents, not people;
+  nothing has been peer reviewed, and a hand-keyed validation sample is planned.
+- `LICENSE-DATA.md`'s scope covers `data/derived/`, the tables in `docs/` and the citations log (except the quotations
+  in it, which are the sources' own words).
+- DATASHEET corrections: the reconciliation pass rates, the Virginia rows, the reporting-regime limitations, what
+  `run_all.py` does not rebuild and why, and the second extraction and the reviews named as the work of AI review
+  agents.
+- The release procedure (`docs/update_procedure.md`, section 6): every archived file cites the concept DOI with the
+  version number, and the version DOI, minted by Zenodo at the release, is set only in the site.
+- The storm inventory (`docs/storm_inventory.csv`, step 23): the six Pacific-basin activations (Super Typhoons Bavi,
+  Sinlaku and Mawar; Hurricane Lane; Tropical Storm Hilary; Hurricane Lowell) are out of scope, outside the
+  Gulf/Southeast study region, and not pending a manual download; Mawar keeps its note that public reports stopped at
+  the Guam governor's request. Their pages leave `docs/manual_downloads_needed.csv`, `docs/STORM_COVERAGE.md` and the
+  gap audit list the five Atlantic events still pending (Matthew, Henri, Lee, Ernesto, Sandy), and
+  `code/tests/test_storm_inventory.py` keeps a typhoon or Pacific storm from being pending or a candidate module.
 
 ## [3.2.1] - 2026-11-27
 
-Launch fixes from an independent review. **No published number changes**: every value in `data/analysis/` and
-`data/input/` is the same as in 3.2.0 (the reproduction test compares them).
+Launch fixes from a review run by AI review agents (`AI_ASSISTANCE.md`). **No published number changes**: every
+value in `data/analysis/` and `data/input/` is the same as in 3.2.0 (the reproduction test compares them).
 
 ### Fixed
 - CI on `main` failed on both platforms after the 3.2.0 DOI commit (e0a4885): `code/tests/test_build_page.py` still
