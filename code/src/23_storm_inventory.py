@@ -26,6 +26,15 @@ COLS = ["event", "year", "hazard_type", "states_or_territories", "in_dataset", "
 NOT_READ = "not read"
 MARIA_DOCS = ["DOC-346881A1", "DOC-347364A1", "DOC-347571A1", "DOC-348313A1"]  # Tim's note; not fetched
 TROPICAL = ("hurricane", "tropical storm", "typhoon")
+# Pacific basin (Tim, 2026-12-01): every typhoon, and these Eastern/Central Pacific storms by FCC page slug
+PACIFIC_BASIN = {"lane": "Hurricane Lane (2018)", "hilary": "Tropical Storm Hilary (2023)",
+                 "lowell": "Hurricane Lowell (2026)"}
+PACIFIC_REASON = "Pacific basin (typhoon or Eastern/Central Pacific hurricane), outside the Gulf/Southeast study region"
+MAWAR_NOTE = "public reports stopped at the Guam governor's request (Tim's note)"
+
+
+def pacific(kind: str, slug: str) -> bool:
+    return kind == "typhoon" or slug in PACIFIC_BASIN
 
 
 def region(geo: str) -> str:
@@ -70,10 +79,14 @@ def main():
         reg = region(geo)
         if slug == "matthew":
             reg = "y"  # Tim's note: Florida to Virginia
-        elif kind == "typhoon":
-            reg = "n"  # Pacific typhoons: outside the ten study states
+        elif pacific(kind, slug):
+            reg = "n"  # Pacific basin: outside the ten study states
         url = ""
-        if slug == "matthew":
+        if pacific(kind, slug):  # 2026-12-01: out of scope, never pending or a candidate module
+            status, reason = "out of scope", PACIFIC_REASON
+            if slug == "mawar":
+                reason += "; " + MAWAR_NOTE
+        elif slug == "matthew":
             status, reason = ("pending manual download", "Candidate module (pre-cause era, 2016) once its reports are "
                               "read: they are listed at fcc.gov/matthew with PDFs on transition.fcc.gov, neither of which "
                               "is requested (docs/manual_downloads_needed.csv)")
@@ -92,8 +105,6 @@ def main():
             url = "https://docs.fcc.gov/public/attachments/DOC-366047A1.pdf"
         elif slug == "laura" and "Puerto Rico" in a.event:
             status, reason = "candidate module", "Territorial module (Puerto Rico, U.S. Virgin Islands); page not read"
-        elif slug == "mawar":
-            status, reason = "not retrievable", "Public reports stopped at the Guam governor's request (Tim's note)"
         elif kind in TROPICAL and NOT_READ in a.reason + geo:
             status, reason = "pending manual download", ("Its geography is not known without its FCC page, which is "
                                                          "not requested (docs/manual_downloads_needed.csv)")
@@ -179,6 +190,9 @@ HAZARD = [  # source, licence, access route, county aggregation, status
 def coverage_md(inv: pd.DataFrame) -> str:
     by = inv.status.value_counts()
     inc = inv[inv.status == "included"]
+    pend = inv[inv.status == "pending manual download"]
+    oos = inv[inv.status == "out of scope"]
+    n_pac = int(oos.reason.str.startswith(PACIFIC_REASON).sum())
     L = ["# Storm coverage", "",
          "Written by `src/23_storm_inventory.py` (2026-11-28; `code/src/` in the data repository) from stored files and Tim's notes only; nothing was "
          "fetched. Every event, with its columns: `docs/storm_inventory.csv`.", "",
@@ -189,8 +203,12 @@ def coverage_md(inv: pd.DataFrame) -> str:
          + ", ".join(f"{r.event} ({r.year})" for r in inc.itertuples()) + ". The inclusion rule is in `DATASHEET.md`.", "",
          "## Candidate modules, in priority order", "",
          *[f"{i}. **{name}.** {why}" for i, (name, why) in enumerate(PRIORITY, 1)], "",
-         "Other events on the FCC's listing are other hazards (out of scope here), Pacific typhoons and storms whose "
-         "pages were not read (pending manual download); see the inventory.", "",
+         "Other events on the FCC's listing are out of scope here (other hazards, or the Pacific basin) or pending a "
+         "manual download (their pages or reports have not been read); see the inventory.", "",
+         f"- **Pending manual download ({len(pend)}):** " + ", ".join(f"{r.event} ({r.year})" for r in pend.itertuples())
+         + ".",
+         f"- **Out of scope ({len(oos)}):** {n_pac} in the Pacific basin, outside the Gulf/Southeast study region, and "
+         f"{len(oos) - n_pac} other hazards.", "",
          "## Known to be unavailable", "",
          "- **Before 2007: no DIRS.** FCC 24-5 (para. 6) says DIRS was established in 2007 \"in response to Hurricane "
          "Katrina\", so Katrina (2005) and earlier storms have no DIRS reports.",
