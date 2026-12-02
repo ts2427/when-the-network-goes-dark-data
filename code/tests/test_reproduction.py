@@ -82,9 +82,13 @@ def test_derived_and_docs_tables_match_published(built_path, published):
 
 @built
 def test_pdf_recheck_matches_published_when_built():
+    # step 21's own check (CI fix, 2026-12-02): only poppler's pdftotext may make this file; xpdf's (first on the PATH
+    # with Git for Windows) misreads Delta's and Zeta's columns, so this fails with that reason, not a byte diff
+    step21 = importlib.import_module("21_cause_quality_check")
+    if not step21.require_poppler():
+        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read; none found")
     got = BUILD / "derived" / "delta_zeta_pdf_check.csv"
-    if not got.exists():
-        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read")
+    assert got.exists(), "poppler's pdftotext is present but step 21 did not write delta_zeta_pdf_check.csv"
     assert got.read_bytes() == (REPO / "data" / "derived" / "delta_zeta_pdf_check.csv").read_bytes()
 
 
