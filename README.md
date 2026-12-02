@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24477809.svg)](https://doi.org/10.5281/zenodo.24477809) [![CI](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml/badge.svg)](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml)
 
-Version 4.0.0 (2026-11-28). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
+Version 4.0.1 (2026-12-01). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
 
 The data and code behind the page *When the Network Goes Dark* (https://thresholddatasciences.com/analysis/when-the-network-goes-dark/): a county-by-report panel of FCC DIRS cell-site outages for 22 storms in ten Gulf and Southeast states, 2017-2026, each report checked against its printed totals, joined to power outages (EAGLE-I), storm tracks (NHC), social vulnerability (CDC/ATSDR SVI) and broadband provider counts (FCC BDC). Every number on the page is in `data/analysis/results.json`, and `run_all.py` rebuilds it and the panel from `data/input/`.
 
@@ -278,7 +278,7 @@ The repository is archived on Zenodo. For specific numbers, cite the version DOI
 - Version 3.1.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24537335
 - Version 3.2.0: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24542647
 - Version 3.2.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24595378
-- Version 4.0.0 (this one): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 4.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809 (the concept DOI with the version number; the version's own DOI is on its Zenodo record once it is published, and nothing in this archive needs it).
+- Version 4.0.1 (this one): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 4.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809 (the concept DOI with the version number; the version's own DOI is on its Zenodo record once it is published, and nothing in this archive needs it).
 
 `CITATION.cff` lists every DOI, and GitHub's "Cite this repository" button reads it.
 

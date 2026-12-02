@@ -65,7 +65,7 @@ def test_overlap_display_counts_the_counties_in_both_storms():
 
 def test_one_version_switch():
     """Round 2 (C4): the page's data version, the CITATION.cff and .zenodo.json versions and the site's DATA_REF are the
-    same release, and no data-repository link (on the page, in the site's tabs or in the archived docs) targets a
+    same release, and no data-repository link (on the page, in the site's report.py or in the archived docs) targets a
     branch."""
     step11 = importlib.import_module("11_build_page")
     version = re.search(r'^VERSION = "([^"]+)"', (ROOT / "src" / "14_data_repo.py").read_text(encoding="utf-8"), re.M)[1]
@@ -76,9 +76,9 @@ def test_one_version_switch():
         assert re.search(r"^version: (\S+)$", (data / "CITATION.cff").read_text(encoding="utf-8"), re.M)[1] == version
         assert json.loads((data / ".zenodo.json").read_text(encoding="utf-8"))["version"] == version
         texts.update({p.name: p.read_text(encoding="utf-8") for p in [*data.glob("*.md"), *(data / "docs").glob("*.md")]})
-    tabs_py = ROOT.parent / "tabs.py"
-    if tabs_py.exists():
-        t = tabs_py.read_text(encoding="utf-8")
+    report_py = ROOT.parent / "report.py"  # the site's report pages (4.0.1; tabs.py before)
+    if report_py.exists():
+        t = report_py.read_text(encoding="utf-8")
         assert re.search(r'^DATA_REF = "([^"]+)"', t, re.M)[1] == f"v{version}"
         assert re.search(r"^DATA_VERSION_TAGGED = (\w+)", t, re.M)[1] == "True"
     page = ROOT.parent / "content" / "analysis" / "when-the-network-goes-dark.md"

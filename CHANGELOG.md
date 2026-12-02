@@ -2,6 +2,21 @@
 
 This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, stated exactly): major: an existing published value, or the meaning of a variable, changes; minor: rows, storms, files or variables are added and every existing published value is unchanged; patch: no value changes (bytes may change, for example a format or documentation fix, and the changelog says so).
 
+## [4.0.1] - 2026-12-01
+
+Presentation only: the report page is restructured into three pages (story, explore, methods). No data value changes.
+Every file under `data/` and every `results.json` value is the same as in 4.0.0 (the version guard and the reproduction
+tests compare them).
+
+### Changed (no value changes)
+- The page builder (`code/src/11_build_page.py`) also writes the story page's text and every value it states, each with
+  the `results.json` or `data/derived/` path it comes from, and the story charts' data; the full page text moves, as it
+  was, to the Data & methods page.
+- The page's storm-coverage summary counts the six Pacific-basin activations as out of scope for region, apart from the
+  other hazards, and repeats Mawar's note that its public reports stopped at the Guam governor's request.
+- `docs/dirs_activations.csv`: the reason for Lane (2018), Hilary (2023) and Lowell (2026) matches
+  `docs/storm_inventory.csv` (Pacific basin, outside the study region), not "pending manual download".
+
 ## [4.0.0] - 2026-11-28
 
 Corrections from reviews of v3.2.1 and of this release before it was published (2026-11-27, and two rounds on
