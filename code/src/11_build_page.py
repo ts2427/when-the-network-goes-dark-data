@@ -14,6 +14,7 @@ Writes (into the threshold-site repo that contains this project):
 Every number on the page is generated here from results.json and the project's CSVs; none is typed in.
 """
 import importlib
+import csv
 import json
 import re
 import shutil
@@ -46,8 +47,10 @@ DATE = "2026-11-22"
 # the concept DOI with "version 4.0.0"; the version DOI, once minted, is set in the site (site.yaml:
 # hurricane_version_doi), whose build adds it to the page (VERSION_DOI_TOKEN). Releasing never needs a commit to the
 # data repository after the tag (docs/update_procedure.md).
-RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28)
-UPDATED = RELEASE_DATE_4_0_0
+RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28); the page's "Published" date
+# 4.0.1 (presentation only): the release day (Tim, 2026-12-02); it drives "Last updated" only, never "Published"
+RELEASE_DATE_4_0_1 = "2026-12-02"
+UPDATED = RELEASE_DATE_4_0_1  # the page's "Last updated" date
 VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
 WORK_YAML = SITE / "content" / "work.yaml"
@@ -56,7 +59,7 @@ WORK_URL = f"/analysis/{SLUG}/"
 # archiving tag v2.0.0 = commit f587207; v2.1.0 is record 24480432, tag v2.1.0 = commit 0311a8b (2026-11-23);
 # v3.0.0 is record 24514963, tag v3.0.0 = commit 7d54a2b (2026-11-24); concept record 24477809 resolves to the latest.
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
-DATA_VERSION = "4.0.0"
+DATA_VERSION = "4.0.1"
 CONTEXT_VERSION = "3.2.0"  # the version that added the context tables (CHANGELOG [3.2.0])
 REPO_URL = f"{DATA_REPO}/tree/v{DATA_VERSION}"  # the files that produced the numbers on this page
 CONCEPT_DOI = "10.5281/zenodo.24477809"  # every version; resolves to the latest
@@ -2451,9 +2454,16 @@ def coverage_section() -> str:
     audit = (DOCS / "gap_audit_2026-11-28.md").read_text(encoding="utf-8")
     gaps = re.findall(r"^## \d+\. (.+)$", audit, re.M)
 
+    # 4.0.1 (Tim, 2026-12-01): the Pacific-basin activations are out of scope for region, not other hazards
+    pacific_reason = importlib.import_module("23_storm_inventory").PACIFIC_REASON
+    pac = inv.reason.str.startswith(pacific_reason)
+    inv = inv.assign(status=inv.status.where(~pac, "pacific"))
+    n = inv.status.value_counts()
+
     def named(status):
         return [f"{e.event} ({e.year})" for e in inv[inv.status == status].itertuples()]
     words = {"included": "are in this dataset", "out of scope": "are other hazards, out of scope here",
+             "pacific": "are in the Pacific basin, out of scope for region (outside the Gulf/Southeast study region)",
              "pending manual download": "are pending: their FCC pages or reports have not been read",
              "candidate module": "are candidate modules", "not retrievable": "cannot be obtained"}
     if set(n.index) - set(words):
@@ -2461,12 +2471,19 @@ def coverage_section() -> str:
     parts = "; ".join(f"{n[k]} {words[k]}" for k in words if k in n)
     gone = "; ".join(f"{e.event} ({e.year}): {re.sub(r' \(Tim[^)]*\)', '', e.reason[0].lower() + e.reason[1:])}"
                      for e in inv[inv.status == "not retrievable"].itertuples())
+
+    def pacific_item(e):
+        note = e.reason[len(pacific_reason):].lstrip("; ")
+        note = re.sub(r" \(Tim[^)]*\)", "", note)
+        return f"{e.event} ({e.year})" + (f", whose {note}" if note else "")
+    pacific_items = [pacific_item(e) for e in inv[inv.status == "pacific"].itertuples()]
     return (f"## Storm coverage and known gaps {{#{COVERAGE_ID}}}\n\n"
             f"The FCC's listing and the stored files give {len(inv)} events. Of these, {parts}.\n\n"
             f"- **Candidate modules:** {_and(named('candidate module'))}. Each would be added beside the existing "
             f"files, so no published value would change.\n"
-            f"- **Pending:** {_and(named('pending manual download'))}.\n"
-            f"- **Cannot be obtained:** {gone}.\n\n"
+            f"- **Pending (all Atlantic):** {_and(named('pending manual download'))}.\n"
+            + (f"- **Pacific basin, out of scope for region:** {_and(pacific_items)}.\n" if pacific_items else "")
+            + f"- **Cannot be obtained:** {gone}.\n\n"
             f"The gap audit records, for each of {len(gaps)} gaps, what was searched, what was found and not found, and "
             f"what has not been searched yet: {_and(gaps)}.\n")
 
@@ -2777,6 +2794,46 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+STORY_JSON = FIG_DIR / "hurricane-story.json"  # 4.0.1: the story page's text and values (src/story.py)
+STORY_CSV_DIR = SITE / "static" / "data"
+CITE_BIB = SITE / "static" / "data" / "hurricane-citation.bib"
+CITE_RIS = SITE / "static" / "data" / "hurricane-citation.ris"
+STORY_CHARTS = ("causes", "zones", "recovery", "timing", "peaks")
+NL = chr(10)  # the newline written to generated files
+
+
+def story_csv(name: str) -> Path:
+    return STORY_CSV_DIR / f"hurricane-story-{name}.csv"
+
+
+def write_story(r: dict) -> dict:
+    """4.0.1 (Tim's redesign prompts): the story page's text, its values with their sources, and its charts' data."""
+    story = importlib.import_module("story").build(r, DATA_VERSION, RELEASE_DATE_4_0_0, UPDATED)
+    guard_page(json.dumps(story, ensure_ascii=False))
+    for name in STORY_CHARTS:
+        rows = story["charts"][name]
+        with open(story_csv(name), "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, list(rows[0]), lineterminator=NL)
+            w.writeheader()
+            w.writerows(rows)
+    STORY_JSON.write_text(json.dumps(story, indent=1, ensure_ascii=False) + NL, encoding="utf-8", newline=NL)
+    return story
+
+
+def write_citations() -> None:
+    """BibTeX and RIS for the data, from the same fields step 14 writes into CITATION.cff (title, author, version,
+    concept DOI, year). The version DOI, set only in the site, is added by the site build."""
+    year = RELEASE_DATE_4_0_0[:4]
+    bib = ["@misc{spivey_network_goes_dark,", "  author    = {Spivey, Timothy D.},",
+           f"  title     = {{{DATASET_TITLE}}},", f"  year      = {{{year}}},", f"  version   = {{{DATA_VERSION}}},",
+           "  publisher = {Zenodo},", f"  doi       = {{{CONCEPT_DOI}}},",
+           f"  url       = {{https://doi.org/{CONCEPT_DOI}}}", "}", ""]
+    CITE_BIB.write_text(NL.join(bib), encoding="utf-8", newline=NL)
+    ris = ["TY  - DATA", "AU  - Spivey, Timothy D.", f"TI  - {DATASET_TITLE}", f"PY  - {year}", f"ET  - {DATA_VERSION}",
+           "PB  - Zenodo", f"DO  - {CONCEPT_DOI}", f"UR  - https://doi.org/{CONCEPT_DOI}", "ER  - ", ""]
+    CITE_RIS.write_text(NL.join(ris), encoding="utf-8", newline=NL)
+
+
 def write_release_record(figure_csvs: list) -> None:
     """content/data/hurricane-release.json (4.0.0, Tim's instruction, 2026-11-28): the data release this page is built
     from, the SHA-256 of the results.json the charts were made from and of the download, the download's row count,
@@ -2786,7 +2843,7 @@ def write_release_record(figure_csvs: list) -> None:
                         re.M).group(1)
     charts = sorted(figure_csvs)
     files = {f"content/data/{n}": _sha256(FIG_DIR / n) for n in charts}
-    for path in (LOOKUP_JSON, MAP_JSON):
+    for path in (LOOKUP_JSON, MAP_JSON, STORY_JSON, *(story_csv(n) for n in STORY_CHARTS)):
         files[path.relative_to(SITE).as_posix()] = _sha256(path)
     with open(PANEL_PUBLIC, encoding="utf-8", newline="") as f:
         rows = sum(1 for _ in f) - 1
@@ -2849,6 +2906,8 @@ def main():
     shutil.copyfile(PROCESSED / "dirs_county_day.csv", PANEL_PUBLIC)
     pointer = write_pointer()
     update_work_entry(r)
+    write_story(r)
+    write_citations()
     write_release_record(list(rows))
     print(f"page: {PAGE.relative_to(SITE)} (draft: {str(DRAFT).lower()}); work.yaml summary regenerated")
     print("figures verified:", verified)

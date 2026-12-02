@@ -2,8 +2,8 @@
   "profile": "data-package",
   "name": "when-the-network-goes-dark-data",
   "title": "When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)",
-  "version": "4.0.0",
-  "created": "2026-11-28T12:00:00-06:00",
+  "version": "4.0.1",
+  "created": "2026-12-02T12:00:00-06:00",
   "homepage": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/",
   "description": "County-by-report panel of FCC Disaster Information Reporting System (DIRS) cell-site outages for 22 Atlantic hurricanes and tropical storms in ten Gulf and Southeast states, 2017-2026, checked against each report's printed totals, with the inputs and code that rebuild it.",
   "keywords": [
@@ -3083,8 +3083,8 @@
           ""
         ]
       },
-      "hash": "sha256:39106f56ef367f5a4cee3e377d59214190dabcc8b31c00fb5928dd3b884546e5",
-      "bytes": 33884
+      "hash": "sha256:ef5b204b03ef3d7fe960de254bd68c1bf84e2a6f382d82241b95a26aed67266d",
+      "bytes": 34317
     },
     {
       "name": "storm_inventory",
@@ -3261,8 +3261,8 @@
           ""
         ]
       },
-      "hash": "sha256:bed03961ed7af089362745ebbda509c642cfc1381524cc942a29e5c46e6806a0",
-      "bytes": 20155
+      "hash": "sha256:eac2987849294c0848b8de48dcda2ad1181ec9e4f3729d713af36e6174835c40",
+      "bytes": 20188
     },
     {
       "name": "sensitivity_single_report_counties",
@@ -3398,7 +3398,7 @@
       "mediatype": "text/markdown",
       "title": "Datasheet for the dataset",
       "description": "Motivation, composition, collection, preprocessing, uses (and uses not supported), known limitations, distribution and maintenance, following Gebru et al.'s Datasheets for Datasets; every number generated from results.json or the data.",
-      "hash": "sha256:dda81c4bed4e709b15a0c5cd2528fcbada19f698754baae55c3299a959d53b1b",
+      "hash": "sha256:cf87125526df1433b48497cd669ae3f609e564de749bf4b7db5370472838839d",
       "bytes": 30544
     },
     {

@@ -19,7 +19,12 @@ NUM = re.compile(r"(?<![\w.,])\d{1,3}(?:,\d{3})*(?:\.\d+)?(?![\w]|\.\d|,\d{3})")
 SIMILAR = 0.9  # the masked sentences must match this closely (difflib ratio)
 
 
-def previous_page(site: Path, ref: str = "main") -> str:
+# The site commit whose page was 3.2.1's (the site's main until 4.0.0 was deployed, 2026-12-01). ERRATA lists what
+# changed on the page from 3.2.1 to 4.0.0, so it always compares against this page, not against whatever main holds.
+PAGE_3_2_1 = "14cbcce62b85dcf773f8ce3db20d46a0a9887f63"
+
+
+def previous_page(site: Path, ref: str = PAGE_3_2_1) -> str:
     out = subprocess.run(["git", "-C", str(site), "show", f"{ref}:content/analysis/when-the-network-goes-dark.md"],
                          capture_output=True, check=True)
     return out.stdout.decode("utf-8")
