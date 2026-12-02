@@ -2,7 +2,9 @@ name: CI
 
 # On every push, and on the 1st of each month: lint, the tests, the quickstart notebook, a full rebuild from
 # data/input, then the reproduction tests (build/ vs data/analysis/), on Linux and Windows. Nothing is downloaded
-# except the Python packages. Every action is pinned to a commit SHA (Dependabot proposes updates).
+# except the Python packages and, on Windows, poppler's pdftotext (a pinned release, checked by SHA-256), which step
+# 21 needs: Git for Windows puts xpdf's pdftotext first on the PATH, and it lays Delta's and Zeta's columns out
+# differently. Every action is pinned to a commit SHA (Dependabot proposes updates).
 on:
   push:
   pull_request:
@@ -35,6 +37,24 @@ jobs:
           cache-dependency-path: requirements.lock
       - name: Install the locked environment
         run: python -m pip install --require-hashes -r requirements.lock
+      - name: Poppler's pdftotext first on the PATH (Windows; the runner's Git ships xpdf's)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "poppler.zip"
+          Invoke-WebRequest "https://github.com/oschwartz10612/poppler-windows/releases/download/v26.09.0-0/Release-26.09.0-0.zip" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne "7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0") { throw "poppler archive SHA-256 $hash is not the pinned one" }
+          Expand-Archive $zip -DestinationPath (Join-Path $env:RUNNER_TEMP "poppler")
+          $exe = Get-ChildItem (Join-Path $env:RUNNER_TEMP "poppler") -Recurse -Filter pdftotext.exe | Select-Object -First 1
+          $exe.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "PDFTOTEXT=$($exe.FullName.Replace('\', '/'))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Which pdftotext step 21 will use
+        shell: bash
+        run: |
+          exe="${PDFTOTEXT:-pdftotext}"
+          echo "PDFTOTEXT=$exe"
+          if command -v "$exe" >/dev/null; then command -v "$exe"; "$exe" -v 2>&1; else echo "no pdftotext: step 21's PDF re-read is not built and its test skips"; fi
       - name: Lint (ruff.toml)
         run: python -m ruff check code examples run_all.py
       - name: Tests (build checks skip before the rebuild)

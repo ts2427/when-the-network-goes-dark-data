@@ -10,7 +10,9 @@ Writes, under config.DERIVED (data/derived/ here; build/derived/ in the data rep
                                it (sites out, damage, transport, power). Descriptive; no causal claim.
   delta_zeta_pdf_check.csv     every county row of DOC-367454A1 (Delta) and DOC-367895A1 (Zeta) read again from the
                                stored PDF with poppler's pdftotext -layout and compared field by field with the panel.
-                               Needs pdftotext (PDFTOTEXT names it); without it this one file is not written.
+                               Needs poppler's pdftotext (PDFTOTEXT names it); without any pdftotext this one file
+                               is not written, and with another pdftotext (Git for Windows ships xpdf's, which lays
+                               the columns out differently) the step stops rather than write a different file.
   cause_quality_flags.csv      storm, state, flag (anomalous / ok), reason.
   cause_shares_sensitivity.csv chapter 5's pooled all-storm cause shares, reproduced, then without Delta and Zeta.
 Definitions: docs/decisions.md, 2026-11-28 (Part B).
@@ -37,6 +39,34 @@ COUNT_COLUMNS = [f"{w}_{c}" for w in ("before", "after") for c in ("sites_out", 
 CHECK_DOCS = {"DOC-367454A1": "Delta", "DOC-367895A1": "Zeta"}
 CAUSES = ["out_damage", "out_transport", "out_power"]
 PDFTOTEXT = os.environ.get("PDFTOTEXT", "pdftotext")
+
+
+def pdftotext_version(exe: str = PDFTOTEXT) -> tuple[str, str] | None:
+    """(maker, version) of the pdftotext that would run, or None if there is none. maker is "poppler", "xpdf" or
+    "unknown". delta_zeta_pdf_check.csv was made with poppler's pdftotext 26.09.0; xpdf's (Git for Windows puts it
+    first on the PATH) misreads Delta's and Zeta's columns, so only poppler's may write it (CI fix, 2026-12-02)."""
+    path = shutil.which(exe)
+    if not path:
+        return None
+    r = subprocess.run([path, "-v"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    out = r.stdout + r.stderr
+    m = re.search(r"pdftotext version (\S+)", out)
+    maker = "poppler" if "poppler" in out.lower() else "xpdf" if "glyph & cog" in out.lower() else "unknown"
+    return maker, (m.group(1) if m else "of unknown version")
+
+
+def require_poppler(exe: str = PDFTOTEXT) -> bool:
+    """True if poppler's pdftotext is there; False if there is none; stops if another pdftotext would run."""
+    found = pdftotext_version(exe)
+    if found is None:
+        return False
+    maker, version = found
+    if maker != "poppler":
+        raise SystemExit(f"step 21 needs poppler's pdftotext; found {maker} {version} ({shutil.which(exe)}). "
+                         "Set PDFTOTEXT to poppler's pdftotext (docs/update_procedure.md).")
+    return True
+
+
 N = r"([\d,]+)"
 # state, county, served, out, percent, damage, transport, power, and (some tables) on backup power
 ROW = re.compile(rf"^\s*([A-Z]{{2}})\s+(.+?)\s+{N}\s+{N}\s+([\d.]+)%\s+{N}\s+{N}\s+{N}(?:\s+{N})?\s*$")
@@ -121,7 +151,8 @@ def main():
 
     co = carryover(panel)
     co.to_csv(OUT / "cause_carryover_check.csv", index=False, lineterminator="\n")
-    if shutil.which(PDFTOTEXT):
+    if require_poppler():
+        print(f"pdftotext: poppler {pdftotext_version()[1]} ({shutil.which(PDFTOTEXT)})")
         chk = pdf_check(panel)
         for c in [c for c in chk.columns if c.endswith(("_pdf", "_panel"))]:
             chk[c] = chk[c].round().astype("Int64")

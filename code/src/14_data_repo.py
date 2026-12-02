@@ -2682,9 +2682,13 @@ def test_derived_and_docs_tables_match_published(built_path, published):
 
 @built
 def test_pdf_recheck_matches_published_when_built():
+    # step 21's own check (CI fix, 2026-12-02): only poppler's pdftotext may make this file; xpdf's (first on the PATH
+    # with Git for Windows) misreads Delta's and Zeta's columns, so this fails with that reason, not a byte diff
+    step21 = importlib.import_module("21_cause_quality_check")
+    if not step21.require_poppler():
+        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read; none found")
     got = BUILD / "derived" / "delta_zeta_pdf_check.csv"
-    if not got.exists():
-        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read")
+    assert got.exists(), "poppler's pdftotext is present but step 21 did not write delta_zeta_pdf_check.csv"
     assert got.read_bytes() == (REPO / "data" / "derived" / "delta_zeta_pdf_check.csv").read_bytes()
 
 
@@ -2842,6 +2846,12 @@ ACTIONS = {"checkout": ("actions/checkout", "3d3c42e5aac5ba805825da76410c181273b
            "upload-artifact": ("actions/upload-artifact", "cf430e030ddbb5b0abf93d22962f4752f3646cd9", "v7.0.2")}
 
 
+# poppler for Windows 26.09.0 (github.com/oschwartz10612/poppler-windows, release v26.09.0-0), the pdftotext that made
+# delta_zeta_pdf_check.csv; the SHA-256 is the one GitHub gives for the release asset (checked 2026-12-02)
+POPPLER_WINDOWS = ("https://github.com/oschwartz10612/poppler-windows/releases/download/v26.09.0-0/Release-26.09.0-0.zip",
+                   "7a6f256a0ddf7536182246a5733331bf4677cbcc34f4663774947ad34556c8d0")
+
+
 def uses(name: str) -> str:
     repo, sha, tag = ACTIONS[name]
     return f"{repo}@{sha}  # {tag}"
@@ -2851,7 +2861,9 @@ CI_WORKFLOW = f"""name: CI
 
 # On every push, and on the 1st of each month: lint, the tests, the quickstart notebook, a full rebuild from
 # data/input, then the reproduction tests (build/ vs data/analysis/), on Linux and Windows. Nothing is downloaded
-# except the Python packages. Every action is pinned to a commit SHA (Dependabot proposes updates).
+# except the Python packages and, on Windows, poppler's pdftotext (a pinned release, checked by SHA-256), which step
+# 21 needs: Git for Windows puts xpdf's pdftotext first on the PATH, and it lays Delta's and Zeta's columns out
+# differently. Every action is pinned to a commit SHA (Dependabot proposes updates).
 on:
   push:
   pull_request:
@@ -2884,6 +2896,24 @@ jobs:
           cache-dependency-path: requirements.lock
       - name: Install the locked environment
         run: python -m pip install --require-hashes -r requirements.lock
+      - name: Poppler's pdftotext first on the PATH (Windows; the runner's Git ships xpdf's)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $zip = Join-Path $env:RUNNER_TEMP "poppler.zip"
+          Invoke-WebRequest "{POPPLER_WINDOWS[0]}" -OutFile $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne "{POPPLER_WINDOWS[1]}") {{ throw "poppler archive SHA-256 $hash is not the pinned one" }}
+          Expand-Archive $zip -DestinationPath (Join-Path $env:RUNNER_TEMP "poppler")
+          $exe = Get-ChildItem (Join-Path $env:RUNNER_TEMP "poppler") -Recurse -Filter pdftotext.exe | Select-Object -First 1
+          $exe.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          "PDFTOTEXT=$($exe.FullName.Replace('\\', '/'))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Which pdftotext step 21 will use
+        shell: bash
+        run: |
+          exe="${{PDFTOTEXT:-pdftotext}}"
+          echo "PDFTOTEXT=$exe"
+          if command -v "$exe" >/dev/null; then command -v "$exe"; "$exe" -v 2>&1; else echo "no pdftotext: step 21's PDF re-read is not built and its test skips"; fi
       - name: Lint (ruff.toml)
         run: python -m ruff check code examples run_all.py
       - name: Tests (build checks skip before the rebuild)
