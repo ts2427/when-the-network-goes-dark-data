@@ -79,3 +79,14 @@ def test_the_listed_pacific_storms_are_not_atlantic_storms():
         name, year = re.fullmatch(r"(?:Hurricane|Tropical Storm) (\w+) \((\d{4})\)", ev).groups()
         if int(year) <= 2025:
             assert (name.upper(), year) not in atlantic, ev
+
+
+def test_activation_reasons_match_the_inventory_for_the_pacific_basin():
+    """4.0.1 (Tim, 2026-12-01): docs/dirs_activations.csv gives every Pacific-basin activation the inventory's reason,
+    never "pending manual download" or a planned module."""
+    acts = {(r["event"], r["year"]): r for r in rows(DOCS / "dirs_activations.csv")}
+    for r in rows(DOCS / "storm_inventory.csv"):
+        if is_pacific(r):
+            a = acts[(r["event"], r["year"])]
+            assert a["reason"] == step23.PACIFIC_REASON, (r["event"], a["reason"])
+            assert "pending manual download" not in a["reason"] and "module" not in a["reason"]
