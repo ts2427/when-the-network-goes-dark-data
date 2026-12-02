@@ -175,7 +175,8 @@ def recovery_box(r: dict) -> str:
 def exposure_box(r: dict) -> str:
     return box(
         "This data shows much larger outages inside a storm's strongest winds than outside them; it shows the "
-        "association, not the mechanism. Published evidence: after Hurricane Michael the FCC found that \"aerial fiber "
+        "association, not the mechanism. Published evidence: after Hurricane Michael the FCC's report, citing one "
+        "provider's comments, says that \"aerial fiber "
         "was most susceptible to damage during the hurricane (e.g., wind damage, trees on wires)\" (FCC, 2019), and "
         "after Katrina the review panel found that \"the duration of power outages far outlasted most generator fuel "
         "reserves\" (FCC, 2007). Outside the strongest winds those failures are plausibly fewer, which would fit the "

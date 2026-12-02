@@ -281,8 +281,9 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
     # Finding 5 rates the median value: its checks are whether the median moves by 10% or less
     rate5 = "High" if all(f5_checks) else "Moderate"
 
-    def basis(f, storms_word, checks_word="checks"):
-        a = V.add(f"basis_{storms_word}_{f['storms_n']}_{f['storms_with']}", f["storms_with"], str(f["storms_with"]),
+    def basis(f, phrase):
+        """Plain words (Tim, 2026-12-01): what holds, in how many storms, then the checks."""
+        a = V.add(f"basis_{f['storms_n']}_{f['storms_with']}", f["storms_with"], str(f["storms_with"]),
                   "story.py: count over per-storm results (see confidence)", op="count")
         b = V.add(f"basis_n_{f['storms_n']}", f["storms_n"], str(f["storms_n"]),
                   "story.py: count over per-storm results (see confidence)", op="count")
@@ -290,7 +291,7 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
                   "story.py: count over sensitivity displays (see confidence)", op="count")
         d = V.add(f"basis_checks_n_{f['n_checks']}", f["n_checks"], str(f["n_checks"]),
                   "story.py: count over sensitivity displays (see confidence)", op="count")
-        return f"{a} of {b} {storms_word} · holds in {c} of {d} {checks_word}"
+        return f"{phrase} ({a} of {b}) · {c} of {d} checks"
 
     summary = (f"In {n_storms} Gulf and Southeast hurricanes from {y0} to {y1}, cell towers mostly stayed standing. "
                "They went quiet when they lost power or their link to the network. Outages were heaviest where the "
@@ -300,7 +301,7 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
     findings = [
         dict(n=1, short="Towers stand; they go quiet",
              headline="Most cell sites reported out had lost power or their network link, not their tower.",
-             confidence=rate1, basis=basis(f1, "storms with cause data"),
+             confidence=rate1, basis=basis(f1, "power or backhaul is most of the outages, by storm with cause data"),
              chart="causes",
              chart_title=f"Share of cell sites out by cause the provider reported, {n_cause} storms with cause data, "
                          f"{yc}–{y1}, % of site outages (site-reports pooled)",
@@ -309,21 +310,23 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
                    "(more causes than sites, shown apart and never netted)."),
              mechanism=("Most cell sites have batteries that \"can power the cell sites for four to eight hours\", and "
                         "the use of fixed generators \"varies by company and by site\" (FCC, 2025a); after Hurricane "
-                        "Michael, \"aerial fiber was most susceptible to damage during the hurricane\" (FCC, 2019)."),
+                        "Michael, the FCC's report, citing one provider's comments, says \"aerial fiber was most susceptible to damage "
+                        "during the hurricane\" (FCC, 2019)."),
              watch_out=(f"Causes are the providers' own codes; without Delta and Zeta, damage falls from {dm} to "
                         f"{dm_nodz}."),
              details="finding-1-details"),
         dict(n=2, short="The strongest winds do the damage",
              headline=("Inside a storm's hurricane-force winds, about a third of sites were out at peak; outside its "
                        f"storm-force winds, under {under}%."),
-             confidence=rate2, basis=basis(f2, "fits with one storm left out", "checks"),
+             confidence=rate2, basis=basis(f2, "holds with any one storm left out"),
              chart="zones",
              chart_title=(f"Peak share of cell sites out by wind zone, {n_storms} storms, {y0}–{y1}, % of sites "
                           "served, with 95% intervals"),
              lead=(f"At their peak report, {z64} of sites served were out inside the 64-knot radius ({z64lo} to "
                    f"{z64hi}), {z50} between 50 and 64 knots, {z34} between 34 and 50 knots, and {zout} outside the "
                    f"34-knot radius ({zoutlo} to {zouthi})."),
-             mechanism=("After Hurricane Michael the FCC found that \"aerial fiber was most susceptible to damage "
+             mechanism=("After Hurricane Michael the FCC's report, citing one provider's comments, says \"aerial fiber "
+                        "was most susceptible to damage "
                         "during the hurricane (e.g., wind damage, trees on wires)\" (FCC, 2019); after Katrina, \"the "
                         "duration of power outages far outlasted most generator fuel reserves\" (FCC, 2007). Wind is "
                         "not the only hazard: Helene \"drove more than 400 miles inland\" (Andrews, 2026)."),
@@ -333,7 +336,7 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
         dict(n=3, short="A fast start and a long tail",
              headline=(f"Half of outages cleared in a median of {t50} days; the reports often ended before nine in ten "
                        "were back."),
-             confidence=rate3, basis=basis(f3, "storms reached half"),
+             confidence=rate3, basis=basis(f3, "half back within the reports, by storm"),
              chart="recovery",
              chart_title=(f"Share of peak cell sites out that were back, by day since each storm's peak, {t50n} "
                           f"storms, {y0}–{y1}, %"),
@@ -350,7 +353,7 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
         dict(n=4, short="Power and cell outages move together",
              headline=("Cell outages rose and fell with power outages; where the order could be told, cell outages "
                        "cleared first more often."),
-             confidence=rate4, basis=basis(f4, "storms with a determined order"),
+             confidence=rate4, basis=basis(f4, "cell outages cleared first at least as often, by storm"),
              chart="timing",
              chart_title=(f"Which fell below 5% first, cell outages or power outages, {n_sc} storm-counties in "
                           f"{n_ts} storms, {y0}–{y1}, storm-counties"),
@@ -358,7 +361,8 @@ def build(r: dict, data_version: str, published: str, updated: str) -> dict:
                    f"customers first in {pf}; both fell in the same report in {same}, and the order could not be "
                    f"determined in {und}. The two are measured on different scales (sites, electricity meters), so "
                    "this is not the order in which people got service back."),
-             mechanism=("Providers deploy generators, which are \"easier to pre-deploy and activate\" (FCC, 2019), and "
+             mechanism=("Generators are \"easier to pre-deploy and activate\", the FCC's report says, citing one "
+                        "provider's filing (FCC, 2019); providers also deploy "
                         "cells on wheels. No published evidence was found that utilities systematically put cell sites "
                         "at the front of the restoration queue."),
              watch_out=(f"If all {und} undetermined storm-counties were power-first, power-first would lead, {worst} "
