@@ -2684,9 +2684,14 @@ def test_derived_and_docs_tables_match_published(built_path, published):
 def test_pdf_recheck_matches_published_when_built():
     # step 21's own check (CI fix, 2026-12-02): only poppler's pdftotext may make this file; xpdf's (first on the PATH
     # with Git for Windows) misreads Delta's and Zeta's columns, so this fails with that reason, not a byte diff
+    # CI sets PDFTOTEXT_REQUIRED=1 (Ubuntu fix, 2026-12-02): there a missing pdftotext fails, so the re-read can never
+    # pass by being skipped; local runs without one still skip, with the message
     step21 = importlib.import_module("21_cause_quality_check")
     if not step21.require_poppler():
-        pytest.skip("needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read; none found")
+        msg = "needs poppler's pdftotext (set PDFTOTEXT) for step 21's PDF re-read; none found"
+        if os.environ.get("PDFTOTEXT_REQUIRED") == "1":
+            pytest.fail(f"PDFTOTEXT_REQUIRED=1 (CI): {msg}")
+        pytest.skip(msg)
     got = BUILD / "derived" / "delta_zeta_pdf_check.csv"
     assert got.exists(), "poppler's pdftotext is present but step 21 did not write delta_zeta_pdf_check.csv"
     assert got.read_bytes() == (REPO / "data" / "derived" / "delta_zeta_pdf_check.csv").read_bytes()
@@ -2861,9 +2866,11 @@ CI_WORKFLOW = f"""name: CI
 
 # On every push, and on the 1st of each month: lint, the tests, the quickstart notebook, a full rebuild from
 # data/input, then the reproduction tests (build/ vs data/analysis/), on Linux and Windows. Nothing is downloaded
-# except the Python packages and, on Windows, poppler's pdftotext (a pinned release, checked by SHA-256), which step
-# 21 needs: Git for Windows puts xpdf's pdftotext first on the PATH, and it lays Delta's and Zeta's columns out
-# differently. Every action is pinned to a commit SHA (Dependabot proposes updates).
+# except the Python packages and poppler's pdftotext, which step 21 needs: on Windows a pinned release, checked by
+# SHA-256 (Git for Windows puts xpdf's pdftotext first on the PATH, and it lays Delta's and Zeta's columns out
+# differently); on Ubuntu the runner's poppler-utils package from apt (its version is logged). PDFTOTEXT_REQUIRED
+# makes the reproduction test fail, not skip, if there is no pdftotext. Every action is pinned to a commit SHA
+# (Dependabot proposes updates).
 on:
   push:
   pull_request:
@@ -2887,6 +2894,7 @@ jobs:
       PYTHONHASHSEED: "0"
       PYTHONIOENCODING: utf-8
       MPLBACKEND: Agg
+      PDFTOTEXT_REQUIRED: "1"
     steps:
       - uses: {uses("checkout")}
       - uses: {uses("setup-python")}
@@ -2908,12 +2916,17 @@ jobs:
           $exe = Get-ChildItem (Join-Path $env:RUNNER_TEMP "poppler") -Recurse -Filter pdftotext.exe | Select-Object -First 1
           $exe.DirectoryName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           "PDFTOTEXT=$($exe.FullName.Replace('\\', '/'))" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Poppler's pdftotext (Ubuntu; poppler-utils from apt)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends poppler-utils
       - name: Which pdftotext step 21 will use
         shell: bash
         run: |
           exe="${{PDFTOTEXT:-pdftotext}}"
           echo "PDFTOTEXT=$exe"
-          if command -v "$exe" >/dev/null; then command -v "$exe"; "$exe" -v 2>&1; else echo "no pdftotext: step 21's PDF re-read is not built and its test skips"; fi
+          if command -v "$exe" >/dev/null; then command -v "$exe"; "$exe" -v 2>&1; else echo "no pdftotext: step 21's PDF re-read is not built and its test fails (PDFTOTEXT_REQUIRED=1)"; fi
       - name: Lint (ruff.toml)
         run: python -m ruff check code examples run_all.py
       - name: Tests (build checks skip before the rebuild)
@@ -2937,6 +2950,24 @@ jobs:
               for bad in list(case.findall("failure")) + list(case.findall("error")):
                   msg = (bad.get("message") or bad.text or "")[:1800].replace("%", "%25").replace("\\r", "").replace("\\n", "%0A")
                   print(f"::error title={{case.get('name')}}::{{msg}}")
+      - name: Step 21's PDF re-read as tested (an annotation, readable without signing in)
+        if: always()
+        shell: python
+        run: |
+          import os
+          import shutil
+          import subprocess
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          exe = shutil.which(os.environ.get("PDFTOTEXT", "pdftotext"))
+          r = subprocess.run([exe, "-v"], capture_output=True, text=True) if exe else None
+          v = ((r.stdout + r.stderr).strip().splitlines() or ["?"])[0] if r else "none"
+          p, outcome = Path("build/pytest.xml"), "not run"
+          for case in (ET.parse(p).getroot().iter("testcase") if p.exists() else []):
+              if case.get("name") == "test_pdf_recheck_matches_published_when_built":
+                  bad = case.find("skipped") is not None, case.find("failure") is not None or case.find("error") is not None
+                  outcome = "skipped" if bad[0] else "failed" if bad[1] else "passed"
+          print(f"::notice title=PDF re-read ({{os.environ['RUNNER_OS']}})::test {{outcome}}; pdftotext: {{v}}")
       - name: Keep the rebuilt results for comparison
         if: always()
         uses: {uses("upload-artifact")}

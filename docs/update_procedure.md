@@ -89,7 +89,10 @@ The fix is an environment for the site with its `requirements.txt` and pytest in
 columns, so `delta_zeta_pdf_check.csv` comes out different and its reproduction test fails. Set `PDFTOTEXT` to
 poppler's `pdftotext.exe` before `run_all.py`. Since 2026-12-02 step 21 checks `pdftotext -v` first and stops ("step
 21 needs poppler's pdftotext; found xpdf 4.00") instead of writing a different file, and the CI's Windows job installs
-poppler for Windows 26.09.0 (pinned by SHA-256) and logs `pdftotext -v` on both systems.
+poppler for Windows 26.09.0 (pinned by SHA-256) and logs `pdftotext -v` on both systems. Also since 2026-12-02 the
+Ubuntu job installs `poppler-utils` with apt (before, it had no `pdftotext`, so this test was skipped there), and CI
+sets `PDFTOTEXT_REQUIRED=1`, which makes the reproduction test fail rather than skip when there is no `pdftotext`. A
+local run without one still skips, with the message.
 
 ## 6. Release steps
 
