@@ -34,7 +34,7 @@ from config import (BDC_COUNTS, BDC_COUNTS_META, DOWNLOADS_LOG, EAGLEI_EXTRACT, 
                     RAW, REGIMES, ROOT)
 
 VERSION = "4.0.1"
-RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_4_0_1  # one date: step 11 (Tim to confirm)
+RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_4_0_1  # one date: step 11 (Tim, 2026-12-02)
 RELEASE_DATE_4_0_0 = importlib.import_module("11_build_page").RELEASE_DATE_4_0_0  # the [4.0.0] entry keeps its date
 CREATED = f"{RELEASE_DATE}T12:00:00-06:00"  # datapackage.json created: ISO 8601 date-time (v2.2.0)
 # Set to True only after CI has passed on both ubuntu-latest and windows-latest (README then says so).
@@ -1456,9 +1456,11 @@ This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, st
 
 {unreleased}## [{VERSION}] - {RELEASE_DATE}
 
-Presentation only: the report page is restructured into three pages (story, explore, methods). No data value changes.
-Every file under `data/` and every `results.json` value is the same as in 4.0.0 (the version guard and the reproduction
-tests compare them).
+Presentation only: the report page is restructured into three pages (story, explore, methods), with confidence ratings,
+research questions and per-finding share pages; coverage text and dirs_activations.csv corrected for the six
+Pacific-basin events; two citation attributions clarified (the FCC Michael report's statements rest on single provider
+filings). No data value changes. Every `results.json` value and every file under `data/` is the same as in 4.0.0, apart
+from two rows of the citations log (the version guard and the reproduction tests compare them).
 
 ### Changed (no value changes)
 - The page builder (`code/src/11_build_page.py`) also writes the story page's text and every value it states, each with
@@ -1468,6 +1470,9 @@ tests compare them).
   other hazards, and repeats Mawar's note that its public reports stopped at the Guam governor's request.
 - `docs/dirs_activations.csv`: the reason for Lane (2018), Hilary (2023) and Lowell (2026) matches
   `docs/storm_inventory.csv` (Pacific basin, outside the study region), not "pending manual download".
+- `data/raw/why_citations_2026-11-28.csv`, claims A09 and A20: two quotations from the FCC's Hurricane Michael report
+  (paragraphs 30 and 31) are attributed to the report citing one provider's filing (footnotes 58 and 61), not to the
+  FCC's own finding. Their quotations, sources and status do not change.
 
 ## [4.0.0] - {RELEASE_DATE_4_0_0}
 

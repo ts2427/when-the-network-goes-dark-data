@@ -48,8 +48,8 @@ DATE = "2026-11-22"
 # hurricane_version_doi), whose build adds it to the page (VERSION_DOI_TOKEN). Releasing never needs a commit to the
 # data repository after the tag (docs/update_procedure.md).
 RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28); the page's "Published" date
-# 4.0.1 (presentation only): a placeholder until the release day, when step 0 of docs/update_procedure.md resets it
-RELEASE_DATE_4_0_1 = "2026-12-01"
+# 4.0.1 (presentation only): the release day (Tim, 2026-12-02); it drives "Last updated" only, never "Published"
+RELEASE_DATE_4_0_1 = "2026-12-02"
 UPDATED = RELEASE_DATE_4_0_1  # the page's "Last updated" date
 VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
