@@ -159,7 +159,8 @@ def main():
         chk.to_csv(OUT / "delta_zeta_pdf_check.csv", index=False, lineterminator="\n")
     else:
         chk = None
-        print(f"{PDFTOTEXT} not found: delta_zeta_pdf_check.csv not written (its reproduction test skips)")
+        print(f"{PDFTOTEXT} not found: delta_zeta_pdf_check.csv not written (its reproduction test "
+              "skips, or fails where PDFTOTEXT_REQUIRED=1, as in CI)")
 
     # sensitivity: reproduce the headline, then drop Delta and Zeta
     head = {k: c5["headlines"]["pooled_all_storms"][k]["value"] for k in ("power", "transport", "damage")}
