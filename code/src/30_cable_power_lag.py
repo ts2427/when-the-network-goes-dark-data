@@ -117,7 +117,7 @@ def build() -> dict:
 
 def main() -> int:
     res = build()
-    step10.write_chapter(OUTPUT / "results.json", KEY, res)
+    step10.write_chapter(OUTPUT / "results.json", KEY, res, shared=step10.shared_only_storms())
     s = res["lag_t50_days"]
     print(f"{KEY}: {res['n_series']} series, {res['n_series_lag_uncensored']} with an uncensored lag; median lag "
           f"{s['median']} days (min {s['min']}, max {s['max']}); {len(res['not_eligible'])} not eligible")

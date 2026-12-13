@@ -804,20 +804,21 @@ def main():
     storms = pd.read_parquet(PROCESSED / "storms.parquet")
     results = json.loads(RESULTS.read_text(encoding="utf-8"))
     items = sys.argv[1:] or ["v2_1", "v2_2", "v2_3"]
+    shared = step10.shared_only_storms()  # once per run; write_chapter reads no build file
     if "v2_1" in items:
-        step10.write_chapter(RESULTS, "v2_1_public_record_misses", v2_1(panel, storms, results))
+        step10.write_chapter(RESULTS, "v2_1_public_record_misses", v2_1(panel, storms, results), shared=shared)
     if "v2_2" in items:
-        step10.write_chapter(RESULTS, "v2_2_backup_power", v2_2(panel, storms))
+        step10.write_chapter(RESULTS, "v2_2_backup_power", v2_2(panel, storms), shared=shared)
     if "v2_3" in items:
-        step10.write_chapter(RESULTS, "v2_3_power_cell_timing", v2_3(panel))
+        step10.write_chapter(RESULTS, "v2_3_power_cell_timing", v2_3(panel), shared=shared)
     if "v2_5_groups" in items:  # counts only; must run (and be logged) before "v2_5"
-        step10.write_chapter(RESULTS, "v2_5_groups", v2_5_groups(panel))
+        step10.write_chapter(RESULTS, "v2_5_groups", v2_5_groups(panel), shared=shared)
     if "v2_5" in items:
         step10.write_chapter(RESULTS, "v2_5_network_redundancy",
-                             v2_5(panel, json.loads(RESULTS.read_text(encoding="utf-8"))))
+                             v2_5(panel, json.loads(RESULTS.read_text(encoding="utf-8"))), shared=shared)
     if "report_card" in items:  # V2.1-1: from the validation outputs and results.json only
         step10.write_chapter(RESULTS, "v2_1_1_report_card",
-                             report_card(json.loads(RESULTS.read_text(encoding="utf-8"))))
+                             report_card(json.loads(RESULTS.read_text(encoding="utf-8"))), shared=shared)
     print("written:", ", ".join(items))
 
 

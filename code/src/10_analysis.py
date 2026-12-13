@@ -138,9 +138,13 @@ def mark_shared(obj, keys: set, names: set, inside: bool = False):
     return obj
 
 
-def write_chapter(path, key: str, content: dict) -> None:
+def write_chapter(path, key: str, content: dict, shared: tuple | None = None) -> None:
+    """Write one results.json key. Reads no build file (5.0.0 CI fix): the pipeline passes shared, the storms whose
+    figures all come from shared reports (shared_only_storms(), computed once per run), and only then are their
+    figures marked report_shared_by_storms."""
     results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    content = mark_shared(content, *shared_only_storms())
+    if shared is not None:
+        content = mark_shared(content, *shared)
     results[key] = round_floats(content)
     results = nulls_for_nonfinite(results)
     # LF on every platform (until 3.2.1 Windows builds wrote CRLF, so the file's hash depended on the platform)
@@ -1903,24 +1907,26 @@ def main():
     storms = pd.read_parquet(PROCESSED / "storms.parquet")
     manifest = pd.read_csv(MANIFEST)
     chapters = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    shared = shared_only_storms()  # once per run; passed to every write (write_chapter reads no build file)
     if "1" in chapters:
-        write_chapter(RESULTS, "chapter_1", chapter_1(panel, storms, manifest))
+        write_chapter(RESULTS, "chapter_1", chapter_1(panel, storms, manifest), shared=shared)
     if "2" in chapters:
-        write_chapter(RESULTS, "chapter_2", chapter_2(panel, storms))
+        write_chapter(RESULTS, "chapter_2", chapter_2(panel, storms), shared=shared)
     if "3" in chapters:
-        write_chapter(RESULTS, "chapter_3", chapter_3(tp, storms, manifest))
+        write_chapter(RESULTS, "chapter_3", chapter_3(tp, storms, manifest), shared=shared)
     if "4" in chapters:
-        write_chapter(RESULTS, "chapter_4", chapter_4(tp, storms))
+        write_chapter(RESULTS, "chapter_4", chapter_4(tp, storms), shared=shared)
     if "5" in chapters:
-        write_chapter(RESULTS, "chapter_5", chapter_5(panel, storms))
+        write_chapter(RESULTS, "chapter_5", chapter_5(panel, storms), shared=shared)
     if "6" in chapters:
-        write_chapter(RESULTS, "chapter_6", chapter_6(panel, storms))
+        write_chapter(RESULTS, "chapter_6", chapter_6(panel, storms), shared=shared)
     if "7" in chapters:
-        write_chapter(RESULTS, "chapter_7", chapter_7(panel, storms))
+        write_chapter(RESULTS, "chapter_7", chapter_7(panel, storms), shared=shared)
     if "8" in chapters:
-        write_chapter(RESULTS, "chapter_8", chapter_8(tp, storms))
+        write_chapter(RESULTS, "chapter_8", chapter_8(tp, storms), shared=shared)
     if "9" in chapters:  # built from chapters 3 and 4 in results.json
-        write_chapter(RESULTS, "chapter_9", chapter_9(tp, storms, json.loads(RESULTS.read_text(encoding="utf-8"))))
+        write_chapter(RESULTS, "chapter_9", chapter_9(tp, storms, json.loads(RESULTS.read_text(encoding="utf-8"))),
+                      shared=shared)
     print(f"chapters {', '.join(chapters)} written to {RESULTS.name}")
 
 

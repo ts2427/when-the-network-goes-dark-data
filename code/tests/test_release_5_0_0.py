@@ -272,3 +272,14 @@ def test_lag_namespace_is_exploratory_and_complete():
     for s in r["series"]:
         assert s["reports"] >= 3 and len(s["points"]) == s["reports"]
         assert len({p["doc_id"] for p in s["points"]}) == s["reports"]
+
+
+# ---- write_chapter reads no build file (5.0.0 CI fix: CI runs these tests before any build exists)
+def test_write_chapter_needs_no_build_folder(tmp_path, monkeypatch):
+    step10 = importlib.import_module("10_analysis")
+    monkeypatch.setattr(step10, "PROCESSED", tmp_path / "no_build" / "processed")  # nothing there
+    path = tmp_path / "results.json"
+    step10.write_chapter(path, "k", {"storm": "Nicholas", "x": {"value": 1.0}})
+    assert json.loads(path.read_text(encoding="utf-8")) == {"k": {"storm": "Nicholas", "x": {"value": 1.0}}}
+    step10.write_chapter(path, "k", {"storm": "Nicholas", "x": {"value": 1.0}}, shared=(set(), {"Nicholas"}))
+    assert json.loads(path.read_text(encoding="utf-8"))["k"]["x"] == {"value": 1.0, "report_shared_by_storms": True}
