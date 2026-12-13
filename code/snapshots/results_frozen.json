@@ -35194,6 +35194,25 @@
         "reports_without_county_rows": [],
         "reason": "fewer than 3 reports"
       }
-    ]
+    ],
+    "sensitivity_zero_cable_series_excluded": {
+      "label": "Sensitivity: excluding series whose cable figure is zero in every report",
+      "excluded": [
+        "Florence (Virginia)"
+      ],
+      "n_series": 25,
+      "lag_t50_days": {
+        "n": 21,
+        "median": 0.979,
+        "min": -1.0,
+        "max": 2.0
+      },
+      "fixed_footprint_lag_t50_days": {
+        "n": 20,
+        "median": 0.4895,
+        "min": -4.0,
+        "max": 3.0
+      }
+    }
   }
 }
