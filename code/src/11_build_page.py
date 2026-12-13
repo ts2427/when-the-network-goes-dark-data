@@ -24,7 +24,7 @@ import pandas as pd
 
 import why_layer as why_text
 
-from config import DOCS, DOWNLOADS_LOG, OPENFEMA_DISCLAIMER, OUTPUT, PROCESSED, RAW, ROOT
+from config import DOCS, DOWNLOADS_LOG, MODULES, OPENFEMA_DISCLAIMER, OUTPUT, PROCESSED, RAW, ROOT
 
 SITE = ROOT.parent
 SNAPSHOT = SITE / "demos" / "hurricane_resilience"
@@ -50,7 +50,10 @@ DATE = "2026-11-22"
 RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28); the page's "Published" date
 # 4.0.1 (presentation only): the release day (Tim, 2026-12-02); it drives "Last updated" only, never "Published"
 RELEASE_DATE_4_0_1 = "2026-12-02"
-UPDATED = RELEASE_DATE_4_0_1  # the page's "Last updated" date
+# 5.0.0 (major: the cable-table corrections and the peak cable figure, with the wireline/PSAP module and the queued
+# fixes): the release day, set 2026-12-13 (Tim's decision); it drives "Last updated" only, never "Published"
+RELEASE_DATE_5_0_0 = "2026-12-13"
+UPDATED = RELEASE_DATE_5_0_0  # the page's "Last updated" date
 VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
 WORK_YAML = SITE / "content" / "work.yaml"
@@ -59,7 +62,7 @@ WORK_URL = f"/analysis/{SLUG}/"
 # archiving tag v2.0.0 = commit f587207; v2.1.0 is record 24480432, tag v2.1.0 = commit 0311a8b (2026-11-23);
 # v3.0.0 is record 24514963, tag v3.0.0 = commit 7d54a2b (2026-11-24); concept record 24477809 resolves to the latest.
 DATA_REPO = "https://github.com/ts2427/when-the-network-goes-dark-data"
-DATA_VERSION = "4.0.1"
+DATA_VERSION = "5.0.0"
 CONTEXT_VERSION = "3.2.0"  # the version that added the context tables (CHANGELOG [3.2.0])
 REPO_URL = f"{DATA_REPO}/tree/v{DATA_VERSION}"  # the files that produced the numbers on this page
 CONCEPT_DOI = "10.5281/zenodo.24477809"  # every version; resolves to the latest
@@ -103,7 +106,9 @@ def n0(x):
 PERIOD_LABELS = {"P0": "neither rule (DIRS activated before May 1, 2024)",
                  "P1": "MDRI in force, DIRS voluntary (May 1, 2024 to February 19, 2025)",
                  "P2": "MDRI and mandatory DIRS (February 20, 2025 to June 29, 2026)",
-                 "P3": "MDRI and mandatory DIRS as modified by FCC 26-34 (from June 30, 2026)"}
+                 "P3": "MDRI and mandatory DIRS, with FCC 26-34's exemption for providers without their own facilities and "
+                       "the end of the final report in force from June 30, 2026; its revised reporting list is delayed "
+                       "indefinitely"}
 READABLE = [("t90_best", "time to 90% (leaving counties restored)"), ("t90", "time to 90% (leaving counties still out)"),
             ("t50", "time to 50%"), ("days_peak_to_last", "days from peak to last report"),
             ("still_out_share_at_last", "share still out at the last report"), ("max_wind_kt", "strongest wind"),
@@ -253,7 +258,33 @@ def figure_rows(r: dict) -> dict:
             "hurricane-power-overlay.csv": overlay, "hurricane-calibration.csv": calib,
             "hurricane-isaias-map.csv": isaias_map_rows(c2),
             "hurricane-causes.csv": causes, "hurricane-power-lags.csv": lags, "hurricane-wind-zone.csv": zone,
-            "hurricane-distance.csv": dist, "hurricane-svi-wait.csv": wait}
+            "hurricane-distance.csv": dist, "hurricane-svi-wait.csv": wait,
+            "hurricane-cable-power.csv": cable_power_rows(r)}
+
+
+def series_label(s: dict, all_series: list) -> str:
+    """A panel label: the storm, with the state where the series is one state's, and the wording regime where the
+    storm has series in two regimes (Ian)."""
+    label = s["storm"] + ("" if s["geography"] == "disaster area" else f" ({s['geography']})")
+    same = [x for x in all_series if x["storm"] == s["storm"] and x["geography"] == s["geography"]]
+    return label + (f", {s['cable_wording']}" if len(same) > 1 else "")
+
+
+def cable_power_rows(r: dict) -> list:
+    """5.0.0, Explore (Exploratory, pre-registered 2026-12-13): each lag series' cable/wireline subscribers out and
+    EAGLE-I customers out over the same reports and counties, each as a percent of its own peak. No percent out for
+    cable: the reports print no denominator."""
+    out, s_all = [], r["v5_0_cable_power_lag"]["series"]
+    for s in s_all:
+        label = series_label(s, s_all)
+        for name, key in (("cable", "cable_wireline"), ("power", "power")):
+            peak = s[key]["peak"]
+            for pt in s["points"]:
+                out.append({"series_id": label, "storm": s["storm"], "geography": s["geography"],
+                            "day": round(pt["day"], 2), "series": name,
+                            "pct_of_peak": round(100 * pt[key] / peak, 1) if peak else 0.0,
+                            "report_date": pt["report_date"]})
+    return out
 
 
 def outlined_cell_text(r: dict, short: bool = False) -> str:
@@ -557,6 +588,24 @@ def figures_front_matter(verified: dict, r: dict) -> list:
             "perfectly calibrated.", "FCC DIRS; NHC; model in the methods.",
             x_label="Mean predicted peak % out", y_label="Observed peak % out",
             description="Ten dots near the diagonal at both ends, with the middle deciles scattered on either side."),
+        fig("fig-cable-power", "multiples", "hurricane-cable-power.csv", "day", "pct_of_peak",
+            "Exploratory: cable and wireline outages and power outages, each against its own peak",
+            "Exploratory. Cable and wireline subscribers out of service (as the FCC's reports print them, for the whole "
+            "reporting area or one state) and EAGLE-I customers (meters) without power over the same reports' counties, "
+            "each as a percent of its own peak, by days since the series' first report. Neither is a share of "
+            "subscribers or customers: the reports print no denominator for cable and wireline. One panel per storm and "
+            "geography, never adding areas together and never joining reports whose definition of the figure "
+            "differs (Ian's two panels). Storms through 2025 only (EAGLE-I has no 2026 release). Cable and wireline "
+            "filing was voluntary before February 20, 2025.",
+            "FCC DIRS Communications Status Reports (Cable Systems and Wireline section); ORNL/DOE EAGLE-I. Analysis "
+            "pre-registered 2026-12-13 (results.json v5_0_cable_power_lag).",
+            panel="series_id", series="series", series_order=["cable", "power"],
+            series_labels={"cable": "cable and wireline subscribers out, % of its peak",
+                           "power": "customers without power, % of its peak"},
+            y_max=100, x_label="Days since the series' first report",
+            table_columns=["series_id", "day", "series", "pct_of_peak", "report_date"],
+            description="Small panels, one per storm and geography, each with a line for cable and wireline "
+                        "subscribers out and one for customers without power, both falling from their own peaks."),
         fig("fig-svi", "interval", "hurricane-svi-wait.csv", "svi_quartile", "median_days",
             "Days until a county stayed below 5% of sites out, by SVI quartile",
             "Kaplan-Meier median days since the storm's 34-knot winds arrived, with 95% county-bootstrap intervals. Quartiles of the at-risk "
@@ -849,10 +898,13 @@ def related_work_items() -> list:
     n = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))["chapter_1"]["headlines"]["n_storms"]["value"]
     return [(c, d.replace("{n_storms}", str(n))) for c, d in RELATED_WORK_ITEMS]
 # README and datasheet only, not a page headline (Tim's wording, 2026-11-25)
-NOVELTY = ("To our knowledge, this is the first openly licensed, versioned, DOI-archived county-by-report panel of FCC "
-           "DIRS cell-site outages spanning multiple hurricanes and states, validated against the reports' printed "
-           "totals. The other DIRS-derived compilations we found cover a single storm (Helene) or a single state "
-           "(Florida); for a ten-hurricane county-level study (Du, 2024) we found no public data release.")
+# 5.0.0 (A6 of Tim's finishing prompt, 2026-12-13): what was searched and found, with no claim to be first
+NOVELTY = ("What we looked for and found: other public releases of data derived from FCC DIRS reports (the related work "
+           "below, `docs/literature.md`, and the search log in `docs/gap_audit_2026-11-28.md`). The DIRS-derived "
+           "compilations we found cover a single storm (Helene) or a single state (Florida); for a ten-hurricane "
+           "county-level study (Du, 2024) we found no public data release; and the Olukola et al. (2026) preprint "
+           "says its data are released, but its arXiv record links none. None of these is an openly licensed, "
+           "versioned, DOI-archived county-by-report panel spanning several hurricanes and states.")
 # The page does not mention AI (Tim, 2026-11-28); the data repository's AI_ASSISTANCE.md does.
 CODE_LINE = "Every number on this page is generated by the code in the data repository from public data."
 
@@ -1430,7 +1482,8 @@ def chapter_blocks(r: dict) -> dict:
         prow.append((s["storm"], s["rule_period"], s["peak_report_date"], f1(s["peak_days_since_landfall"]["value"]),
                      f"{n0(s['peak_sites_out']['value'])} ({n0(s['peak_sites_out']['ci_low'])} to {n0(s['peak_sites_out']['ci_high'])})",
                      f"{f1(s['peak_pct_out']['value'])}", n0(s["sites_served_at_peak"]["value"]),
-                     n0(c["value"]) if c["value"] is not None else "not printed"))
+                     (n0(c["value"]) + (SUM_MARK if s["cable_peak_basis"] == "sum of printed states" else ""))
+                     if c["value"] is not None else "not printed"))
     add(table(["Storm", "Period", "Peak report", "Days since 34-kt winds arrived", "Sites out (95% county-resampling range)", "% out", "Sites served",
                "Cable and wireline subscribers out (report area)"], prow))
     add(f"\n{origin_sentence(r)}")
@@ -1445,7 +1498,10 @@ def chapter_blocks(r: dict) -> dict:
                  f"{f1(mich['without_jefferson_fl']['peak_pct_out']['value'])}%.")
     add("\n**What it means.** Peaks are shares of each storm's own reporting area, which ranges from a few counties to "
         "hundreds, so a small share can hide a large count and the reverse. " + " ".join(notes) +
-        " Cable and wireline subscribers out are printed for the whole report area, with no county detail.\n")
+        " Cable and wireline subscribers out are printed for the whole report area or by state, never by county. "
+        + (f"{SUM_MARK} The peak report prints the figure by state only; the table gives the sum of the state figures "
+           "it prints. " if any(s["cable_peak_basis"] == "sum of printed states" for s in c3["storms"]) else "")
+        + "Each storm's largest printed figure is on the Explore page.\n")
 
     # 4
     L = S[4] = []
@@ -2099,7 +2155,7 @@ def more_external_checks() -> str:
             f"extracted Helene from the same reports independently: their peak ({int(peak.theirs):,} sites out, "
             f"28 September 2024) and the sites in the reporting area ({int(served.theirs.split()[0]):,}, "
             f"{served.theirs.split()[1].strip('()')} out) match ours exactly. " + extra_checks_sentence() + " Every "
-            f"figure: [`docs/external_validation.md`]({DATA_REPO}/blob/v{CONTEXT_VERSION}/docs/external_validation.md)."
+            f"figure: [`docs/external_validation.md`]({DATA_REPO}/blob/v{DATA_VERSION}/docs/external_validation.md)."
             "\n\n" + (table(["#", "Michael report figure", "Report", "Michael report", "Ours", "Explanation"], rows)
                        + "\n" if rows else ""))
 
@@ -2256,13 +2312,15 @@ def page_body(r: dict, mdata: dict, lookup: dict, methods: str) -> str:
                 L.append(external_check_paragraph())
     L += takeaways_section(r)
     L.append(lookup_section(lookup))
+    L.append(wireline_section())
     cut = methods.index("### Audit trail")
     c5 = r["chapter_5"]
     first = min(c5["storms"], key=lambda s: s["storm_key"][4:8] + s["storm_key"])
     L.append(methods[:cut].rstrip("\n") + "\n\n" + why_text.cause_field_limitations(
         r, first["storm"], int(first["storm_key"][4:8]), c5["fcc_multiple_causes_note_text"]) + "\n" + why_text.GAP_AUDIT
         + "\n")
-    reader = renumber("\n".join(L) + "\n" + MARK + "\n" + tail_sections())  # the dated logs keep their numbers
+    body = mark_shared_rows("\n".join(L), shared_storms(r))
+    reader = renumber(body + "\n" + MARK + "\n" + tail_sections())  # the dated logs keep their numbers
     head, tail = reader.split(MARK)
     i = head.index("## Methods {#methods-data-and-licenses}")  # collapsed after renumbering (it reads the bold leads)
     head = head[:i] + collapse_methods(head[i:])
@@ -2271,11 +2329,43 @@ def page_body(r: dict, mdata: dict, lookup: dict, methods: str) -> str:
 
 MARK = "<!-- audit trail -->"
 
+# 5.0.0 (Tim's decision, 2026-12-13): a storm whose figures all come from reports it shares with another storm
+# (Nicholas, in the FCC's combined Ida and Nicholas reports) is marked in every table row, with this note under the
+# table; separate from the dagger of a sum of state figures
+SHARED_MARK = "\u2021"
+SHARED_NOTE = (f"{SHARED_MARK} From FCC reports shared by Ida and Nicholas. Counties named only in Nicholas's notice are "
+               "counted for Nicholas; counties named for both stay with Ida; no figure is split.")
+
+
+def shared_storms(r: dict) -> set:
+    """Storms whose peak figures carry report_shared_by_storms (results.json chapter_3; Nicholas)."""
+    return {s["storm"] for s in r["chapter_3"]["storms"] if s["peak_sites_out"].get("report_shared_by_storms")}
+
+
+def mark_shared_rows(text: str, storms: set) -> str:
+    """Every markdown table row whose first cell is one of these storms gets the mark, and every table with such a row
+    is followed by the note."""
+    out, marked = [], False
+    for ln in text.split("\n"):
+        if ln.startswith("|"):
+            first = ln[1:].split("|", 1)[0].strip()
+            if first in storms:
+                ln = ln.replace(f"| {first} |", f"| {first}{SHARED_MARK} |", 1)
+                marked = True
+        elif marked:
+            out += ["", SHARED_NOTE]
+            marked = False
+        out.append(ln)
+    if marked:
+        out += ["", SHARED_NOTE]
+    return "\n".join(out)
+
 # Page usability (2026-11-25, no content change): the detailed methods, the external checks, the context tables,
 # Related work and Sources sit in <details>, closed by default like the Audit trail. A method paragraph's bold lead
 # moves into its <summary>, so the words and their order are unchanged once opened; the short methods notes below stay
 # open. Anchors inside a closed section are opened by /static/js/page-sections.js (and every section opens for print).
-METHODS_OPEN = ("Analysis plan.", "Data and licenses.", "Reproduce it.", "Datasheet.", "Disclosure.")
+METHODS_OPEN = ("Analysis plan.", "Data and licenses.", "Reproduce it.", "Datasheet.", "Disclosure.",
+                "Also in the dataset.")
 METHOD_LEAD = re.compile(r'^(?P<span>(?:<span id="[^"]+"></span>)?)(?P<tag>(?:\*Exploratory\.\* )?)\*\*(?P<lead>[^*]+?)\*\*'
                          r'[ ]?(?P<rest>.*)\Z', re.S)
 EXCLUDED_LEAD = "Each report's flags and reasons are in the snapshot's"
@@ -2419,6 +2509,7 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
         f"provider counts only; no provider is named and the files are not redistributed. The map is drawn with D3 and topojson-client (ISC licence), served from this site. {CODE_LINE}\n")
     add(reproduce_line())
     add(context_tables_line())
+    add(also_in_dataset_line())
     add(f"**Datasheet.** What the data can and cannot be used for, its known limitations and how it is maintained: "
         f"[`DATASHEET.md`]({DATA_REPO}/blob/v{DATA_VERSION}/DATASHEET.md) in the data repository.\n")
     add(f"**Disclosure.** {DISCLOSURE}\n")
@@ -2426,6 +2517,107 @@ def methods_section(r: dict, decisions: str, plan: str, validation: pd.DataFrame
     add(f"{PLAN_STATEMENT} {plan_seen_sentence()}\n")
     add(f"{DECISION_LOG_LINE}\n")
     return "\n".join(L)
+
+
+WIRELINE = MODULES / "wireline_psap"
+WIRELINE_INVENTORY = DOCS / "wireline_psap_inventory.csv"
+AGGREGATE = "Subscribers out as reported in aggregate; not attributable to any provider."
+
+
+def also_in_dataset_line() -> str:
+    """Methods, About the data (5.0.0): what the cable/wireline figure is, its wording regimes, the 911 and context
+    tables, with links. One number on the page uses the cable table (the peaks table's marked figures)."""
+    inv = pd.read_csv(WIRELINE_INVENTORY, dtype=str, keep_default_na=False)
+    fig = inv[inv.cable_printed == "y"]
+    reg = inv.cable_wording.value_counts()
+    return (f"**Also in the dataset.** From version {DATA_VERSION} the data repository also holds two things the same "
+            f"reports print, read as printed and checked against each report's own figures. **Cable and wireline "
+            f"subscribers out of service**: the number of subscribers whose telephone, television and/or internet "
+            f"service from cable and wireline companies is out, all providers combined ({len(fig)} of the {len(inv)} "
+            f"reports print a figure, for {fig.storm.nunique()} of {inv.storm.nunique()} storms). It is printed for "
+            f"the whole reporting area or by state, never by county, and filing was voluntary before February 20, "
+            f"2025. The reports define it three ways: \"users who get service from cable system or wireline providers\" "
+            f"(2017; {reg.get('R1', 0)} reports), \"may include the loss of telephone, television, and/or Internet "
+            f"services\" ({reg.get('R2', 0)}) and \"This includes the loss of ...\" ({reg.get('R3', 0)}); "
+            f"{reg.get('none', 0)} reports print no definition. **911 call centres (PSAPs)**: their status, which all "
+            f"{len(inv)} reports print. {AGGREGATE} Only one number on this page uses them: where a storm's peak "
+            f"report prints the cable and wireline figure by state only, the peaks table gives the sum of those state "
+            f"figures (marked {SUM_MARK}). The largest figure each storm's reports print, and an exploratory comparison "
+            f"with power outages, are on the Explore page. "
+            f"[`data/modules/wireline_psap/`]({DATA_REPO}/tree/v{DATA_VERSION}/data/modules/wireline_psap) · what each "
+            f"report prints: [`docs/wireline_psap_inventory.csv`]({DATA_REPO}/blob/v{DATA_VERSION}/docs/"
+            f"wireline_psap_inventory.csv) · the context tables: "
+            f"[`data/analysis/context/`]({DATA_REPO}/tree/v{DATA_VERSION}/data/analysis/context).\n")
+
+
+def lag_lines() -> str:
+    """The lag's result as pre-registered, and the labelled sensitivity (Tim's decision, 2026-12-13), from results.json."""
+    r = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))["v5_0_cable_power_lag"]
+    m, s = r["lag_t50_days"], r["sensitivity_zero_cable_series_excluded"]
+
+    def signed(x):
+        return f"{x:g}".replace("-", "\u2212")
+    excl = _and([x.replace(" (", ", ").rstrip(")") for x in s["excluded"]])
+    return (f"**Result** (as pre-registered): the median lag from each series' peak to its first report at or below "
+            f"half of it, cable and wireline minus power, is {m['median']:.2f} days over the {m['n']} of "
+            f"{r['n_series']} series where both reach half (from {signed(m['min'])} to {signed(m['max'])} days; positive: cable and "
+            f"wireline came back later).\n\n"
+            f"**Sensitivity.** Excluding series whose cable figure is zero in every report ({excl}): median "
+            f"{s['lag_t50_days']['median']:.2f} days, {s['lag_t50_days']['n']} series; fixed-footprint median "
+            f"{s['fixed_footprint_lag_t50_days']['median']:.2f}.")
+
+
+def wireline_peaks() -> list[tuple]:
+    """Each storm's largest cable/wireline figure as printed: (storm, year, figure, geography, report date, reports
+    with a figure). Figures printed for different geographies are never added together."""
+    c = pd.read_csv(WIRELINE / "cable_wireline.csv", dtype=str, keep_default_na=False)
+    inv = pd.read_csv(WIRELINE_INVENTORY, dtype=str, keep_default_na=False)
+    out = []
+    # 5.0.0: a storm whose figures come only from reports it shares (Nicholas's Texas figures) has rows in the module
+    # table but no inventory row of its own (the inventory keys each report to the manifest's storm)
+    dates = pd.concat([inv[["storm", "report_date"]], c[["storm", "report_date"]]])
+    for storm, g in dates.groupby("storm", sort=False):
+        rows = c[(c.storm == storm) & (c.subscribers_out != "")]
+        year = g.report_date.min()[:4]
+        if rows.empty:
+            out.append((storm, year, "not printed", "", "", "0"))
+            continue
+        top = rows.loc[rows.subscribers_out.astype(int).idxmax()]
+        geo = ("whole area" if top.geography == "disaster area" else
+               {v: k for k, v in STATE_ABBR.items()}.get(top.geography, top.geography))
+        out.append((storm, year, ("at least " if top.at_least == "y" else "") + n0(int(top.subscribers_out)), geo,
+                    top.report_date, str(rows.doc_id.nunique())))
+    return sorted(out, key=lambda x: (x[1], x[4] or "9"))
+
+
+def wireline_section() -> str:
+    """Explore (5.0.0, Part B4): a per-storm table of the cable/wireline figures the reports print, with its source.
+    No finding, no badge."""
+    rows = wireline_peaks()
+    return ("## Cable and wireline subscribers out, by storm {#cable-and-wireline-by-storm}\n\n"
+            "The largest number of cable and wireline subscribers out of service that each storm's reports print. A "
+            "report prints one figure for its whole reporting area or one per state; figures for different areas are "
+            "not added together, so a state figure is the largest single state printed. "
+            f"{AGGREGATE} Not a count of people, and not comparable with the cell-site figures.\n\n"
+            + table(["Storm", "Largest figure printed", "Printed for", "Report", "Reports printing one"],
+                    [(r[0], r[2], r[3], r[4], r[5]) for r in rows])
+            + ("\n\nIrma's largest figure comes from a report the FCC later corrected: its report of September 15, "
+               "2017 says \"one or more providers had previously filed multiple entries, resulting in double/triple "
+               "counting number of subscribers\", and those entries were removed from that day on. The earlier figures "
+               "are kept as printed. 'At least' figures (2017) are lower bounds, as printed."
+               if any(r[0] == "Irma" for r in rows) else "")
+            + f"\n\n{EXPLORATORY_TAG}\nEach storm's cable and wireline figure against power outages over the same "
+            "reports and counties, each as a percent of its own peak (pre-registered 2026-12-13; `results.json` "
+            "`v5_0_cable_power_lag`). It shows when each came back, not why.\n\n[figure:fig-cable-power]"
+            + "\n\n" + lag_lines()
+            + f"\n\nSource: FCC DIRS Communications Status Reports, \"Cable Systems and Wireline (Combined)\", as "
+            f"printed; [`data/modules/wireline_psap/cable_wireline.csv`]({DATA_REPO}/blob/v{DATA_VERSION}/data/modules/"
+            f"wireline_psap/cable_wireline.csv).\n")
+
+
+# 5.0.0 (Tim's decision, 2026-12-13): the peaks table marks a cable figure that is the sum of a report's printed state
+# figures (results.json cable_peak_basis "sum of printed states"); the note under the table says so
+SUM_MARK = "†"
 
 
 def context_tables_line() -> str:
@@ -2438,9 +2630,11 @@ def context_tables_line() -> str:
             "with each printed previous-day figure checked against the previous report); FEMA Individual Assistance "
             f"by storm and county ({int((f.ia_declared == 'True').sum())} storm-counties with assistance declared; "
             f"OpenFEMA, used under its terms: {OPENFEMA_DISCLAIMER}); and NOAA NCEI Storm Events surge, flood and wind "
-            "flags and damage by storm and county (the NCEI files themselves are not redistributed). No result on "
-            "this page uses them, and none has been set against the cell-site outages. "
-            f"[`data/analysis/context/`]({DATA_REPO}/tree/v{CONTEXT_VERSION}/data/analysis/context).\n")
+            "flags and damage by storm and county (the NCEI files themselves are not redistributed). None has been set "
+            "against the cell-site outages. Since version 5.0.0 the cable and wireline table is built from the module "
+            "described next, and it gives the peaks table's marked figures (the sum of a peak report's state figures). "
+            f"[`data/analysis/context/` at version {CONTEXT_VERSION}, the version that added the context tables]"
+            f"({DATA_REPO}/tree/v{CONTEXT_VERSION}/data/analysis/context).\n")
 
 
 COVERAGE_ID = "storm-coverage-and-known-gaps"
@@ -2694,6 +2888,9 @@ def dataset_meta(r: dict) -> dict:
                         f"printed totals, with the public inputs and the code that rebuild the panel and every number "
                         f"on the page. Cell sites as reported to the FCC; not a count of people without service."),
         "keywords": list(step14.KEYWORDS),  # the archive's keywords (CITATION.cff, .zenodo.json), 2026-11-25
+        # 5.0.0 (FAIR): the archive's Library of Congress Subject Headings (manifest/subjects.csv, each checked on
+        # id.loc.gov), written by the site build as schema.org DefinedTerms in about and keywords
+        "subjects": [{"name": x["term"], "url": x["identifier"]} for x in step14.subjects()],
         "version": DATA_VERSION, "concept_doi": CONCEPT_DOI, "version_doi": VERSION_DOI, "repository": DATA_REPO,
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "temporal_coverage": f"{panel.report_date.min()}/{panel.report_date.max()}",

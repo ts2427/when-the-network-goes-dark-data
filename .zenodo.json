@@ -20,8 +20,8 @@
   ],
   "license": "CC-BY-4.0",
   "access_right": "open",
-  "version": "4.0.1",
-  "publication_date": "2026-12-02",
+  "version": "5.0.0",
+  "publication_date": "2026-12-13",
   "related_identifiers": [
     {
       "identifier": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/",
@@ -109,6 +109,16 @@
     {
       "term": "Emergency communication systems",
       "identifier": "http://id.loc.gov/authorities/subjects/sh85042738",
+      "scheme": "url"
+    },
+    {
+      "term": "Telecommunication systems",
+      "identifier": "http://id.loc.gov/authorities/subjects/sh85133301",
+      "scheme": "url"
+    },
+    {
+      "term": "Emergency management",
+      "identifier": "http://id.loc.gov/authorities/subjects/sh91000441",
       "scheme": "url"
     }
   ]

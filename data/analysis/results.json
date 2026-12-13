@@ -112,6 +112,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 11
       },
@@ -169,6 +170,7 @@
           "area_includes_out_of_scope": true,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 8
       },
@@ -226,6 +228,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 1
       },
@@ -274,15 +277,16 @@
           "method": "snapshot time; true peak lies between the neighbouring snapshots"
         },
         "cable_wireline_subs_out_at_peak": {
-          "value": null,
+          "value": 74622.0,
           "ci_low": null,
           "ci_high": null,
           "n": 1,
           "unit": "subscribers out (report area)",
-          "method": "as printed; no interval",
+          "method": "sum of the printed state figures; no interval",
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "sum of printed states",
         "max_pct_report_differs": false,
         "n_reports": 11
       },
@@ -331,15 +335,16 @@
           "method": "snapshot time; true peak lies between the neighbouring snapshots"
         },
         "cable_wireline_subs_out_at_peak": {
-          "value": null,
+          "value": 264169.0,
           "ci_low": null,
           "ci_high": null,
           "n": 1,
           "unit": "subscribers out (report area)",
-          "method": "as printed; no interval",
+          "method": "sum of the printed state figures; no interval",
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "sum of printed states",
         "max_pct_report_differs": false,
         "n_reports": 16,
         "jefferson_fl_flag": {
@@ -430,15 +435,16 @@
           "method": "snapshot time; true peak lies between the neighbouring snapshots"
         },
         "cable_wireline_subs_out_at_peak": {
-          "value": null,
+          "value": 44249.0,
           "ci_low": null,
           "ci_high": null,
           "n": 1,
           "unit": "subscribers out (report area)",
-          "method": "as printed; no interval",
+          "method": "sum of the printed state figures; no interval",
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "sum of printed states",
         "max_pct_report_differs": false,
         "n_reports": 2
       },
@@ -487,15 +493,16 @@
           "method": "snapshot time; true peak lies between the neighbouring snapshots"
         },
         "cable_wireline_subs_out_at_peak": {
-          "value": null,
+          "value": 147772.0,
           "ci_low": null,
           "ci_high": null,
           "n": 1,
           "unit": "subscribers out (report area)",
-          "method": "as printed; no interval",
+          "method": "sum of the printed state figures; no interval",
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "sum of printed states",
         "max_pct_report_differs": false,
         "n_reports": 5
       },
@@ -553,6 +560,7 @@
           "area_includes_out_of_scope": true,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": true,
         "n_reports": 14
       },
@@ -610,6 +618,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 7
       },
@@ -667,6 +676,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": true,
         "n_reports": 5
       },
@@ -724,6 +734,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 4
       },
@@ -772,15 +783,16 @@
           "method": "snapshot time; true peak lies between the neighbouring snapshots"
         },
         "cable_wireline_subs_out_at_peak": {
-          "value": null,
+          "value": 354699.0,
           "ci_low": null,
           "ci_high": null,
           "n": 1,
           "unit": "subscribers out (report area)",
-          "method": "as printed; no interval",
+          "method": "sum of the printed state figures; no interval",
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "sum of printed states",
         "max_pct_report_differs": false,
         "n_reports": 22
       },
@@ -802,7 +814,8 @@
           "ci_high": 311.0,
           "n": 15,
           "unit": "cell sites out",
-          "method": "county bootstrap 95%, 2000 draws"
+          "method": "county bootstrap 95%, 2000 draws",
+          "report_shared_by_storms": true
         },
         "peak_pct_out": {
           "value": 2.401951586,
@@ -810,7 +823,8 @@
           "ci_high": 3.166306213,
           "n": 15,
           "unit": "% of sites served",
-          "method": "county bootstrap 95%, 2000 draws"
+          "method": "county bootstrap 95%, 2000 draws",
+          "report_shared_by_storms": true
         },
         "sites_served_at_peak": {
           "value": 5329.0,
@@ -818,7 +832,8 @@
           "ci_high": null,
           "n": 15,
           "unit": "cell sites served",
-          "method": "as printed"
+          "method": "as printed",
+          "report_shared_by_storms": true
         },
         "peak_days_since_landfall": {
           "value": 1.822916667,
@@ -826,18 +841,20 @@
           "ci_high": 2.822916667,
           "n": 2,
           "unit": "days",
-          "method": "snapshot time; true peak lies between the neighbouring snapshots"
+          "method": "snapshot time; true peak lies between the neighbouring snapshots",
+          "report_shared_by_storms": true
         },
         "cable_wireline_subs_out_at_peak": {
-          "value": null,
+          "value": 12461.0,
           "ci_low": null,
           "ci_high": null,
           "n": 1,
           "unit": "subscribers out (report area)",
-          "method": "as printed; no interval",
+          "method": "the printed state figures attributed to this storm in a shared report; no interval",
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": true
         },
+        "cable_peak_basis": "Texas only; Louisiana figure covers both storms and stays with Ida",
         "max_pct_report_differs": false,
         "n_reports": 2
       },
@@ -895,6 +912,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 13
       },
@@ -952,6 +970,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 2
       },
@@ -1009,6 +1028,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": true,
         "n_reports": 6
       },
@@ -1066,6 +1086,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 6
       },
@@ -1123,6 +1144,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": true,
         "n_reports": 5
       },
@@ -1180,6 +1202,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 3
       },
@@ -1237,6 +1260,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": true,
         "n_reports": 24
       },
@@ -1294,6 +1318,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 5
       },
@@ -1351,6 +1376,7 @@
           "area_includes_out_of_scope": false,
           "report_shared_by_storms": false
         },
+        "cable_peak_basis": "area total",
         "max_pct_report_differs": false,
         "n_reports": 3
       }
@@ -3383,7 +3409,8 @@
           "ci_high": null,
           "n": 15,
           "unit": "sites out at the peak",
-          "method": "as printed"
+          "method": "as printed",
+          "report_shared_by_storms": true
         },
         "n_reports_after_peak": 1,
         "curve": [
@@ -3420,7 +3447,8 @@
           "best_case": null,
           "best_case_censored": true,
           "first_crossing": null,
-          "first_crossing_censored": true
+          "first_crossing_censored": true,
+          "report_shared_by_storms": true
         },
         "time_to_90pct_restored": {
           "value": null,
@@ -3436,7 +3464,8 @@
           "best_case": null,
           "best_case_censored": true,
           "first_crossing": null,
-          "first_crossing_censored": true
+          "first_crossing_censored": true,
+          "report_shared_by_storms": true
         },
         "site_days_lost": {
           "value": 114.5,
@@ -3448,7 +3477,8 @@
           "lower_bound": 101.0,
           "upper_bound": 128.0,
           "gaps_over_one_day": 0,
-          "days_covered": 1.0
+          "days_covered": 1.0,
+          "report_shared_by_storms": true
         }
       },
       {
@@ -6677,7 +6707,8 @@
             "ci_high": 32.58442615,
             "n": 15,
             "unit": "% of sites out",
-            "method": "county bootstrap 95%, 2000 draws"
+            "method": "county bootstrap 95%, 2000 draws",
+            "report_shared_by_storms": true
           },
           "transport": {
             "value": 35.80786026,
@@ -6685,7 +6716,8 @@
             "ci_high": 47.95193249,
             "n": 15,
             "unit": "% of sites out",
-            "method": "county bootstrap 95%, 2000 draws"
+            "method": "county bootstrap 95%, 2000 draws",
+            "report_shared_by_storms": true
           },
           "power": {
             "value": 37.11790393,
@@ -6693,7 +6725,8 @@
             "ci_high": 68.89285714,
             "n": 15,
             "unit": "% of sites out",
-            "method": "county bootstrap 95%, 2000 draws"
+            "method": "county bootstrap 95%, 2000 draws",
+            "report_shared_by_storms": true
           },
           "unattributed": {
             "value": 0.0,
@@ -6701,7 +6734,8 @@
             "ci_high": 0.0,
             "n": 15,
             "unit": "% of sites out",
-            "method": "county bootstrap 95%, 2000 draws"
+            "method": "county bootstrap 95%, 2000 draws",
+            "report_shared_by_storms": true
           },
           "overattributed": {
             "value": 0.4366812227,
@@ -6709,7 +6743,8 @@
             "ci_high": 0.5931286102,
             "n": 15,
             "unit": "% of sites out",
-            "method": "county bootstrap 95%, 2000 draws"
+            "method": "county bootstrap 95%, 2000 draws",
+            "report_shared_by_storms": true
           },
           "sites_out_report_sum": {
             "value": 229.0,
@@ -6717,7 +6752,8 @@
             "ci_high": null,
             "n": 2,
             "unit": "sites out, summed over reports",
-            "method": "as printed"
+            "method": "as printed",
+            "report_shared_by_storms": true
           }
         },
         "at_peak_report": {
@@ -6729,7 +6765,8 @@
             "ci_high": null,
             "n": 15,
             "unit": "% of sites out",
-            "method": "as printed"
+            "method": "as printed",
+            "report_shared_by_storms": true
           },
           "transport": {
             "value": 38.28125,
@@ -6737,7 +6774,8 @@
             "ci_high": null,
             "n": 15,
             "unit": "% of sites out",
-            "method": "as printed"
+            "method": "as printed",
+            "report_shared_by_storms": true
           },
           "power": {
             "value": 41.40625,
@@ -6745,7 +6783,8 @@
             "ci_high": null,
             "n": 15,
             "unit": "% of sites out",
-            "method": "as printed"
+            "method": "as printed",
+            "report_shared_by_storms": true
           },
           "unattributed": {
             "value": 0.0,
@@ -6753,7 +6792,8 @@
             "ci_high": null,
             "n": 15,
             "unit": "% of sites out",
-            "method": "as printed"
+            "method": "as printed",
+            "report_shared_by_storms": true
           },
           "overattributed": {
             "value": 0.78125,
@@ -6761,7 +6801,8 @@
             "ci_high": null,
             "n": 15,
             "unit": "% of sites out",
-            "method": "as printed"
+            "method": "as printed",
+            "report_shared_by_storms": true
           }
         },
         "by_report": [
@@ -17208,7 +17249,7 @@
       "Descriptive only: no regression, test, p-value, hazard ratio or adjusted difference between periods.",
       "With few storms per period, this is association, not proof.",
       "Times to 90% are given under both treatments of counties that leave the reports.",
-      "Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's changes from June 30, 2026 (Federal Register publication). Checked 2026-11-22."
+      "Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's exemption and end of the final report from June 30, 2026 (Federal Register 2026-13155; its revised reporting list is delayed indefinitely). Checked 2026-11-22."
     ]
   },
   "chapter_1": {
@@ -23987,7 +24028,8 @@
           "ci_high": null,
           "n": 15,
           "unit": "cell sites out",
-          "method": "sum over the last report's counties"
+          "method": "sum over the last report's counties",
+          "report_shared_by_storms": true
         },
         "share_of_peak": {
           "value": 0.7890625,
@@ -23995,7 +24037,8 @@
           "ci_high": null,
           "n": 1,
           "unit": "share of the storm's peak sites out",
-          "method": "last report / v1 peak"
+          "method": "last report / v1 peak",
+          "report_shared_by_storms": true
         },
         "counties_still_out": [
           {
@@ -24092,7 +24135,8 @@
             "ci_high": null,
             "n": 12,
             "unit": "cell sites out",
-            "method": "last report plus counties that left while out, at their last reported value"
+            "method": "last report plus counties that left while out, at their last reported value",
+            "report_shared_by_storms": true
           },
           "share_of_peak": {
             "value": 0.7890625,
@@ -24100,7 +24144,8 @@
             "ci_high": null,
             "n": 1,
             "unit": "share of the storm's peak sites out",
-            "method": ""
+            "method": "",
+            "report_shared_by_storms": true
           }
         },
         "recovery_observed": true,
@@ -31904,5 +31949,3270 @@
       "manifest/dirs_reports.csv",
       "panel (storm keys; backup column, checked against results.json v2_2_backup_power)"
     ]
+  },
+  "v5_0_cable_power_lag": {
+    "label": "Exploratory",
+    "plan": "docs/analysis_plan.md, addendum of 2026-12-13 (commit b3601e8)",
+    "definition": "lag = days from the cable/wireline peak to its first report at or below 50% of it, minus the same for EAGLE-I customers out over the same reports and counties; positive: cable/wireline came back later. Associations in time, not causes.",
+    "n_series": 26,
+    "n_series_lag_uncensored": 22,
+    "lag_t50_days": {
+      "n": 22,
+      "median": 0.4895,
+      "min": -1.0,
+      "max": 2.0
+    },
+    "fixed_footprint_lag_t50_days": {
+      "n": 21,
+      "median": 0.0,
+      "min": -4.0,
+      "max": 3.0
+    },
+    "series": [
+      {
+        "storm": "Harvey",
+        "storm_key": "AL092017_2017-08-25",
+        "geography": "disaster area",
+        "cable_wording": "R1",
+        "reports": 11,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-346368A1",
+            "report_date": "2017-08-26",
+            "day": 0.0,
+            "cable_wireline": 149909,
+            "power": 12578.0
+          },
+          {
+            "doc_id": "DOC-346369A1",
+            "report_date": "2017-08-27",
+            "day": 1.021,
+            "cable_wireline": 148565,
+            "power": 6345.0
+          },
+          {
+            "doc_id": "DOC-346381A1",
+            "report_date": "2017-08-28",
+            "day": 2.021,
+            "cable_wireline": 189487,
+            "power": 10047.0
+          },
+          {
+            "doc_id": "DOC-346419A1",
+            "report_date": "2017-08-29",
+            "day": 3.021,
+            "cable_wireline": 283593,
+            "power": 18085.0
+          },
+          {
+            "doc_id": "DOC-346445A1",
+            "report_date": "2017-08-30",
+            "day": 4.021,
+            "cable_wireline": 267426,
+            "power": 65906.0
+          },
+          {
+            "doc_id": "DOC-346455A1",
+            "report_date": "2017-08-31",
+            "day": 5.021,
+            "cable_wireline": 270139,
+            "power": 46273.0
+          },
+          {
+            "doc_id": "DOC-346475A1",
+            "report_date": "2017-09-01",
+            "day": 6.021,
+            "cable_wireline": 238259,
+            "power": 49499.0
+          },
+          {
+            "doc_id": "DOC-346477A1",
+            "report_date": "2017-09-02",
+            "day": 7.021,
+            "cable_wireline": 197142,
+            "power": 52664.0
+          },
+          {
+            "doc_id": "DOC-346478A1",
+            "report_date": "2017-09-03",
+            "day": 8.021,
+            "cable_wireline": 164544,
+            "power": 29013.0
+          },
+          {
+            "doc_id": "DOC-346482A1",
+            "report_date": "2017-09-04",
+            "day": 9.021,
+            "cable_wireline": 158086,
+            "power": 18565.0
+          },
+          {
+            "doc_id": "DOC-346499A1",
+            "report_date": "2017-09-05",
+            "day": 10.021,
+            "cable_wireline": 153850,
+            "power": 14915.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9,
+          10,
+          10,
+          5,
+          5,
+          5
+        ],
+        "cable_wireline": {
+          "peak": 283593,
+          "peak_report": 3,
+          "t50": {
+            "days": 7.0,
+            "censored": true
+          },
+          "t90": {
+            "days": 7.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 65906.0,
+          "peak_report": 4,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 6.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": null,
+        "lag_censored": true,
+        "fixed_footprint": {
+          "counties": 7,
+          "power": {
+            "peak": 55955.0,
+            "peak_report": 4,
+            "t50": {
+              "days": 4.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 6.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": null,
+          "lag_censored": true
+        }
+      },
+      {
+        "storm": "Irma",
+        "storm_key": "AL112017_2017-09-06",
+        "geography": "FL",
+        "cable_wording": "R1",
+        "reports": 5,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-346655A1",
+            "report_date": "2017-09-11",
+            "day": 0.0,
+            "cable_wireline": 7597945,
+            "power": 5589160.0
+          },
+          {
+            "doc_id": "DOC-346754A1",
+            "report_date": "2017-09-15",
+            "day": 4.0,
+            "cable_wireline": 1691484,
+            "power": 1984418.0
+          },
+          {
+            "doc_id": "DOC-346759A1",
+            "report_date": "2017-09-16",
+            "day": 5.0,
+            "cable_wireline": 1308186,
+            "power": 1147823.0
+          },
+          {
+            "doc_id": "DOC-346761A1",
+            "report_date": "2017-09-17",
+            "day": 6.0,
+            "cable_wireline": 1115752,
+            "power": 764511.0
+          },
+          {
+            "doc_id": "DOC-346768A1",
+            "report_date": "2017-09-18",
+            "day": 7.0,
+            "cable_wireline": 893409,
+            "power": 368958.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 7597945,
+          "peak_report": 0,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 7.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 5589160.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 7.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 67,
+          "power": {
+            "peak": 5589160.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 4.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 7.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Florence",
+        "storm_key": "AL062018_2018-09-12",
+        "geography": "GA",
+        "cable_wording": "R2",
+        "reports": 6,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354079A1",
+            "report_date": "2018-09-14",
+            "day": 0.0,
+            "cable_wireline": 6,
+            "power": 499.0
+          },
+          {
+            "doc_id": "DOC-354105A1",
+            "report_date": "2018-09-15",
+            "day": 1.0,
+            "cable_wireline": 79,
+            "power": 783.0
+          },
+          {
+            "doc_id": "DOC-354106A1",
+            "report_date": "2018-09-16",
+            "day": 2.0,
+            "cable_wireline": 79,
+            "power": 45.0
+          },
+          {
+            "doc_id": "DOC-354120A1",
+            "report_date": "2018-09-17",
+            "day": 3.0,
+            "cable_wireline": 0,
+            "power": 146.0
+          },
+          {
+            "doc_id": "DOC-354165A1",
+            "report_date": "2018-09-18",
+            "day": 4.0,
+            "cable_wireline": 0,
+            "power": 128.0
+          },
+          {
+            "doc_id": "DOC-354186A1",
+            "report_date": "2018-09-19",
+            "day": 5.0,
+            "cable_wireline": 0,
+            "power": 216.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 79,
+          "peak_report": 1,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": false
+          }
+        },
+        "power": {
+          "peak": 783.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 22,
+          "power": {
+            "peak": 783.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 1.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 1.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Florence",
+        "storm_key": "AL062018_2018-09-12",
+        "geography": "NC",
+        "cable_wording": "R2",
+        "reports": 11,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354079A1",
+            "report_date": "2018-09-14",
+            "day": 0.0,
+            "cable_wireline": 66889,
+            "power": 433408.0
+          },
+          {
+            "doc_id": "DOC-354105A1",
+            "report_date": "2018-09-15",
+            "day": 1.0,
+            "cable_wireline": 72165,
+            "power": 672642.0
+          },
+          {
+            "doc_id": "DOC-354106A1",
+            "report_date": "2018-09-16",
+            "day": 2.0,
+            "cable_wireline": 164892,
+            "power": 528460.0
+          },
+          {
+            "doc_id": "DOC-354120A1",
+            "report_date": "2018-09-17",
+            "day": 3.0,
+            "cable_wireline": 187885,
+            "power": 369052.0
+          },
+          {
+            "doc_id": "DOC-354165A1",
+            "report_date": "2018-09-18",
+            "day": 4.0,
+            "cable_wireline": 285725,
+            "power": 258690.0
+          },
+          {
+            "doc_id": "DOC-354186A1",
+            "report_date": "2018-09-19",
+            "day": 5.0,
+            "cable_wireline": 283327,
+            "power": 157128.0
+          },
+          {
+            "doc_id": "DOC-354198A1",
+            "report_date": "2018-09-20",
+            "day": 6.0,
+            "cable_wireline": 270688,
+            "power": 79739.0
+          },
+          {
+            "doc_id": "DOC-354216A1",
+            "report_date": "2018-09-21",
+            "day": 6.979,
+            "cable_wireline": 176388,
+            "power": 37268.0
+          },
+          {
+            "doc_id": "DOC-354219A1",
+            "report_date": "2018-09-22",
+            "day": 7.979,
+            "cable_wireline": 133397,
+            "power": 17479.0
+          },
+          {
+            "doc_id": "DOC-354220A1",
+            "report_date": "2018-09-23",
+            "day": 8.979,
+            "cable_wireline": 118375,
+            "power": 4956.0
+          },
+          {
+            "doc_id": "DOC-354232A1",
+            "report_date": "2018-09-24",
+            "day": 9.979,
+            "cable_wireline": 110188,
+            "power": 2793.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 285725,
+          "peak_report": 4,
+          "t50": {
+            "days": 3.979,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.979,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 672642.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.979,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.979,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 48,
+          "power": {
+            "peak": 671023.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 3.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 5.979,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 0.979,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Florence",
+        "storm_key": "AL062018_2018-09-12",
+        "geography": "SC",
+        "cable_wording": "R2",
+        "reports": 6,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354079A1",
+            "report_date": "2018-09-14",
+            "day": 0.0,
+            "cable_wireline": 1470,
+            "power": 48617.0
+          },
+          {
+            "doc_id": "DOC-354105A1",
+            "report_date": "2018-09-15",
+            "day": 1.0,
+            "cable_wireline": 2378,
+            "power": 92793.0
+          },
+          {
+            "doc_id": "DOC-354106A1",
+            "report_date": "2018-09-16",
+            "day": 2.0,
+            "cable_wireline": 5883,
+            "power": 25540.0
+          },
+          {
+            "doc_id": "DOC-354120A1",
+            "report_date": "2018-09-17",
+            "day": 3.0,
+            "cable_wireline": 5073,
+            "power": 13122.0
+          },
+          {
+            "doc_id": "DOC-354165A1",
+            "report_date": "2018-09-18",
+            "day": 4.0,
+            "cable_wireline": 30053,
+            "power": 3238.0
+          },
+          {
+            "doc_id": "DOC-354186A1",
+            "report_date": "2018-09-19",
+            "day": 5.0,
+            "cable_wireline": 29014,
+            "power": 754.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 30053,
+          "peak_report": 4,
+          "t50": {
+            "days": 1.0,
+            "censored": true
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 92793.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": null,
+        "lag_censored": true,
+        "fixed_footprint": {
+          "counties": 26,
+          "power": {
+            "peak": 92793.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 3.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": null,
+          "lag_censored": true
+        }
+      },
+      {
+        "storm": "Florence",
+        "storm_key": "AL062018_2018-09-12",
+        "geography": "VA",
+        "cable_wording": "R2",
+        "reports": 6,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354079A1",
+            "report_date": "2018-09-14",
+            "day": 0.0,
+            "cable_wireline": 0,
+            "power": 259.0
+          },
+          {
+            "doc_id": "DOC-354105A1",
+            "report_date": "2018-09-15",
+            "day": 1.0,
+            "cable_wireline": 0,
+            "power": 1.0
+          },
+          {
+            "doc_id": "DOC-354106A1",
+            "report_date": "2018-09-16",
+            "day": 2.0,
+            "cable_wireline": 0,
+            "power": 54.0
+          },
+          {
+            "doc_id": "DOC-354120A1",
+            "report_date": "2018-09-17",
+            "day": 3.0,
+            "cable_wireline": 0,
+            "power": 118.0
+          },
+          {
+            "doc_id": "DOC-354165A1",
+            "report_date": "2018-09-18",
+            "day": 4.0,
+            "cable_wireline": 0,
+            "power": 89.0
+          },
+          {
+            "doc_id": "DOC-354186A1",
+            "report_date": "2018-09-19",
+            "day": 5.0,
+            "cable_wireline": 0,
+            "power": 234.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 0,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": false
+          }
+        },
+        "power": {
+          "peak": 259.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 3,
+          "power": {
+            "peak": 259.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 1.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Michael",
+        "storm_key": "AL142018_2018-10-09",
+        "geography": "AL",
+        "cable_wording": "R2",
+        "reports": 8,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354510A1",
+            "report_date": "2018-10-11",
+            "day": 0.0,
+            "cable_wireline": 14855,
+            "power": 28410.0
+          },
+          {
+            "doc_id": "DOC-354529A1",
+            "report_date": "2018-10-12",
+            "day": 1.0,
+            "cable_wireline": 18244,
+            "power": 11485.0
+          },
+          {
+            "doc_id": "DOC-354533A1",
+            "report_date": "2018-10-13",
+            "day": 2.0,
+            "cable_wireline": 16402,
+            "power": 13212.0
+          },
+          {
+            "doc_id": "DOC-354534A1",
+            "report_date": "2018-10-14",
+            "day": 3.0,
+            "cable_wireline": 15953,
+            "power": 6578.0
+          },
+          {
+            "doc_id": "DOC-354544A1",
+            "report_date": "2018-10-15",
+            "day": 4.0,
+            "cable_wireline": 3445,
+            "power": 3349.0
+          },
+          {
+            "doc_id": "DOC-354587A1",
+            "report_date": "2018-10-16",
+            "day": 5.0,
+            "cable_wireline": 735,
+            "power": 2278.0
+          },
+          {
+            "doc_id": "DOC-354617A1",
+            "report_date": "2018-10-17",
+            "day": 6.0,
+            "cable_wireline": 517,
+            "power": 871.0
+          },
+          {
+            "doc_id": "DOC-354644A1",
+            "report_date": "2018-10-18",
+            "day": 7.0,
+            "cable_wireline": 18,
+            "power": 198.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 18244,
+          "peak_report": 1,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": false
+          }
+        },
+        "power": {
+          "peak": 28410.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 2.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 5,
+          "power": {
+            "peak": 28410.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 5.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 2.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Michael",
+        "storm_key": "AL142018_2018-10-09",
+        "geography": "FL",
+        "cable_wording": "R2",
+        "reports": 16,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354510A1",
+            "report_date": "2018-10-11",
+            "day": 0.0,
+            "cable_wireline": 185841,
+            "power": 304594.0
+          },
+          {
+            "doc_id": "DOC-354529A1",
+            "report_date": "2018-10-12",
+            "day": 1.0,
+            "cable_wireline": 252748,
+            "power": 270308.0
+          },
+          {
+            "doc_id": "DOC-354533A1",
+            "report_date": "2018-10-13",
+            "day": 2.0,
+            "cable_wireline": 233843,
+            "power": 210841.0
+          },
+          {
+            "doc_id": "DOC-354534A1",
+            "report_date": "2018-10-14",
+            "day": 3.0,
+            "cable_wireline": 205643,
+            "power": 152339.0
+          },
+          {
+            "doc_id": "DOC-354544A1",
+            "report_date": "2018-10-15",
+            "day": 4.0,
+            "cable_wireline": 157371,
+            "power": 130513.0
+          },
+          {
+            "doc_id": "DOC-354587A1",
+            "report_date": "2018-10-16",
+            "day": 5.0,
+            "cable_wireline": 138583,
+            "power": 86408.0
+          },
+          {
+            "doc_id": "DOC-354617A1",
+            "report_date": "2018-10-17",
+            "day": 6.0,
+            "cable_wireline": 112402,
+            "power": 68403.0
+          },
+          {
+            "doc_id": "DOC-354644A1",
+            "report_date": "2018-10-18",
+            "day": 7.0,
+            "cable_wireline": 103811,
+            "power": 61300.0
+          },
+          {
+            "doc_id": "DOC-354663A1",
+            "report_date": "2018-10-19",
+            "day": 8.0,
+            "cable_wireline": 63856,
+            "power": 54587.0
+          },
+          {
+            "doc_id": "DOC-354667A1",
+            "report_date": "2018-10-20",
+            "day": 9.0,
+            "cable_wireline": 60300,
+            "power": 47724.0
+          },
+          {
+            "doc_id": "DOC-354668A1",
+            "report_date": "2018-10-21",
+            "day": 10.0,
+            "cable_wireline": 56334,
+            "power": 41634.0
+          },
+          {
+            "doc_id": "DOC-354677A1",
+            "report_date": "2018-10-22",
+            "day": 11.0,
+            "cable_wireline": 55006,
+            "power": 44951.0
+          },
+          {
+            "doc_id": "DOC-354719A1",
+            "report_date": "2018-10-23",
+            "day": 12.0,
+            "cable_wireline": 50387,
+            "power": 31374.0
+          },
+          {
+            "doc_id": "DOC-354749A1",
+            "report_date": "2018-10-24",
+            "day": 13.0,
+            "cable_wireline": 45506,
+            "power": 16976.0
+          },
+          {
+            "doc_id": "DOC-354788A1",
+            "report_date": "2018-10-25",
+            "day": 14.0,
+            "cable_wireline": 44917,
+            "power": 15496.0
+          },
+          {
+            "doc_id": "DOC-354814A1",
+            "report_date": "2018-10-26",
+            "day": 15.0,
+            "cable_wireline": 43182,
+            "power": 19148.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 252748,
+          "peak_report": 1,
+          "t50": {
+            "days": 5.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 14.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 304594.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 13.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 21,
+          "power": {
+            "peak": 304594.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 4.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 13.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 1.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Michael",
+        "storm_key": "AL142018_2018-10-09",
+        "geography": "GA",
+        "cable_wording": "R2",
+        "reports": 8,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-354510A1",
+            "report_date": "2018-10-11",
+            "day": 0.0,
+            "cable_wireline": 63473,
+            "power": 212038.0
+          },
+          {
+            "doc_id": "DOC-354529A1",
+            "report_date": "2018-10-12",
+            "day": 1.0,
+            "cable_wireline": 103775,
+            "power": 116942.0
+          },
+          {
+            "doc_id": "DOC-354533A1",
+            "report_date": "2018-10-13",
+            "day": 2.0,
+            "cable_wireline": 86978,
+            "power": 65609.0
+          },
+          {
+            "doc_id": "DOC-354534A1",
+            "report_date": "2018-10-14",
+            "day": 3.0,
+            "cable_wireline": 69704,
+            "power": 40174.0
+          },
+          {
+            "doc_id": "DOC-354544A1",
+            "report_date": "2018-10-15",
+            "day": 4.0,
+            "cable_wireline": 61991,
+            "power": 17693.0
+          },
+          {
+            "doc_id": "DOC-354587A1",
+            "report_date": "2018-10-16",
+            "day": 5.0,
+            "cable_wireline": 46393,
+            "power": 14043.0
+          },
+          {
+            "doc_id": "DOC-354617A1",
+            "report_date": "2018-10-17",
+            "day": 6.0,
+            "cable_wireline": 38129,
+            "power": 7223.0
+          },
+          {
+            "doc_id": "DOC-354644A1",
+            "report_date": "2018-10-18",
+            "day": 7.0,
+            "cable_wireline": 39693,
+            "power": 4574.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 103775,
+          "peak_report": 1,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 6.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 212038.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 2.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 75,
+          "power": {
+            "peak": 212038.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 4.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 2.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Dorian",
+        "storm_key": "AL052019_2019-08-27",
+        "geography": "FL",
+        "cable_wording": "R2",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-359432A1",
+            "report_date": "2019-09-03",
+            "day": 0.0,
+            "cable_wireline": 6884,
+            "power": 3553.0
+          },
+          {
+            "doc_id": "DOC-359471A1",
+            "report_date": "2019-09-04",
+            "day": 1.0,
+            "cable_wireline": 35430,
+            "power": 6841.0
+          },
+          {
+            "doc_id": "DOC-359498A1",
+            "report_date": "2019-09-05",
+            "day": 2.0,
+            "cable_wireline": 22753,
+            "power": 1069.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 35430,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": true
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 6841.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": null,
+        "lag_censored": true,
+        "fixed_footprint": {
+          "counties": 35,
+          "power": {
+            "peak": 6841.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 1.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": null,
+          "lag_censored": true
+        }
+      },
+      {
+        "storm": "Dorian",
+        "storm_key": "AL052019_2019-08-27",
+        "geography": "SC",
+        "cable_wording": "R2",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-359498A1",
+            "report_date": "2019-09-05",
+            "day": 0.0,
+            "cable_wireline": 53266,
+            "power": 220888.0
+          },
+          {
+            "doc_id": "DOC-359533A1",
+            "report_date": "2019-09-06",
+            "day": 1.0,
+            "cable_wireline": 106680,
+            "power": 125709.0
+          },
+          {
+            "doc_id": "DOC-359539A1",
+            "report_date": "2019-09-07",
+            "day": 2.0,
+            "cable_wireline": 48484,
+            "power": 24212.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 106680,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 220888.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": -1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 26,
+          "power": {
+            "peak": 220888.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 2.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": -1.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Laura",
+        "storm_key": "AL132020_2020-08-24",
+        "geography": "disaster area",
+        "cable_wording": "R2",
+        "reports": 15,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-366394A1",
+            "report_date": "2020-08-25",
+            "day": 0.0,
+            "cable_wireline": 11539,
+            "power": 3384.0
+          },
+          {
+            "doc_id": "DOC-366433A1",
+            "report_date": "2020-08-26",
+            "day": 1.0,
+            "cable_wireline": 19687,
+            "power": 3656.0
+          },
+          {
+            "doc_id": "DOC-366480A1",
+            "report_date": "2020-08-27",
+            "day": 2.0,
+            "cable_wireline": 192915,
+            "power": 729205.0
+          },
+          {
+            "doc_id": "DOC-366519A1",
+            "report_date": "2020-08-28",
+            "day": 3.0,
+            "cable_wireline": 334791,
+            "power": 639080.0
+          },
+          {
+            "doc_id": "DOC-366524A1",
+            "report_date": "2020-08-29",
+            "day": 4.0,
+            "cable_wireline": 323952,
+            "power": 510867.0
+          },
+          {
+            "doc_id": "DOC-366526A1",
+            "report_date": "2020-08-30",
+            "day": 5.0,
+            "cable_wireline": 262063,
+            "power": 430376.0
+          },
+          {
+            "doc_id": "DOC-366550A1",
+            "report_date": "2020-08-31",
+            "day": 6.0,
+            "cable_wireline": 188985,
+            "power": 331797.0
+          },
+          {
+            "doc_id": "DOC-366601A1",
+            "report_date": "2020-09-01",
+            "day": 7.0,
+            "cable_wireline": 157337,
+            "power": 275488.0
+          },
+          {
+            "doc_id": "DOC-366633A1",
+            "report_date": "2020-09-02",
+            "day": 8.0,
+            "cable_wireline": 133195,
+            "power": 241020.0
+          },
+          {
+            "doc_id": "DOC-366670A1",
+            "report_date": "2020-09-03",
+            "day": 9.0,
+            "cable_wireline": 124509,
+            "power": 166741.0
+          },
+          {
+            "doc_id": "DOC-366712A1",
+            "report_date": "2020-09-04",
+            "day": 10.0,
+            "cable_wireline": 103819,
+            "power": 182899.0
+          },
+          {
+            "doc_id": "DOC-366717A1",
+            "report_date": "2020-09-05",
+            "day": 11.0,
+            "cable_wireline": 76282,
+            "power": 136543.0
+          },
+          {
+            "doc_id": "DOC-366718A1",
+            "report_date": "2020-09-06",
+            "day": 12.0,
+            "cable_wireline": 76037,
+            "power": 131769.0
+          },
+          {
+            "doc_id": "DOC-366724A1",
+            "report_date": "2020-09-07",
+            "day": 13.0,
+            "cable_wireline": 75510,
+            "power": 125653.0
+          },
+          {
+            "doc_id": "DOC-366749A1",
+            "report_date": "2020-09-08",
+            "day": 14.0,
+            "cable_wireline": 74181,
+            "power": 122069.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          9,
+          9,
+          10,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 334791,
+          "peak_report": 3,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 11.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 729205.0,
+          "peak_report": 2,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 12.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 5,
+          "power": {
+            "peak": 157654.0,
+            "peak_report": 7,
+            "t50": {
+              "days": 7.0,
+              "censored": true
+            },
+            "t90": {
+              "days": 7.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": null,
+          "lag_censored": true
+        }
+      },
+      {
+        "storm": "Sally",
+        "storm_key": "AL192020_2020-09-14",
+        "geography": "disaster area",
+        "cable_wording": "R2",
+        "reports": 7,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-366908A1",
+            "report_date": "2020-09-15",
+            "day": 0.0,
+            "cable_wireline": 1096,
+            "power": 6448.0
+          },
+          {
+            "doc_id": "DOC-366946A1",
+            "report_date": "2020-09-16",
+            "day": 1.0,
+            "cable_wireline": 88362,
+            "power": 452202.0
+          },
+          {
+            "doc_id": "DOC-366977A1",
+            "report_date": "2020-09-17",
+            "day": 2.0,
+            "cable_wireline": 156147,
+            "power": 395096.0
+          },
+          {
+            "doc_id": "DOC-367015A1",
+            "report_date": "2020-09-18",
+            "day": 3.0,
+            "cable_wireline": 217766,
+            "power": 318698.0
+          },
+          {
+            "doc_id": "DOC-367020A1",
+            "report_date": "2020-09-19",
+            "day": 4.0,
+            "cable_wireline": 157552,
+            "power": 200827.0
+          },
+          {
+            "doc_id": "DOC-367021A1",
+            "report_date": "2020-09-20",
+            "day": 5.0,
+            "cable_wireline": 111040,
+            "power": 111616.0
+          },
+          {
+            "doc_id": "DOC-367032A1",
+            "report_date": "2020-09-21",
+            "day": 6.0,
+            "cable_wireline": 47649,
+            "power": 54499.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 217766,
+          "peak_report": 3,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 452202.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 13,
+          "power": {
+            "peak": 448117.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 3.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 5.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Delta",
+        "storm_key": "AL262020_2020-10-08",
+        "geography": "disaster area",
+        "cable_wording": "R2",
+        "reports": 5,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-367454A1",
+            "report_date": "2020-10-10",
+            "day": 0.0,
+            "cable_wireline": 304992,
+            "power": 656741.0
+          },
+          {
+            "doc_id": "DOC-367456A1",
+            "report_date": "2020-10-11",
+            "day": 1.0,
+            "cable_wireline": 207603,
+            "power": 391180.0
+          },
+          {
+            "doc_id": "DOC-367465A1",
+            "report_date": "2020-10-12",
+            "day": 2.0,
+            "cable_wireline": 87446,
+            "power": 153393.0
+          },
+          {
+            "doc_id": "DOC-367488A1",
+            "report_date": "2020-10-13",
+            "day": 3.0,
+            "cable_wireline": 49824,
+            "power": 65665.0
+          },
+          {
+            "doc_id": "DOC-367541A1",
+            "report_date": "2020-10-14",
+            "day": 4.0,
+            "cable_wireline": 39256,
+            "power": 37609.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 304992,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 656741.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 9,
+          "power": {
+            "peak": 187120.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 3.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "disaster area",
+        "cable_wording": "R2",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-367859A1",
+            "report_date": "2020-10-29",
+            "day": 0.0,
+            "cable_wireline": 362327,
+            "power": 1849115.0
+          },
+          {
+            "doc_id": "DOC-367895A1",
+            "report_date": "2020-10-31",
+            "day": 2.0,
+            "cable_wireline": 149863,
+            "power": 177678.0
+          },
+          {
+            "doc_id": "DOC-367896A1",
+            "report_date": "2020-11-01",
+            "day": 3.042,
+            "cable_wireline": 131675,
+            "power": 109593.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          1,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 362327,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.042,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 1849115.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 19,
+          "power": {
+            "peak": 388412.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 3.042,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Ida",
+        "storm_key": "AL092021_2021-08-29",
+        "geography": "AL",
+        "cable_wording": "R2",
+        "reports": 5,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-375318A1",
+            "report_date": "2021-08-30",
+            "day": 0.0,
+            "cable_wireline": 478,
+            "power": 3104.0
+          },
+          {
+            "doc_id": "DOC-375367A1",
+            "report_date": "2021-08-31",
+            "day": 1.0,
+            "cable_wireline": 2427,
+            "power": 1869.0
+          },
+          {
+            "doc_id": "DOC-375403A1",
+            "report_date": "2021-09-01",
+            "day": 2.0,
+            "cable_wireline": 1125,
+            "power": 274.0
+          },
+          {
+            "doc_id": "DOC-375442A1",
+            "report_date": "2021-09-02",
+            "day": 3.0,
+            "cable_wireline": 1119,
+            "power": 282.0
+          },
+          {
+            "doc_id": "DOC-375487A1",
+            "report_date": "2021-09-03",
+            "day": 4.0,
+            "cable_wireline": 1119,
+            "power": 44.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 2427,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 3104.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": -1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 7,
+          "power": {
+            "peak": 3104.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 2.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": -1.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Ida",
+        "storm_key": "AL092021_2021-08-29",
+        "geography": "LA",
+        "cable_wording": "R2",
+        "reports": 22,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-375318A1",
+            "report_date": "2021-08-30",
+            "day": 0.0,
+            "cable_wireline": 338115,
+            "power": 1034459.0
+          },
+          {
+            "doc_id": "DOC-375367A1",
+            "report_date": "2021-08-31",
+            "day": 1.0,
+            "cable_wireline": 449407,
+            "power": 910669.0
+          },
+          {
+            "doc_id": "DOC-375403A1",
+            "report_date": "2021-09-01",
+            "day": 2.0,
+            "cable_wireline": 468674,
+            "power": 882778.0
+          },
+          {
+            "doc_id": "DOC-375442A1",
+            "report_date": "2021-09-02",
+            "day": 3.0,
+            "cable_wireline": 448557,
+            "power": 897970.0
+          },
+          {
+            "doc_id": "DOC-375487A1",
+            "report_date": "2021-09-03",
+            "day": 4.0,
+            "cable_wireline": 427587,
+            "power": 826016.0
+          },
+          {
+            "doc_id": "DOC-375489A1",
+            "report_date": "2021-09-04",
+            "day": 5.0,
+            "cable_wireline": 377041,
+            "power": 702997.0
+          },
+          {
+            "doc_id": "DOC-375490A1",
+            "report_date": "2021-09-05",
+            "day": 6.0,
+            "cable_wireline": 328139,
+            "power": 596983.0
+          },
+          {
+            "doc_id": "DOC-375504A1",
+            "report_date": "2021-09-06",
+            "day": 7.0,
+            "cable_wireline": 252699,
+            "power": 510632.0
+          },
+          {
+            "doc_id": "DOC-375534A1",
+            "report_date": "2021-09-07",
+            "day": 8.0,
+            "cable_wireline": 212079,
+            "power": 435482.0
+          },
+          {
+            "doc_id": "DOC-375568A1",
+            "report_date": "2021-09-08",
+            "day": 9.0,
+            "cable_wireline": 189824,
+            "power": 348937.0
+          },
+          {
+            "doc_id": "DOC-375605A1",
+            "report_date": "2021-09-09",
+            "day": 10.0,
+            "cable_wireline": 152940,
+            "power": 278402.0
+          },
+          {
+            "doc_id": "DOC-375667A1",
+            "report_date": "2021-09-10",
+            "day": 11.0,
+            "cable_wireline": 132188,
+            "power": 214256.0
+          },
+          {
+            "doc_id": "DOC-375678A1",
+            "report_date": "2021-09-11",
+            "day": 12.0,
+            "cable_wireline": 124453,
+            "power": 184144.0
+          },
+          {
+            "doc_id": "DOC-375679A1",
+            "report_date": "2021-09-12",
+            "day": 13.0,
+            "cable_wireline": 124005,
+            "power": 170111.0
+          },
+          {
+            "doc_id": "DOC-375697A1",
+            "report_date": "2021-09-13",
+            "day": 14.0,
+            "cable_wireline": 123805,
+            "power": 153682.0
+          },
+          {
+            "doc_id": "DOC-375741A1",
+            "report_date": "2021-09-14",
+            "day": 15.0,
+            "cable_wireline": 121663,
+            "power": 133955.0
+          },
+          {
+            "doc_id": "DOC-375778A1",
+            "report_date": "2021-09-15",
+            "day": 16.0,
+            "cable_wireline": 102376,
+            "power": 113631.0
+          },
+          {
+            "doc_id": "DOC-375808A1",
+            "report_date": "2021-09-16",
+            "day": 17.0,
+            "cable_wireline": 104417,
+            "power": 97919.0
+          },
+          {
+            "doc_id": "DOC-375845A1",
+            "report_date": "2021-09-17",
+            "day": 18.0,
+            "cable_wireline": 86935,
+            "power": 42931.0
+          },
+          {
+            "doc_id": "DOC-375855A1",
+            "report_date": "2021-09-18",
+            "day": 19.0,
+            "cable_wireline": 78137,
+            "power": 31551.0
+          },
+          {
+            "doc_id": "DOC-375856A1",
+            "report_date": "2021-09-19",
+            "day": 20.0,
+            "cable_wireline": 71369,
+            "power": 30685.0
+          },
+          {
+            "doc_id": "DOC-375878A1",
+            "report_date": "2021-09-20",
+            "day": 21.0,
+            "cable_wireline": 64925,
+            "power": 21955.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 468674,
+          "peak_report": 2,
+          "t50": {
+            "days": 6.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 19.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 1034459.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 7.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 17.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": -1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 12,
+          "power": {
+            "peak": 477813.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 10.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 18.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": -4.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Ida",
+        "storm_key": "AL092021_2021-08-29",
+        "geography": "MS",
+        "cable_wording": "R2",
+        "reports": 5,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-375318A1",
+            "report_date": "2021-08-30",
+            "day": 0.0,
+            "cable_wireline": 16106,
+            "power": 88924.0
+          },
+          {
+            "doc_id": "DOC-375367A1",
+            "report_date": "2021-08-31",
+            "day": 1.0,
+            "cable_wireline": 19224,
+            "power": 35098.0
+          },
+          {
+            "doc_id": "DOC-375403A1",
+            "report_date": "2021-09-01",
+            "day": 2.0,
+            "cable_wireline": 10909,
+            "power": 31577.0
+          },
+          {
+            "doc_id": "DOC-375442A1",
+            "report_date": "2021-09-02",
+            "day": 3.0,
+            "cable_wireline": 7127,
+            "power": 18337.0
+          },
+          {
+            "doc_id": "DOC-375487A1",
+            "report_date": "2021-09-03",
+            "day": 4.0,
+            "cable_wireline": 2157,
+            "power": 13921.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "cable_wireline": {
+          "peak": 19224,
+          "peak_report": 1,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 88924.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 59,
+          "power": {
+            "peak": 88924.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 4.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 1.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Ian",
+        "storm_key": "AL092022_2022-09-27",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-387679A1",
+            "report_date": "2022-09-28",
+            "day": 0.0,
+            "cable_wireline": 26716,
+            "power": 386349.0
+          },
+          {
+            "doc_id": "DOC-387727A1",
+            "report_date": "2022-09-29",
+            "day": 1.0,
+            "cable_wireline": 525966,
+            "power": 2321064.0
+          },
+          {
+            "doc_id": "DOC-387791A1",
+            "report_date": "2022-09-30",
+            "day": 2.0,
+            "cable_wireline": 457343,
+            "power": 1881684.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 525966,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": true
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 2321064.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 1.0,
+            "censored": true
+          },
+          "t90": {
+            "days": 1.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": null,
+        "lag_censored": true,
+        "fixed_footprint": {
+          "counties": 64,
+          "power": {
+            "peak": 2321064.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 1.0,
+              "censored": true
+            },
+            "t90": {
+              "days": 1.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": null,
+          "lag_censored": true
+        }
+      },
+      {
+        "storm": "Ian",
+        "storm_key": "AL092022_2022-09-27",
+        "geography": "disaster area",
+        "cable_wording": "R2",
+        "reports": 8,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-387842A1",
+            "report_date": "2022-10-03",
+            "day": 0.0,
+            "cable_wireline": 474706,
+            "power": 590116.0
+          },
+          {
+            "doc_id": "DOC-387891A1",
+            "report_date": "2022-10-04",
+            "day": 1.0,
+            "cable_wireline": 415640,
+            "power": 427055.0
+          },
+          {
+            "doc_id": "DOC-387932A1",
+            "report_date": "2022-10-05",
+            "day": 2.0,
+            "cable_wireline": 334708,
+            "power": 318263.0
+          },
+          {
+            "doc_id": "DOC-387977A1",
+            "report_date": "2022-10-06",
+            "day": 3.0,
+            "cable_wireline": 277687,
+            "power": 217275.0
+          },
+          {
+            "doc_id": "DOC-388021A1",
+            "report_date": "2022-10-07",
+            "day": 4.0,
+            "cable_wireline": 235153,
+            "power": 136501.0
+          },
+          {
+            "doc_id": "DOC-388037A1",
+            "report_date": "2022-10-08",
+            "day": 5.0,
+            "cable_wireline": 154941,
+            "power": 63443.0
+          },
+          {
+            "doc_id": "DOC-388038A1",
+            "report_date": "2022-10-09",
+            "day": 6.0,
+            "cable_wireline": 141505,
+            "power": 44107.0
+          },
+          {
+            "doc_id": "DOC-388051A1",
+            "report_date": "2022-10-10",
+            "day": 7.0,
+            "cable_wireline": 120310,
+            "power": 27542.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 474706,
+          "peak_report": 0,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 7.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 590116.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 6.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 3,
+          "power": {
+            "peak": 357254.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 4.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 7.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Idalia",
+        "storm_key": "AL102023_2023-08-29",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 6,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-396514A1",
+            "report_date": "2023-08-30",
+            "day": 0.0,
+            "cable_wireline": 58941,
+            "power": 223100.0
+          },
+          {
+            "doc_id": "DOC-396566A1",
+            "report_date": "2023-08-31",
+            "day": 1.0,
+            "cable_wireline": 57715,
+            "power": 144676.0
+          },
+          {
+            "doc_id": "DOC-396609A1",
+            "report_date": "2023-09-01",
+            "day": 2.0,
+            "cable_wireline": 4752,
+            "power": 70582.0
+          },
+          {
+            "doc_id": "DOC-396613A1",
+            "report_date": "2023-09-02",
+            "day": 3.0,
+            "cable_wireline": 4736,
+            "power": 46995.0
+          },
+          {
+            "doc_id": "DOC-396617A1",
+            "report_date": "2023-09-03",
+            "day": 4.0,
+            "cable_wireline": 2943,
+            "power": 30888.0
+          },
+          {
+            "doc_id": "DOC-396621A1",
+            "report_date": "2023-09-04",
+            "day": 5.0,
+            "cable_wireline": 522,
+            "power": 20428.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 58941,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": false
+          }
+        },
+        "power": {
+          "peak": 223100.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 13,
+          "power": {
+            "peak": 106220.0,
+            "peak_report": 1,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 4.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Beryl",
+        "storm_key": "AL022024_2024-07-08",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 6,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-403805A1",
+            "report_date": "2024-07-09",
+            "day": 0.0,
+            "cable_wireline": 803501,
+            "power": 1800047.0
+          },
+          {
+            "doc_id": "DOC-403846A1",
+            "report_date": "2024-07-10",
+            "day": 1.0,
+            "cable_wireline": 527700,
+            "power": 1363188.0
+          },
+          {
+            "doc_id": "DOC-403893A1",
+            "report_date": "2024-07-11",
+            "day": 2.0,
+            "cable_wireline": 455820,
+            "power": 1110083.0
+          },
+          {
+            "doc_id": "DOC-403926A1",
+            "report_date": "2024-07-12",
+            "day": 3.0,
+            "cable_wireline": 497793,
+            "power": 888669.0
+          },
+          {
+            "doc_id": "DOC-403935A1",
+            "report_date": "2024-07-13",
+            "day": 4.0,
+            "cable_wireline": 471792,
+            "power": 690899.0
+          },
+          {
+            "doc_id": "DOC-403941A1",
+            "report_date": "2024-07-14",
+            "day": 5.0,
+            "cable_wireline": 290117,
+            "power": 451646.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 803501,
+          "peak_report": 0,
+          "t50": {
+            "days": 5.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 1800047.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 5.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": 2.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 3,
+          "power": {
+            "peak": 1667371.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 3.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 5.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 2.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Debby",
+        "storm_key": "AL042024_2024-08-04",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 5,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-404487A1",
+            "report_date": "2024-08-05",
+            "day": 0.0,
+            "cable_wireline": 82858,
+            "power": 262023.0
+          },
+          {
+            "doc_id": "DOC-404525A1",
+            "report_date": "2024-08-06",
+            "day": 1.0,
+            "cable_wireline": 22422,
+            "power": 125301.0
+          },
+          {
+            "doc_id": "DOC-404555A1",
+            "report_date": "2024-08-07",
+            "day": 2.0,
+            "cable_wireline": 17344,
+            "power": 37253.0
+          },
+          {
+            "doc_id": "DOC-404595A1",
+            "report_date": "2024-08-08",
+            "day": 3.0,
+            "cable_wireline": 4875,
+            "power": 109277.0
+          },
+          {
+            "doc_id": "DOC-404643A1",
+            "report_date": "2024-08-09",
+            "day": 4.0,
+            "cable_wireline": 7408,
+            "power": 13098.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 82858,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 3.0,
+            "censored": false
+          }
+        },
+        "power": {
+          "peak": 262023.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 0.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 0,
+          "power": {
+            "peak": 0.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 1.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 0.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Francine",
+        "storm_key": "AL062024_2024-09-11",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-405443A1",
+            "report_date": "2024-09-12",
+            "day": 0.0,
+            "cable_wireline": 135980,
+            "power": 386211.0
+          },
+          {
+            "doc_id": "DOC-405482A1",
+            "report_date": "2024-09-13",
+            "day": 1.0,
+            "cable_wireline": 72939,
+            "power": 122618.0
+          },
+          {
+            "doc_id": "DOC-405502A1",
+            "report_date": "2024-09-14",
+            "day": 2.0,
+            "cable_wireline": 42261,
+            "power": 38489.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 135980,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 386211.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 1.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 2.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 30,
+          "power": {
+            "peak": 373981.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 1.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 2.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 1.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Helene",
+        "storm_key": "AL092024_2024-09-25",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 24,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-405827A1",
+            "report_date": "2024-09-26",
+            "day": 0.0,
+            "cable_wireline": 7278,
+            "power": 43211.0
+          },
+          {
+            "doc_id": "DOC-405876A1",
+            "report_date": "2024-09-27",
+            "day": 1.0,
+            "cable_wireline": 380087,
+            "power": 3245068.0
+          },
+          {
+            "doc_id": "DOC-405893A1",
+            "report_date": "2024-09-28",
+            "day": 2.0,
+            "cable_wireline": 1199087,
+            "power": 2935910.0
+          },
+          {
+            "doc_id": "DOC-405897A1",
+            "report_date": "2024-09-29",
+            "day": 3.0,
+            "cable_wireline": 1004610,
+            "power": 2393175.0
+          },
+          {
+            "doc_id": "DOC-405943A1",
+            "report_date": "2024-09-30",
+            "day": 4.0,
+            "cable_wireline": 886139,
+            "power": 1923421.0
+          },
+          {
+            "doc_id": "DOC-406055A1",
+            "report_date": "2024-10-01",
+            "day": 5.0,
+            "cable_wireline": 796999,
+            "power": 1401602.0
+          },
+          {
+            "doc_id": "DOC-406099A1",
+            "report_date": "2024-10-02",
+            "day": 6.0,
+            "cable_wireline": 654220,
+            "power": 1081621.0
+          },
+          {
+            "doc_id": "DOC-406144A1",
+            "report_date": "2024-10-03",
+            "day": 7.0,
+            "cable_wireline": 598411,
+            "power": 990205.0
+          },
+          {
+            "doc_id": "DOC-406197A1",
+            "report_date": "2024-10-04",
+            "day": 8.0,
+            "cable_wireline": 342375,
+            "power": 664672.0
+          },
+          {
+            "doc_id": "DOC-406202A1",
+            "report_date": "2024-10-05",
+            "day": 9.0,
+            "cable_wireline": 324549,
+            "power": 494706.0
+          },
+          {
+            "doc_id": "DOC-406206A1",
+            "report_date": "2024-10-06",
+            "day": 10.0,
+            "cable_wireline": 332701,
+            "power": 356259.0
+          },
+          {
+            "doc_id": "DOC-406257A1",
+            "report_date": "2024-10-07",
+            "day": 11.0,
+            "cable_wireline": 325348,
+            "power": 247681.0
+          },
+          {
+            "doc_id": "DOC-406312A1",
+            "report_date": "2024-10-08",
+            "day": 12.0,
+            "cable_wireline": 84085,
+            "power": 111316.0
+          },
+          {
+            "doc_id": "DOC-406403A1",
+            "report_date": "2024-10-09",
+            "day": 13.0,
+            "cable_wireline": 68602,
+            "power": 82865.0
+          },
+          {
+            "doc_id": "DOC-406461A1",
+            "report_date": "2024-10-10",
+            "day": 14.0,
+            "cable_wireline": 68520,
+            "power": 23032.0
+          },
+          {
+            "doc_id": "DOC-406495A1",
+            "report_date": "2024-10-11",
+            "day": 15.0,
+            "cable_wireline": 68948,
+            "power": 45339.0
+          },
+          {
+            "doc_id": "DOC-406511A1",
+            "report_date": "2024-10-12",
+            "day": 16.0,
+            "cable_wireline": 66172,
+            "power": 34859.0
+          },
+          {
+            "doc_id": "DOC-406521A1",
+            "report_date": "2024-10-13",
+            "day": 17.0,
+            "cable_wireline": 47219,
+            "power": 21999.0
+          },
+          {
+            "doc_id": "DOC-406529A1",
+            "report_date": "2024-10-14",
+            "day": 18.0,
+            "cable_wireline": 43696,
+            "power": 15717.0
+          },
+          {
+            "doc_id": "DOC-406585A1",
+            "report_date": "2024-10-15",
+            "day": 19.0,
+            "cable_wireline": 40963,
+            "power": 12262.0
+          },
+          {
+            "doc_id": "DOC-406641A1",
+            "report_date": "2024-10-16",
+            "day": 20.0,
+            "cable_wireline": 29314,
+            "power": 9830.0
+          },
+          {
+            "doc_id": "DOC-406692A1",
+            "report_date": "2024-10-17",
+            "day": 21.0,
+            "cable_wireline": 28826,
+            "power": 7651.0
+          },
+          {
+            "doc_id": "DOC-406759A1",
+            "report_date": "2024-10-18",
+            "day": 22.0,
+            "cable_wireline": 26989,
+            "power": 6484.0
+          },
+          {
+            "doc_id": "DOC-406771A1",
+            "report_date": "2024-10-19",
+            "day": 23.0,
+            "cable_wireline": 23236,
+            "power": 7074.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cable_wireline": {
+          "peak": 1199087,
+          "peak_report": 2,
+          "t50": {
+            "days": 5.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 10.0,
+            "censored": false
+          }
+        },
+        "power": {
+          "peak": 3245068.0,
+          "peak_report": 1,
+          "t50": {
+            "days": 4.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 10.0,
+            "censored": false
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 9,
+          "power": {
+            "peak": 301599.0,
+            "peak_report": 7,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 7.0,
+              "censored": false
+            }
+          },
+          "lag_t50_days": 3.0,
+          "lag_censored": false
+        }
+      },
+      {
+        "storm": "Milton",
+        "storm_key": "AL142024_2024-10-07",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 5,
+        "reports_without_county_rows": [],
+        "points": [
+          {
+            "doc_id": "DOC-406468A1",
+            "report_date": "2024-10-10",
+            "day": 0.0,
+            "cable_wireline": 1273354,
+            "power": 3295890.0
+          },
+          {
+            "doc_id": "DOC-406503A1",
+            "report_date": "2024-10-11",
+            "day": 1.0,
+            "cable_wireline": 1185677,
+            "power": 2340375.0
+          },
+          {
+            "doc_id": "DOC-406515A1",
+            "report_date": "2024-10-12",
+            "day": 2.0,
+            "cable_wireline": 642618,
+            "power": 1584427.0
+          },
+          {
+            "doc_id": "DOC-406525A1",
+            "report_date": "2024-10-13",
+            "day": 3.0,
+            "cable_wireline": 517221,
+            "power": 973435.0
+          },
+          {
+            "doc_id": "DOC-406535A1",
+            "report_date": "2024-10-14",
+            "day": 4.0,
+            "cable_wireline": 411360,
+            "power": 473012.0
+          }
+        ],
+        "counties_without_eaglei_coverage": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cable_wireline": {
+          "peak": 1273354,
+          "peak_report": 0,
+          "t50": {
+            "days": 3.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": true
+          }
+        },
+        "power": {
+          "peak": 3295890.0,
+          "peak_report": 0,
+          "t50": {
+            "days": 2.0,
+            "censored": false
+          },
+          "t90": {
+            "days": 4.0,
+            "censored": true
+          }
+        },
+        "lag_t50_days": 1.0,
+        "lag_censored": false,
+        "fixed_footprint": {
+          "counties": 52,
+          "power": {
+            "peak": 3295890.0,
+            "peak_report": 0,
+            "t50": {
+              "days": 2.0,
+              "censored": false
+            },
+            "t90": {
+              "days": 4.0,
+              "censored": true
+            }
+          },
+          "lag_t50_days": 1.0,
+          "lag_censored": false
+        }
+      }
+    ],
+    "not_eligible": [
+      {
+        "storm": "Irma",
+        "storm_key": "AL112017_2017-09-06",
+        "geography": "disaster area",
+        "cable_wording": "R1",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "reason": "the cable/wireline peak is the last report"
+      },
+      {
+        "storm": "Nate",
+        "storm_key": "AL162017_2017-10-08",
+        "geography": "disaster area",
+        "cable_wording": "R1",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Barry",
+        "storm_key": "AL022019_2019-07-12",
+        "geography": "LA",
+        "cable_wording": "R2",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Barry",
+        "storm_key": "AL022019_2019-07-12",
+        "geography": "MS",
+        "cable_wording": "R2",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Dorian",
+        "storm_key": "AL052019_2019-08-27",
+        "geography": "GA",
+        "cable_wording": "R2",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Dorian",
+        "storm_key": "AL052019_2019-08-27",
+        "geography": "NC",
+        "cable_wording": "R2",
+        "reports": 3,
+        "reports_without_county_rows": [],
+        "reason": "the cable/wireline peak is the last report"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "AL",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "FL",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "GA",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "LA",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "MS",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "NC",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Zeta",
+        "storm_key": "AL282020_2020-10-28",
+        "geography": "SC",
+        "cable_wording": "R2",
+        "reports": 1,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Nicholas",
+        "storm_key": "AL142021_2021-09-14",
+        "geography": "TX",
+        "cable_wording": "R2",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Ian",
+        "storm_key": "AL092022_2022-09-27",
+        "geography": "FL",
+        "cable_wording": "R2",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Ian",
+        "storm_key": "AL092022_2022-09-27",
+        "geography": "SC",
+        "cable_wording": "R2",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      },
+      {
+        "storm": "Nicole",
+        "storm_key": "AL172022_2022-11-09",
+        "geography": "disaster area",
+        "cable_wording": "R3",
+        "reports": 2,
+        "reports_without_county_rows": [],
+        "reason": "fewer than 3 reports"
+      }
+    ],
+    "sensitivity_zero_cable_series_excluded": {
+      "label": "Sensitivity: excluding series whose cable figure is zero in every report",
+      "excluded": [
+        "Florence (Virginia)"
+      ],
+      "n_series": 25,
+      "lag_t50_days": {
+        "n": 21,
+        "median": 0.979,
+        "min": -1.0,
+        "max": 2.0
+      },
+      "fixed_footprint_lag_t50_days": {
+        "n": 20,
+        "median": 0.4895,
+        "min": -4.0,
+        "max": 3.0
+      }
+    }
   }
 }

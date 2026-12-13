@@ -2,8 +2,8 @@
   "profile": "data-package",
   "name": "when-the-network-goes-dark-data",
   "title": "When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code)",
-  "version": "4.0.1",
-  "created": "2026-12-02T12:00:00-06:00",
+  "version": "5.0.0",
+  "created": "2026-12-13T12:00:00-06:00",
   "homepage": "https://thresholddatasciences.com/analysis/when-the-network-goes-dark/",
   "description": "County-by-report panel of FCC Disaster Information Reporting System (DIRS) cell-site outages for 22 Atlantic hurricanes and tropical storms in ten Gulf and Southeast states, 2017-2026, checked against each report's printed totals, with the inputs and code that rebuild it.",
   "keywords": [
@@ -74,7 +74,7 @@
           {
             "name": "rule_period",
             "type": "string",
-            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present).",
+            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present).",
             "limitations": "Descriptive grouping only; periods differ in storms, hazards and filers."
           },
           {
@@ -285,7 +285,7 @@
           {
             "name": "rule_period",
             "type": "string",
-            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present).",
+            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present).",
             "limitations": "Blank for storms not in the panel."
           },
           {
@@ -405,7 +405,7 @@
           {
             "name": "rule_period",
             "type": "string",
-            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present).",
+            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present).",
             "limitations": "Descriptive grouping only; periods differ in storms, hazards and filers."
           },
           {
@@ -964,7 +964,7 @@
           {
             "name": "rule_period",
             "type": "string",
-            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present).",
+            "description": "FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present).",
             "limitations": "Descriptive grouping only; periods differ in storms, hazards and filers."
           },
           {
@@ -1574,7 +1574,7 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "title": "Cable and wireline subscribers out, per DIRS report",
-      "description": "One row per report and area, from the reports' Cable Systems and Wireline section, with the previous-day check. Built by code/src/17_cable_wireline.py. Exploratory (addendum 4.x-1, v3.2.0): a descriptive context table; no published result reads it, and no association with cell outages has been computed.",
+      "description": "One row per report and area, from the reports' Cable Systems and Wireline section, with the previous-day check. Kept for continuity: since 5.0.0 code/src/17_cable_wireline.py builds it from the main table, data/modules/wireline_psap/cable_wireline.csv (the module's checked extraction, which also has at_least), with the same rows and figures; until 4.0.1 step 17 read the reports itself and missed three reports' figures and 16 previous-day figures (corrected in 5.0.0; ERRATA.md). results.json chapter_3 cable_wireline_subs_out_at_peak reads it where a peak report prints the figure by state only. Exploratory (addendum 4.x-1, v3.2.0): a descriptive context table; no published result reads it, and no association with cell outages has been computed.",
       "schema": {
         "fields": [
           {
@@ -1623,12 +1623,12 @@
           {
             "name": "form",
             "type": "string",
-            "description": "How it is printed: sentence, code table, name list or colon list ('and sentence' when the same figure is printed twice)."
+            "description": "How it is printed: sentence, code table (the module's state table), name list (state names on one line, figures on the next) or colon list ('State: N'; both the module's state list), or none (no figure; area 'none printed')."
           },
           {
             "name": "source",
             "type": "string",
-            "description": "Which file the figure was read from: txt or pdf."
+            "description": "pdf: since 5.0.0 every figure is the module's reading of the report PDF (until 4.0.1, txt or pdf: which file step 17 read)."
           },
           {
             "name": "previous_day_printed",
@@ -1671,8 +1671,8 @@
           ""
         ]
       },
-      "hash": "sha256:1cf1597fb3dd98ae83fb1bae8698a31436dae10cb1562a04ff74f4d7d04f7a06",
-      "bytes": 25449
+      "hash": "sha256:2a8b83353ef3a583d5494c56d82a509be3740cd427f02a05f08b7ba98fc6ba27",
+      "bytes": 26559
     },
     {
       "name": "fema_ia_county_storm",
@@ -3083,8 +3083,8 @@
           ""
         ]
       },
-      "hash": "sha256:ef5b204b03ef3d7fe960de254bd68c1bf84e2a6f382d82241b95a26aed67266d",
-      "bytes": 34317
+      "hash": "sha256:46b274916470f3b1a852e3a176402dbf9c09cf5f6f6ffc82319452bad9481f55",
+      "bytes": 34059
     },
     {
       "name": "storm_inventory",
@@ -3382,14 +3382,979 @@
       "bytes": 5166
     },
     {
+      "name": "wireline_psap_cable_wireline",
+      "path": "data/modules/wireline_psap/cable_wireline.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Cable and wireline subscribers out of service, per report",
+      "description": "One row per report and geography as printed in the reports' 'Cable Systems and Wireline (Combined)' section, read from the PDFs by code/src/25_wireline_psap.py. Subscribers out as reported in aggregate; not attributable to any provider; no county figures exist and none is estimated. The main cable/wireline table: since 5.0.0 data/analysis/context/dirs_cable_wireline.csv is built from it by step 17 and kept for continuity.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "As printed: 'disaster area' (a figure for the whole reporting area, or for several named states together), a two-letter state code (a state table row, a state list item, or a sentence naming one state), or 'none printed' (the section prints no figure)."
+          },
+          {
+            "name": "states_named",
+            "type": "string",
+            "description": "For a 'disaster area' figure whose sentence names several states, their codes joined with ';'; else empty."
+          },
+          {
+            "name": "subscribers_out",
+            "type": "integer",
+            "description": "Cable and wireline subscribers out of service, as printed (commas removed). Empty where the report prints 'None' or no figure. Subscribers out as reported in aggregate; not attributable to any provider; never allocated to counties."
+          },
+          {
+            "name": "printed",
+            "type": "string",
+            "description": "The figure exactly as printed (for example '7,184,909' or 'None')."
+          },
+          {
+            "name": "at_least",
+            "type": "string",
+            "description": "y if printed as 'at least N' (2017 reports), a lower bound; else n."
+          },
+          {
+            "name": "form",
+            "type": "string",
+            "description": "sentence, state table, state list or statement only (no figure)."
+          },
+          {
+            "name": "previous_day_printed",
+            "type": "integer",
+            "description": "The previous day's figure the report prints for this geography ('down from N yesterday'); empty if none. Checked in checks.csv, never corrected."
+          },
+          {
+            "name": "shared_report",
+            "type": "string",
+            "description": "Empty unless the report is shared by two storms (Ida and Nicholas, from 2021-09-15): then which storm the figure is given to and why, by the cell-site rule (a state whose every county in the report is one storm's goes to that storm; otherwise it stays with the report's own storm, covering both, and is not split)."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:c0a9d4986db0d03dd9e9e7a1c1245ae025f272f5441ae1e12c709060a0c71862",
+      "bytes": 17407
+    },
+    {
+      "name": "wireline_psap_psap_status",
+      "path": "data/modules/wireline_psap/psap_status.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "PSAPs (911 call centres) by status, per report",
+      "description": "One row per report, geography and status as printed in the reports' '911 Services' section; code/src/25_wireline_psap.py. A PSAP the reports never name is not 'unaffected': PSAP status comes from 911 service providers' filings and the FCC's contacts with state 911 administrators and PSAPs.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "A two-letter state code where the report gives the state (a heading, 'in Louisiana', or a state after every PSAP named; PR and VI for Puerto Rico and the U.S. Virgin Islands), else 'disaster area'."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "The printed status, mapped to: down; rerouted with location; rerouted without location; rerouted, location not stated; operational without location; operational without location or number; operational with location; and, for statements that none are affected, down, rerouted (any) or affected (any) with psaps 0. Location means automatic location information (ALI)."
+          },
+          {
+            "name": "psaps",
+            "type": "integer",
+            "description": "PSAPs (911 call centres) in this status: the printed count where one is printed for this row, else the number of PSAPs named; 0 for a statement that there are none."
+          },
+          {
+            "name": "count_basis",
+            "type": "string",
+            "description": "printed (a count printed for this row), named (counted from the names listed) or none statement."
+          },
+          {
+            "name": "psaps_named",
+            "type": "string",
+            "description": "The PSAPs named for this row, as printed, joined with '; ' (public agencies; no provider is named)."
+          },
+          {
+            "name": "previous_day_printed",
+            "type": "integer",
+            "description": "The previous day's count printed for this row; empty if none."
+          },
+          {
+            "name": "note",
+            "type": "string",
+            "description": "partially re-routed, a secondary PSAP, evacuated, or a reroute in place before the storm, as printed."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:9f00532bbf756cf2c7e4cde7082fca6d4770975125ef664a501570f80f24468b",
+      "bytes": 44322
+    },
+    {
+      "name": "wireline_psap_dirs_footprint_changes",
+      "path": "data/modules/wireline_psap/dirs_footprint_changes.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Counties added and dropped between consecutive reports",
+      "description": "Per storm (keyed as the panel keys it, so the shared Ida and Nicholas reports give each storm its own counties), each county that a report adds to or drops from the previous report's county table, with both reports' dates and documents; code/src/29_footprint_eaglei.py. A dropped county is censored, not recovered.",
+      "schema": {
+        "fields": [
+          {
+            "name": "storm_key",
+            "type": "string",
+            "description": "NHC ID and DIRS activation date."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name."
+          },
+          {
+            "name": "previous_doc_id",
+            "type": "string",
+            "description": "The earlier report's FCC document ID."
+          },
+          {
+            "name": "previous_report_date",
+            "type": "string",
+            "description": "Its date."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The later report's FCC document ID: the source of the change."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "Its date."
+          },
+          {
+            "name": "change",
+            "type": "string",
+            "description": "added (in this report, not the previous one) or dropped (the reverse)."
+          },
+          {
+            "name": "state",
+            "type": "string",
+            "description": "State."
+          },
+          {
+            "name": "county",
+            "type": "string",
+            "description": "County as printed."
+          },
+          {
+            "name": "fips",
+            "type": "integer",
+            "description": "5-digit county FIPS code."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:30c9f904fe47d8a7e88c31324cfdc38decafb4c537b83dd80e1b6b8b0b33c52c",
+      "bytes": 269562
+    },
+    {
+      "name": "wireline_psap_eaglei_matched_to_dirs_area",
+      "path": "data/modules/wireline_psap/eaglei_matched_to_dirs_area.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "EAGLE-I customers out over each report's counties",
+      "description": "One row per report and storm: EAGLE-I customers (meters) out summed over exactly that report's counties of the storm at its as-of time, zero-filled first (EAGLE-I omits zero rows; a county with EAGLE-I records but none within 30 minutes counts 0), with the counties that have no EAGLE-I coverage counted and listed, never filled; code/src/29_footprint_eaglei.py. No EAGLE-I release covers 2026, so Isaias has no sum.",
+      "schema": {
+        "fields": [
+          {
+            "name": "storm_key",
+            "type": "string",
+            "description": "NHC ID and DIRS activation date."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "FCC document ID."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "Report date."
+          },
+          {
+            "name": "as_of_utc",
+            "type": "string",
+            "description": "The report's as-of time (UTC), as matched by step 6."
+          },
+          {
+            "name": "counties",
+            "type": "integer",
+            "description": "Counties in the report's cell-site table for this storm."
+          },
+          {
+            "name": "counties_matched",
+            "type": "integer",
+            "description": "Counties with an EAGLE-I record within 30 minutes of the as-of time."
+          },
+          {
+            "name": "counties_zero_filled",
+            "type": "integer",
+            "description": "Counties with EAGLE-I records but none within 30 minutes, counted as 0."
+          },
+          {
+            "name": "counties_no_coverage",
+            "type": "integer",
+            "description": "Counties EAGLE-I does not cover (or no release), left out of the sum."
+          },
+          {
+            "name": "counties_low_coverage",
+            "type": "integer",
+            "description": "Counties whose state's EAGLE-I coverage is low or unknown (step 6's flag)."
+          },
+          {
+            "name": "customers_out",
+            "type": "integer",
+            "description": "EAGLE-I customers out, summed over the matched and zero-filled counties; empty with no release."
+          },
+          {
+            "name": "eaglei_release",
+            "type": "string",
+            "description": "True if an EAGLE-I release covers the report's year."
+          },
+          {
+            "name": "no_coverage_fips",
+            "type": "string",
+            "description": "The FIPS codes of the counties left out, joined with '; '."
+          },
+          {
+            "name": "area_includes_out_of_scope",
+            "type": "string",
+            "description": "The report's area includes places outside the ten study states."
+          },
+          {
+            "name": "report_shared_by_storms",
+            "type": "string",
+            "description": "The report is one of the FCC's combined reports for two storms."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:374f66d0c98a4046444f468c7da5e06c152a3a8329dbeee483164f509de90480",
+      "bytes": 22197
+    },
+    {
+      "name": "wireline_psap_psap_printed_totals",
+      "path": "data/modules/wireline_psap/psap_printed_totals.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "PSAP totals as printed",
+      "description": "Every printed PSAP total the rows can be checked against (checks.csv); code/src/25_wireline_psap.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "As in psap_status.csv; 'disaster area' for a total over every state the report covers."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "description": "What the total counts: affected (any) for 'a total of N PSAPs affected', rerouted (any) for 'N PSAPs in <state> have their 911 calls rerouted', or one status, for a count printed for several states at once."
+          },
+          {
+            "name": "printed_total",
+            "type": "integer",
+            "description": "The total as printed (number words converted)."
+          },
+          {
+            "name": "previous_day_printed",
+            "type": "integer",
+            "description": "The previous day's total as printed ('same as yesterday' gives the same number; 'up from none yesterday' gives 0); empty if none."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:640d7e76467e2ae590d8a2e0b048a2f9daefbe183f72e16a441b9633e0905286",
+      "bytes": 3090
+    },
+    {
+      "name": "wireline_psap_unparsed",
+      "path": "data/modules/wireline_psap/unparsed.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "911 sentences not read",
+      "description": "Sentences of the 911 section that the extraction rules do not read (a status no category fits, or a sentence that changes an earlier one); left out of psap_status.csv, never guessed.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "section",
+            "type": "integer",
+            "description": "911 (the section the sentence is in)."
+          },
+          {
+            "name": "sentence",
+            "type": "string",
+            "description": "The sentence as printed."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:5306e695a59e7704c68fab47166bf9dd8051b4f1661ddfa6517cde2a32bed3e1",
+      "bytes": 2683
+    },
+    {
+      "name": "wireline_psap_second_extraction_comparison",
+      "path": "data/modules/wireline_psap/second_extraction_comparison.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "First extraction against the second, field by field",
+      "description": "Step 25's rows against step 26's (code/src/26_wireline_psap_second.py: written separately from the same spec, docs/wireline_psap_spec.md, reading the PDFs with a different library); code/src/27_wireline_psap_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "table",
+            "type": "string",
+            "description": "Which module table."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "key",
+            "type": "string",
+            "description": "The row's key within the report (geography and status, form or scope)."
+          },
+          {
+            "name": "field",
+            "type": "string",
+            "description": "The field compared, or (row) for a row in one extraction only."
+          },
+          {
+            "name": "first",
+            "type": "string",
+            "description": "Step 25's value."
+          },
+          {
+            "name": "second",
+            "type": "string",
+            "description": "Step 26's value."
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "match, differs, first only or second only."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:1e629d6b86e2be57a3fb50eae3388aa52cf602129ac40fb4046d319a7cad8fcc",
+      "bytes": 233763
+    },
+    {
+      "name": "wireline_psap_checks",
+      "path": "data/modules/wireline_psap/checks.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Checks against printed figures",
+      "description": "Each cable previous-day figure against the previous report; each printed PSAP total against its rows; each printed PSAP count against the names listed; each total's previous-day figure against the previous report; code/src/27_wireline_psap_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "check",
+            "type": "string",
+            "description": "Which check."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "key",
+            "type": "string",
+            "description": "The geography (and status or scope) checked."
+          },
+          {
+            "name": "printed",
+            "type": "integer",
+            "description": "The figure as printed."
+          },
+          {
+            "name": "found",
+            "type": "integer",
+            "description": "What the module's rows give."
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "match, differs, or no earlier figure to check against."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:89e89559514a00c8c3b552ce161e0f9222753b04dedf79ea1cfc57876f726525",
+      "bytes": 17077
+    },
+    {
+      "name": "wireline_psap_fcc_inconsistencies",
+      "path": "data/modules/wireline_psap/fcc_inconsistencies.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Checks that differ, with what reading the report found",
+      "description": "Every row of checks.csv that differs: an FCC inconsistency, logged and never corrected, or a sentence the rules do not read; code/src/27_wireline_psap_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "check",
+            "type": "string",
+            "description": "As in checks.csv."
+          },
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "key",
+            "type": "string",
+            "description": "As in checks.csv."
+          },
+          {
+            "name": "printed",
+            "type": "integer",
+            "description": "As in checks.csv."
+          },
+          {
+            "name": "found",
+            "type": "integer",
+            "description": "As in checks.csv."
+          },
+          {
+            "name": "result",
+            "type": "string",
+            "description": "differs."
+          },
+          {
+            "name": "reading",
+            "type": "string",
+            "description": "What reading the report found."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:1126a557425ea64fe6cab2a478b31ca56eea7d156653d70d75cf571cb70e4473",
+      "bytes": 3824
+    },
+    {
+      "name": "wireline_psap_external_check",
+      "path": "data/modules/wireline_psap/external_check.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "The module against figures the FCC states in text",
+      "description": "Each FCC narrative figure on cable/wireline subscribers or PSAPs that the project already holds (the 2017 season report, DOC-353805A1), against the module; code/src/27_wireline_psap_check.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Figure ID."
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "The FCC document and page."
+          },
+          {
+            "name": "fcc_text",
+            "type": "string",
+            "description": "The FCC's words."
+          },
+          {
+            "name": "fcc_value",
+            "type": "string",
+            "description": "The FCC's figure."
+          },
+          {
+            "name": "module",
+            "type": "string",
+            "description": "What the module gives, and from which report."
+          },
+          {
+            "name": "match",
+            "type": "string",
+            "description": "y, n or partial."
+          },
+          {
+            "name": "explanation",
+            "type": "string",
+            "description": "Why they differ, where they do."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:1cee6ba20a0580561caaa351cfaeac23375c774c453ede0c064d9a29ff4b26a0",
+      "bytes": 1453
+    },
+    {
+      "name": "wireline_psap_second_extraction_cable_wireline",
+      "path": "data/modules/wireline_psap/second_extraction/cable_wireline.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Second extraction: cable_wireline.csv",
+      "description": "The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "states_named",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "subscribers_out",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "printed",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "at_least",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "form",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "previous_day_printed",
+            "type": "integer",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:08b8db3b414426febd1962aa1e1eb14398dd61b47ed7a2c449a216ea49f03c07",
+      "bytes": 16782
+    },
+    {
+      "name": "wireline_psap_second_extraction_psap_status",
+      "path": "data/modules/wireline_psap/second_extraction/psap_status.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Second extraction: psap_status.csv",
+      "description": "The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "psaps",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "count_basis",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "psaps_named",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:88835391f93c241c0bfa80ba0fb62c5bac89eb0d93f374265aec76a480c11843",
+      "bytes": 43054
+    },
+    {
+      "name": "wireline_psap_second_extraction_psap_printed_totals",
+      "path": "data/modules/wireline_psap/second_extraction/psap_printed_totals.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Second extraction: psap_printed_totals.csv",
+      "description": "The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "geography",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "scope",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "printed_total",
+            "type": "integer",
+            "description": "See the resource description."
+          },
+          {
+            "name": "previous_day_printed",
+            "type": "integer",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:640d7e76467e2ae590d8a2e0b048a2f9daefbe183f72e16a441b9633e0905286",
+      "bytes": 3090
+    },
+    {
+      "name": "wireline_psap_second_extraction_unparsed",
+      "path": "data/modules/wireline_psap/second_extraction/unparsed.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "Second extraction: unparsed.csv",
+      "description": "The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "section",
+            "type": "string",
+            "description": "See the resource description."
+          },
+          {
+            "name": "sentence",
+            "type": "string",
+            "description": "See the resource description."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:4c488eac9b64d78647a838d9913c7b876af536a7a471ff3449c62cebbc2f5b7a",
+      "bytes": 2659
+    },
+    {
+      "name": "wireline_psap_inventory",
+      "path": "docs/wireline_psap_inventory.csv",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "title": "What each report prints on cable/wireline and PSAPs",
+      "description": "One row per in-scope report: whether its cable/wireline section prints a figure and at what geography (never by county), whether its 911 section prints PSAP status and in what form, the totals it prints, and the layout notes the parser needs; code/src/25_wireline_psap.py.",
+      "schema": {
+        "fields": [
+          {
+            "name": "doc_id",
+            "type": "string",
+            "description": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv."
+          },
+          {
+            "name": "storm",
+            "type": "string",
+            "description": "Storm name, as in the manifest."
+          },
+          {
+            "name": "nhc_id",
+            "type": "string",
+            "description": "The storm's NHC ID."
+          },
+          {
+            "name": "report_date",
+            "type": "string",
+            "description": "The report's date (YYYY-MM-DD), as in the manifest."
+          },
+          {
+            "name": "cable_printed",
+            "type": "string",
+            "description": "y if a cable/wireline figure is printed."
+          },
+          {
+            "name": "cable_geography",
+            "type": "string",
+            "description": "total, state, total and state, or none."
+          },
+          {
+            "name": "cable_form",
+            "type": "string",
+            "description": "The printed forms."
+          },
+          {
+            "name": "cable_total_printed",
+            "type": "string",
+            "description": "Each sentence figure as printed, with its geography."
+          },
+          {
+            "name": "psap_printed",
+            "type": "string",
+            "description": "y if the report prints PSAP status."
+          },
+          {
+            "name": "psap_form",
+            "type": "string",
+            "description": "counts by status, names by status, printed total, or none-affected statements only."
+          },
+          {
+            "name": "psap_geography",
+            "type": "string",
+            "description": "The geographies the PSAP status is printed for."
+          },
+          {
+            "name": "psap_totals_printed",
+            "type": "string",
+            "description": "The printed totals, with geography and scope."
+          },
+          {
+            "name": "layout_notes",
+            "type": "string",
+            "description": "What the parser needs to know about this report's layout."
+          },
+          {
+            "name": "as_of_time",
+            "type": "string",
+            "description": "The time of the report's 'as of' line, as printed ('not printed' if there is none)."
+          },
+          {
+            "name": "as_of_zone",
+            "type": "string",
+            "description": "The time zone printed with it (EDT, EST), or 'not printed'."
+          },
+          {
+            "name": "cause_columns",
+            "type": "string",
+            "description": "Where sites out by cause are printed: county rows (cause columns in the county tables), state total only, or none."
+          },
+          {
+            "name": "backup_column",
+            "type": "string",
+            "description": "The states whose county table has a 'Cell Sites Up but On Back-up Power' column, or none."
+          },
+          {
+            "name": "cable_wording",
+            "type": "string",
+            "description": "How the cable/wireline section defines its figure: R1 'users who get service from cable system or wireline providers', R2 'may include the loss of telephone, television, and/or Internet services', R3 'This includes the loss of ...', or none."
+          },
+          {
+            "name": "broadcast_printed",
+            "type": "string",
+            "description": "The Broadcast section's station counts as printed (its sentences, spaces normalised, without the lists of station call signs)."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      },
+      "hash": "sha256:f933e6687cc1997b237687d2165f9bd13f3f468e0ba5f9d3a800d35396fda7d9",
+      "bytes": 185980
+    },
+    {
       "name": "results",
       "path": "data/analysis/results.json",
       "format": "json",
       "mediatype": "application/json",
       "title": "Every number on the page",
       "description": "Chapter results with intervals, n and method, written by code/src/10_analysis.py (chapters 1-9) and 12_v2_analysis.py (chapters 10-14); floats to 10 significant digits.",
-      "hash": "sha256:72656de052629f961e3d8f47e587d5b06aa8e30aab1da13b8d96b40d6fa9e529",
-      "bytes": 978429
+      "hash": "sha256:33e7f1cc296fd39aaa21e60ff06f77696708dbfab30ce1a45e1ac90842752fa8",
+      "bytes": 1062572
     },
     {
       "name": "datasheet",
@@ -3398,8 +4363,8 @@
       "mediatype": "text/markdown",
       "title": "Datasheet for the dataset",
       "description": "Motivation, composition, collection, preprocessing, uses (and uses not supported), known limitations, distribution and maintenance, following Gebru et al.'s Datasheets for Datasets; every number generated from results.json or the data.",
-      "hash": "sha256:cf87125526df1433b48497cd669ae3f609e564de749bf4b7db5370472838839d",
-      "bytes": 30544
+      "hash": "sha256:22d6f39d6d8bed89735a5b28bedaed3fbaee3a00d15106500995be7e21fa2a16",
+      "bytes": 34106
     },
     {
       "name": "analysis_plan_as_committed",

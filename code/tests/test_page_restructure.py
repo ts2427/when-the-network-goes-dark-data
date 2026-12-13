@@ -128,7 +128,8 @@ def test_chapters_are_numbered_1_to_12_in_order_and_version_words_are_gone():
     audit = body[start:body.index("</details>", start)]
     reader = body.replace(audit, "")
     assert not re.search(r"(?i)version [12]\b|version 2\.1|What version 2 adds", reader)
-    assert new.count('<p class="tag-exploratory">Exploratory</p>') == 5  # old chapters 10 to 14
+    # old chapters 10 to 14, and since 5.0.0 the Explore page's cable/wireline and power chart (pre-registered lag)
+    assert new.count('<p class="tag-exploratory">Exploratory</p>') == 6
     for ref in re.findall(r"(?i)chapters? \d[^.;)]*", reader):  # every reference uses the page's numbers
         assert all(int(n) <= 12 for n in re.findall(r"\d+", ref)), ref
     assert "chapter 13" not in reader and "chapter 14" not in reader

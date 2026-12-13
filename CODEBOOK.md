@@ -14,7 +14,7 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 | `nhc_id` | string |  | National Hurricane Center storm ID (basin, number, year). |  |
 | `storm` | string |  | Storm name. | Not unique across years. |
 | `dirs_activation_date` | date |  | Date the FCC activated DIRS for the storm. |  |
-| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present). | Descriptive grouping only; periods differ in storms, hazards and filers. |
+| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present). | Descriptive grouping only; periods differ in storms, hazards and filers. |
 | `doc_id` | string |  | FCC EDOCS document number of the report. |  |
 | `report_date` | date |  | Date of the report. |  |
 | `as_of_utc` | datetime | UTC | The report's stated as-of time, in UTC. | Where the report prints none, set to 12:00 Eastern on the report date (as_of_imputed). |
@@ -50,7 +50,7 @@ Primary key: `storm_key`. Missing value code: empty cell.
 | `dirs_activation_date` | date |  | Date the FCC activated DIRS. |  |
 | `storm_key` | string |  | NHC ID and DIRS activation date. |  |
 | `storm` | string |  | Storm name. | Not unique across years. |
-| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present). | Blank for storms not in the panel. |
+| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present). | Blank for storms not in the panel. |
 | `landfall_utc` | datetime | UTC | Day 0: the first time the storm's 34-kt wind radii reach a study-state county (fallback: first study-state landfall at tropical-storm strength or above). | Defined from NHC best-track radii; see docs/decisions.md (2026-11-23). |
 | `landfall_source` | string |  | Which rule set day 0. |  |
 | `previous_landfall_utc` | datetime | UTC | Day 0 under the original rule (kept for chapter 8's comparison). | Superseded; not used for the main results. |
@@ -74,7 +74,7 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 | `nhc_id` | string |  | National Hurricane Center storm ID (basin, number, year). |  |
 | `storm` | string |  | Storm name. | Not unique across years. |
 | `dirs_activation_date` | date |  | Date the FCC activated DIRS for the storm. |  |
-| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present). | Descriptive grouping only; periods differ in storms, hazards and filers. |
+| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present). | Descriptive grouping only; periods differ in storms, hazards and filers. |
 | `doc_id` | string |  | FCC EDOCS document number of the report. |  |
 | `report_date` | date |  | Date of the report. |  |
 | `as_of_utc` | datetime | UTC | The report's stated as-of time, in UTC. | Where the report prints none, set to 12:00 Eastern on the report date (as_of_imputed). |
@@ -162,7 +162,7 @@ Primary key: `storm_key`, `doc_id`, `fips`. Missing value code: empty cell.
 | `nhc_id` | string |  | National Hurricane Center storm ID (basin, number, year). |  |
 | `storm` | string |  | Storm name. | Not unique across years. |
 | `dirs_activation_date` | date |  | Date the FCC activated DIRS for the storm. |  |
-| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) (2026-06-30 to present). | Descriptive grouping only; periods differ in storms, hazards and filers. |
+| `rule_period` | string |  | FCC rule period by activation date. P0: Voluntary DIRS, voluntary Framework (2016-01-01 to 2024-04-30); P1: MDRI in force, DIRS voluntary (2024-05-01 to 2025-02-19); P2: MDRI + mandatory DIRS (2025-02-20 to 2026-06-29); P3: Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) (2026-06-30 to present). | Descriptive grouping only; periods differ in storms, hazards and filers. |
 | `doc_id` | string |  | FCC EDOCS document number of the report. |  |
 | `report_date` | date |  | Date of the report. |  |
 | `as_of_utc` | datetime | UTC | The report's stated as-of time, in UTC. | Where the report prints none, set to 12:00 Eastern on the report date (as_of_imputed). |
@@ -257,7 +257,7 @@ Primary key: `release`, `fips`. Missing value code: empty cell.
 
 ## `data/analysis/context/dirs_cable_wireline.csv`
 
-One row per report and area, from the reports' Cable Systems and Wireline section, with the previous-day check. Built by code/src/17_cable_wireline.py. Exploratory (addendum 4.x-1, v3.2.0): a descriptive context table; no published result reads it, and no association with cell outages has been computed.
+One row per report and area, from the reports' Cable Systems and Wireline section, with the previous-day check. Kept for continuity: since 5.0.0 code/src/17_cable_wireline.py builds it from the main table, data/modules/wireline_psap/cable_wireline.csv (the module's checked extraction, which also has at_least), with the same rows and figures; until 4.0.1 step 17 read the reports itself and missed three reports' figures and 16 previous-day figures (corrected in 5.0.0; ERRATA.md). results.json chapter_3 cable_wireline_subs_out_at_peak reads it where a peak report prints the figure by state only. Exploratory (addendum 4.x-1, v3.2.0): a descriptive context table; no published result reads it, and no association with cell outages has been computed.
 
 Primary key: `storm_key`, `doc_id`, `area`, `form`. Missing value code: empty cell.
 
@@ -271,8 +271,8 @@ Primary key: `storm_key`, `doc_id`, `area`, `form`. Missing value code: empty ce
 | `area` | string |  | What the figure covers: 'disaster area' (the whole reporting area, or a sentence naming several states), a state's postal code (a state row, or a sentence naming one state), or 'none printed'. | The FCC's area changes during a storm; compare figures only within one area. |
 | `subscribers_out` | integer | subscribers | Cable and wireline subscribers out of service, as printed. | Blank where the report prints 'None' or no figure. Subscribers, not people or premises; not allocated to counties. No total is added up from state rows. |
 | `printed` | string |  | The figure as printed in the report. |  |
-| `form` | string |  | How it is printed: sentence, code table, name list or colon list ('and sentence' when the same figure is printed twice). |  |
-| `source` | string |  | Which file the figure was read from: txt or pdf. |  |
+| `form` | string |  | How it is printed: sentence, code table (the module's state table), name list (state names on one line, figures on the next) or colon list ('State: N'; both the module's state list), or none (no figure; area 'none printed'). |  |
+| `source` | string |  | pdf: since 5.0.0 every figure is the module's reading of the report PDF (until 4.0.1, txt or pdf: which file step 17 read). |  |
 | `previous_day_printed` | integer | subscribers | The previous-day figure the report prints ('up/down from N yesterday'). | Only where printed. |
 | `previous_report_value` | integer | subscribers | The previous report's figure for the same storm and area. |  |
 | `previous_day_check` | string |  | match, mismatch or 'no previous figure for this area' (blank where no previous-day figure is printed). | A mismatch is flagged, never corrected. |
@@ -717,6 +717,312 @@ Primary key: none. Missing value code: empty cell.
 | `purpose` | string |  | See the resource description. |  |
 | `part` | string |  | See the resource description. |  |
 
+## `data/modules/wireline_psap/cable_wireline.csv`
+
+One row per report and geography as printed in the reports' 'Cable Systems and Wireline (Combined)' section, read from the PDFs by code/src/25_wireline_psap.py. Subscribers out as reported in aggregate; not attributable to any provider; no county figures exist and none is estimated. The main cable/wireline table: since 5.0.0 data/analysis/context/dirs_cable_wireline.csv is built from it by step 17 and kept for continuity.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `geography` | string |  | As printed: 'disaster area' (a figure for the whole reporting area, or for several named states together), a two-letter state code (a state table row, a state list item, or a sentence naming one state), or 'none printed' (the section prints no figure). |  |
+| `states_named` | string |  | For a 'disaster area' figure whose sentence names several states, their codes joined with ';'; else empty. |  |
+| `subscribers_out` | integer |  | Cable and wireline subscribers out of service, as printed (commas removed). Empty where the report prints 'None' or no figure. Subscribers out as reported in aggregate; not attributable to any provider; never allocated to counties. |  |
+| `printed` | string |  | The figure exactly as printed (for example '7,184,909' or 'None'). |  |
+| `at_least` | string |  | y if printed as 'at least N' (2017 reports), a lower bound; else n. |  |
+| `form` | string |  | sentence, state table, state list or statement only (no figure). |  |
+| `previous_day_printed` | integer |  | The previous day's figure the report prints for this geography ('down from N yesterday'); empty if none. Checked in checks.csv, never corrected. |  |
+| `shared_report` | string |  | Empty unless the report is shared by two storms (Ida and Nicholas, from 2021-09-15): then which storm the figure is given to and why, by the cell-site rule (a state whose every county in the report is one storm's goes to that storm; otherwise it stays with the report's own storm, covering both, and is not split). |  |
+
+## `data/modules/wireline_psap/psap_status.csv`
+
+One row per report, geography and status as printed in the reports' '911 Services' section; code/src/25_wireline_psap.py. A PSAP the reports never name is not 'unaffected': PSAP status comes from 911 service providers' filings and the FCC's contacts with state 911 administrators and PSAPs.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `geography` | string |  | A two-letter state code where the report gives the state (a heading, 'in Louisiana', or a state after every PSAP named; PR and VI for Puerto Rico and the U.S. Virgin Islands), else 'disaster area'. |  |
+| `status` | string |  | The printed status, mapped to: down; rerouted with location; rerouted without location; rerouted, location not stated; operational without location; operational without location or number; operational with location; and, for statements that none are affected, down, rerouted (any) or affected (any) with psaps 0. Location means automatic location information (ALI). |  |
+| `psaps` | integer |  | PSAPs (911 call centres) in this status: the printed count where one is printed for this row, else the number of PSAPs named; 0 for a statement that there are none. |  |
+| `count_basis` | string |  | printed (a count printed for this row), named (counted from the names listed) or none statement. |  |
+| `psaps_named` | string |  | The PSAPs named for this row, as printed, joined with '; ' (public agencies; no provider is named). |  |
+| `previous_day_printed` | integer |  | The previous day's count printed for this row; empty if none. |  |
+| `note` | string |  | partially re-routed, a secondary PSAP, evacuated, or a reroute in place before the storm, as printed. |  |
+
+## `data/modules/wireline_psap/dirs_footprint_changes.csv`
+
+Per storm (keyed as the panel keys it, so the shared Ida and Nicholas reports give each storm its own counties), each county that a report adds to or drops from the previous report's county table, with both reports' dates and documents; code/src/29_footprint_eaglei.py. A dropped county is censored, not recovered.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `storm_key` | string |  | NHC ID and DIRS activation date. |  |
+| `storm` | string |  | Storm name. |  |
+| `previous_doc_id` | string |  | The earlier report's FCC document ID. |  |
+| `previous_report_date` | string |  | Its date. |  |
+| `doc_id` | string |  | The later report's FCC document ID: the source of the change. |  |
+| `report_date` | string |  | Its date. |  |
+| `change` | string |  | added (in this report, not the previous one) or dropped (the reverse). |  |
+| `state` | string |  | State. |  |
+| `county` | string |  | County as printed. |  |
+| `fips` | integer |  | 5-digit county FIPS code. |  |
+
+## `data/modules/wireline_psap/eaglei_matched_to_dirs_area.csv`
+
+One row per report and storm: EAGLE-I customers (meters) out summed over exactly that report's counties of the storm at its as-of time, zero-filled first (EAGLE-I omits zero rows; a county with EAGLE-I records but none within 30 minutes counts 0), with the counties that have no EAGLE-I coverage counted and listed, never filled; code/src/29_footprint_eaglei.py. No EAGLE-I release covers 2026, so Isaias has no sum.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `storm_key` | string |  | NHC ID and DIRS activation date. |  |
+| `storm` | string |  | Storm name. |  |
+| `doc_id` | string |  | FCC document ID. |  |
+| `report_date` | string |  | Report date. |  |
+| `as_of_utc` | string |  | The report's as-of time (UTC), as matched by step 6. |  |
+| `counties` | integer |  | Counties in the report's cell-site table for this storm. |  |
+| `counties_matched` | integer |  | Counties with an EAGLE-I record within 30 minutes of the as-of time. |  |
+| `counties_zero_filled` | integer |  | Counties with EAGLE-I records but none within 30 minutes, counted as 0. |  |
+| `counties_no_coverage` | integer |  | Counties EAGLE-I does not cover (or no release), left out of the sum. |  |
+| `counties_low_coverage` | integer |  | Counties whose state's EAGLE-I coverage is low or unknown (step 6's flag). |  |
+| `customers_out` | integer |  | EAGLE-I customers out, summed over the matched and zero-filled counties; empty with no release. |  |
+| `eaglei_release` | string |  | True if an EAGLE-I release covers the report's year. |  |
+| `no_coverage_fips` | string |  | The FIPS codes of the counties left out, joined with '; '. |  |
+| `area_includes_out_of_scope` | string |  | The report's area includes places outside the ten study states. |  |
+| `report_shared_by_storms` | string |  | The report is one of the FCC's combined reports for two storms. |  |
+
+## `data/modules/wireline_psap/psap_printed_totals.csv`
+
+Every printed PSAP total the rows can be checked against (checks.csv); code/src/25_wireline_psap.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `geography` | string |  | As in psap_status.csv; 'disaster area' for a total over every state the report covers. |  |
+| `scope` | string |  | What the total counts: affected (any) for 'a total of N PSAPs affected', rerouted (any) for 'N PSAPs in <state> have their 911 calls rerouted', or one status, for a count printed for several states at once. |  |
+| `printed_total` | integer |  | The total as printed (number words converted). |  |
+| `previous_day_printed` | integer |  | The previous day's total as printed ('same as yesterday' gives the same number; 'up from none yesterday' gives 0); empty if none. |  |
+
+## `data/modules/wireline_psap/unparsed.csv`
+
+Sentences of the 911 section that the extraction rules do not read (a status no category fits, or a sentence that changes an earlier one); left out of psap_status.csv, never guessed.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `section` | integer |  | 911 (the section the sentence is in). |  |
+| `sentence` | string |  | The sentence as printed. |  |
+
+## `data/modules/wireline_psap/second_extraction_comparison.csv`
+
+Step 25's rows against step 26's (code/src/26_wireline_psap_second.py: written separately from the same spec, docs/wireline_psap_spec.md, reading the PDFs with a different library); code/src/27_wireline_psap_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `table` | string |  | Which module table. |  |
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `key` | string |  | The row's key within the report (geography and status, form or scope). |  |
+| `field` | string |  | The field compared, or (row) for a row in one extraction only. |  |
+| `first` | string |  | Step 25's value. |  |
+| `second` | string |  | Step 26's value. |  |
+| `result` | string |  | match, differs, first only or second only. |  |
+
+## `data/modules/wireline_psap/checks.csv`
+
+Each cable previous-day figure against the previous report; each printed PSAP total against its rows; each printed PSAP count against the names listed; each total's previous-day figure against the previous report; code/src/27_wireline_psap_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `check` | string |  | Which check. |  |
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `key` | string |  | The geography (and status or scope) checked. |  |
+| `printed` | integer |  | The figure as printed. |  |
+| `found` | integer |  | What the module's rows give. |  |
+| `result` | string |  | match, differs, or no earlier figure to check against. |  |
+
+## `data/modules/wireline_psap/fcc_inconsistencies.csv`
+
+Every row of checks.csv that differs: an FCC inconsistency, logged and never corrected, or a sentence the rules do not read; code/src/27_wireline_psap_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `check` | string |  | As in checks.csv. |  |
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `key` | string |  | As in checks.csv. |  |
+| `printed` | integer |  | As in checks.csv. |  |
+| `found` | integer |  | As in checks.csv. |  |
+| `result` | string |  | differs. |  |
+| `reading` | string |  | What reading the report found. |  |
+
+## `data/modules/wireline_psap/external_check.csv`
+
+Each FCC narrative figure on cable/wireline subscribers or PSAPs that the project already holds (the 2017 season report, DOC-353805A1), against the module; code/src/27_wireline_psap_check.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `id` | string |  | Figure ID. |  |
+| `source` | string |  | The FCC document and page. |  |
+| `fcc_text` | string |  | The FCC's words. |  |
+| `fcc_value` | string |  | The FCC's figure. |  |
+| `module` | string |  | What the module gives, and from which report. |  |
+| `match` | string |  | y, n or partial. |  |
+| `explanation` | string |  | Why they differ, where they do. |  |
+
+## `data/modules/wireline_psap/second_extraction/cable_wireline.csv`
+
+The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `storm` | string |  | See the resource description. |  |
+| `report_date` | string |  | See the resource description. |  |
+| `geography` | string |  | See the resource description. |  |
+| `states_named` | string |  | See the resource description. |  |
+| `subscribers_out` | integer |  | See the resource description. |  |
+| `printed` | string |  | See the resource description. |  |
+| `at_least` | string |  | See the resource description. |  |
+| `form` | string |  | See the resource description. |  |
+| `previous_day_printed` | integer |  | See the resource description. |  |
+
+## `data/modules/wireline_psap/second_extraction/psap_status.csv`
+
+The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `storm` | string |  | See the resource description. |  |
+| `report_date` | string |  | See the resource description. |  |
+| `geography` | string |  | See the resource description. |  |
+| `status` | string |  | See the resource description. |  |
+| `psaps` | integer |  | See the resource description. |  |
+| `count_basis` | string |  | See the resource description. |  |
+| `psaps_named` | string |  | See the resource description. |  |
+
+## `data/modules/wireline_psap/second_extraction/psap_printed_totals.csv`
+
+The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `storm` | string |  | See the resource description. |  |
+| `report_date` | string |  | See the resource description. |  |
+| `geography` | string |  | See the resource description. |  |
+| `scope` | string |  | See the resource description. |  |
+| `printed_total` | integer |  | See the resource description. |  |
+| `previous_day_printed` | integer |  | See the resource description. |  |
+
+## `data/modules/wireline_psap/second_extraction/unparsed.csv`
+
+The module's second extraction (code/src/26_wireline_psap_second.py), coded separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs with a different library; compared with the first in second_extraction_comparison.csv. The first extraction's tables are the module's published values.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | See the resource description. |  |
+| `section` | string |  | See the resource description. |  |
+| `sentence` | string |  | See the resource description. |  |
+
+## `docs/wireline_psap_inventory.csv`
+
+One row per in-scope report: whether its cable/wireline section prints a figure and at what geography (never by county), whether its 911 section prints PSAP status and in what form, the totals it prints, and the layout notes the parser needs; code/src/25_wireline_psap.py.
+
+Primary key: none. Missing value code: empty cell.
+
+| Variable | Type | Unit | Description | Limitations |
+|---|---|---|---|---|
+| `doc_id` | string |  | The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv. |  |
+| `storm` | string |  | Storm name, as in the manifest. |  |
+| `nhc_id` | string |  | The storm's NHC ID. |  |
+| `report_date` | string |  | The report's date (YYYY-MM-DD), as in the manifest. |  |
+| `cable_printed` | string |  | y if a cable/wireline figure is printed. |  |
+| `cable_geography` | string |  | total, state, total and state, or none. |  |
+| `cable_form` | string |  | The printed forms. |  |
+| `cable_total_printed` | string |  | Each sentence figure as printed, with its geography. |  |
+| `psap_printed` | string |  | y if the report prints PSAP status. |  |
+| `psap_form` | string |  | counts by status, names by status, printed total, or none-affected statements only. |  |
+| `psap_geography` | string |  | The geographies the PSAP status is printed for. |  |
+| `psap_totals_printed` | string |  | The printed totals, with geography and scope. |  |
+| `layout_notes` | string |  | What the parser needs to know about this report's layout. |  |
+| `as_of_time` | string |  | The time of the report's 'as of' line, as printed ('not printed' if there is none). |  |
+| `as_of_zone` | string |  | The time zone printed with it (EDT, EST), or 'not printed'. |  |
+| `cause_columns` | string |  | Where sites out by cause are printed: county rows (cause columns in the county tables), state total only, or none. |  |
+| `backup_column` | string |  | The states whose county table has a 'Cell Sites Up but On Back-up Power' column, or none. |  |
+| `cable_wording` | string |  | How the cable/wireline section defines its figure: R1 'users who get service from cable system or wireline providers', R2 'may include the loss of telephone, television, and/or Internet services', R3 'This includes the loss of ...', or none. |  |
+| `broadcast_printed` | string |  | The Broadcast section's station counts as printed (its sentences, spaces normalised, without the lists of station call signs). |  |
+
+## Corrections to the cable and wireline figures (5.0.0)
+
+`data/analysis/context/dirs_cable_wireline.csv` and `results.json` chapter_3 as released in 4.0.1, against the report PDFs. Each row: the report (doc_id) and the line it prints, the value before and after, and why step 17's own extraction (used until 4.0.1) missed it. The same rows are in `ERRATA.md` and the CHANGELOG.
+
+| Report and PDF line | Before | After | Why |
+|---|---|---|---|
+| context/dirs_cable_wireline.csv, Ida DOC-375778A1 (2021-09-15): "Louisiana Texas / 102,376 12,461" | none printed | LA 102,376 (Ida); TX 12,461 (Nicholas) | Step 17's state-list pattern needed "by state in the disaster area;"; this report adds "in Louisiana and Texas" before the semicolon. |
+| context/dirs_cable_wireline.csv, Ida DOC-375808A1 (2021-09-16): "Louisiana Texas / 104,417 23,416" | none printed | LA 104,417 (Ida); TX 23,416 (Nicholas) | Step 17's state-list pattern needed "by state in the disaster area;"; this report adds "in Louisiana and Texas" before the semicolon. |
+| context/dirs_cable_wireline.csv, Zeta DOC-367882A1 (2020-10-30): state table "AL 110,054 FL 1,434 GA 86,256 LA 181,885 MS 52,841 NC 126,416 SC 45,248" | AL 110,054 only | FL 1,434; GA 86,256; LA 181,885; MS 52,841; NC 126,416; SC 45,248 added | The report's text file has no cable section, and step 17's PDF reading put the FL to SC rows after the page number "10", away from the table header. |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346381A1 (2017-08-28): "There are at least 189,487 subscribers (up from at least 148,565 yesterday) out of service in the affected area." | blank | 148,565 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346419A1 (2017-08-29): "There are at least 283,593 subscribers (up from at least 189,487 yesterday) out of service in the affected area." | blank | 189,487 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346445A1 (2017-08-30): "There are at least 267,426 subscribers (down from at least 283,593 yesterday) out of service in the affected area." | blank | 283,593 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346455A1 (2017-08-31): "There are at least 270,139 subscribers (slightly up from at least 267,426 yesterday) out of service in the affected area." | blank | 267,426 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346475A1 (2017-09-01): "There are at least 238,259 subscribers (down from at least 270,139 yesterday) out of service in the affected area." | blank | 270,139 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346477A1 (2017-09-02): "There are at least 197,142 subscribers (down from at least 238,259 yesterday) out of service in the affected area." | blank | 238,259 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346478A1 (2017-09-03): "There are at least 164,544 subscribers (down from at least 179,981 yesterday) out of service in the affected area." | blank | 179,981 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346482A1 (2017-09-04): "There are at least 158,086 subscribers (down from at least 164,544 yesterday) out of service in the affected area." | blank | 164,544 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346499A1 (2017-09-05): "There are at least 153,850 subscribers (down from at least 158,086 yesterday) out of service in the affected area." | blank | 158,086 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346759A1 (2017-09-16): "There are at least 1,308,186 (down from at least 1,691,484 yesterday) subscribers out of service in the affected areas in Florida." | blank | 1,691,484 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346761A1 (2017-09-17): "There are at least 1,115,752 (down from at least 1,308,186 yesterday) subscribers out of service in the affected areas in Florida." | blank | 1,308,186 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346768A1 (2017-09-18): "There are at least 893,409 (down from at least 1,115,752 yesterday) subscribers out of service in the affected areas in Florida." | blank | 1,115,752 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Ian DOC-387727A1 (2022-09-29): "This is up from 26,716 subscribers out of service yesterday." | blank | 26,716 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Ian DOC-387791A1 (2022-09-30): "This is down from 525,966 subscribers out of service yesterday." | blank | 525,966 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Helene DOC-406099A1 (2024-10-02): "Cable and wireline companies reported 654,220 (down from 750,761) subscribers out of service in the disaster area." | blank | 750,761 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Helene DOC-406144A1 (2024-10-03): "Cable and wireline companies reported 598,411 (down from 654,220) subscribers out of service in the disaster area." | blank | 654,220 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv source column (118 rows) | txt | pdf | Every figure now comes from the module, which reads the PDFs only. |
+| results.json chapter_3 > storms > Florence > cable_wireline_subs_out_at_peak (peak report 2018-09-15; cable_peak_basis "sum of printed states") | blank | 74,622 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Michael > cable_wireline_subs_out_at_peak (peak report 2018-10-11; cable_peak_basis "sum of printed states") | blank | 264,169 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Barry > cable_wireline_subs_out_at_peak (peak report 2019-07-14; cable_peak_basis "sum of printed states") | blank | 44,249 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Dorian > cable_wireline_subs_out_at_peak (peak report 2019-09-06; cable_peak_basis "sum of printed states") | blank | 147,772 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Ida > cable_wireline_subs_out_at_peak (peak report 2021-08-30; cable_peak_basis "sum of printed states") | blank | 354,699 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Nicholas > cable_wireline_subs_out_at_peak (peak report 2021-09-15, shared with Ida; cable_peak_basis "Texas only; Louisiana figure covers both storms and stays with Ida") | blank | 12,461 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| context/dirs_cable_wireline.csv previous_day_check, Harvey DOC-346478A1 (2017-09-03): printed previous day 179,981; previous report 197,142 | blank | mismatch (179,981 printed; 197,142 in the previous report) | An FCC inconsistency, flagged and kept as printed; the check could not run while the previous-day figure was blank. |
+| context/dirs_cable_wireline.csv previous_day_check, Helene DOC-406099A1 (2024-10-02): printed previous day 750,761; previous report 796,999 | blank | mismatch (750,761 printed; 796,999 in the previous report) | An FCC inconsistency, flagged and kept as printed; the check could not run while the previous-day figure was blank. |
+
 ## Cleaning levels (`clean_rows`)
 
 `clean_rows(panel, level)` in `code/src/load.py` (since 3.1.0) drops rows of the analysis-ready panel at one of two levels; it never changes a value. The main analysis uses every row except as noted; the flags behind each report's status are in `data/analysis/validation/validation_dirs.csv`.
@@ -781,10 +1087,10 @@ The rule periods in `rule_period` (by DIRS activation date) and which storms fal
 | Voluntary DIRS, voluntary Framework | 2016-01-01 | 2024-04-30 | Barry, Delta, Dorian, Florence, Harvey, Ian, Ida, Idalia, Irma, Laura, Michael, Nate, Nicholas, Nicole, Sally, Zeta |
 | MDRI in force, DIRS voluntary | 2024-05-01 | 2025-02-19 | Beryl, Debby, Francine, Helene, Milton |
 | MDRI + mandatory DIRS | 2025-02-20 | 2026-06-29 | none in scope |
-| Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect) | 2026-06-30 | open | Isaias |
+| Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely) | 2026-06-30 | open | Isaias |
 
 - **Mandatory DIRS (FCC 24-5).** The rule itself took effect April 11, 2024 (Federal Register 2024-07402), with compliance deferred; the order allowed compliance no earlier than November 30, 2024. The Federal Register notice 2025-00495 (90 FR 6839) was published on January 21, 2025 and reads: "Effective February 20, 2025. Compliance with 47 CFR 4.18 ... is required as of February 20, 2025." No storm in scope has a DIRS activation in that period.
-- **FCC 26-34.** 47 CFR 4.18 is the mandatory DIRS reporting rule itself. The Federal Register publication 2026-13155 (91 FR 39516, June 30, 2026) reads: "Effective June 30, 2026, except for amendatory instruction 3 (47 CFR 4.18), which is delayed indefinitely." In force from June 30, 2026 (amendatory instruction 2): daily reports from facilities-based providers even when nothing changed, no DIRS final report, and no reporting by providers without their own facilities (FCC 26-34, paras. 26 and 41). Delayed (instruction 3): the restated list of what each provider type reports and new paragraph (c), public safety voice and broadband networks, after Paperwork Reduction Act review and a Public Notice, not before November 30, 2026 (para. 52). The streamlined filing itself (a dynamic form, fewer fields, finer location) waits for changes to DIRS announced by a further Public Notice (para. 41); none was found in the Federal Register through 2026-11-25 (the FCC's own site refuses automated requests and was not checked). So the stored label "Streamlined DIRS (FCC 26-34)" overstates what was in force when Isaias 2026, the only storm after the date, was reported (October 2026); it is shown here as "Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not yet in effect)", and `results.json` keeps the stored label until the next major version.
+- **FCC 26-34.** 47 CFR 4.18 is the mandatory DIRS reporting rule itself. The Federal Register publication 2026-13155 (91 FR 39516, June 30, 2026) reads: "Effective June 30, 2026, except for amendatory instruction 3 (47 CFR 4.18), which is delayed indefinitely." In force from June 30, 2026 (amendatory instruction 2): daily reports from facilities-based providers even when nothing changed, no DIRS final report, and no reporting by providers without their own facilities (FCC 26-34, paras. 26 and 41). Delayed (instruction 3): the restated list of what each provider type reports and new paragraph (c), public safety voice and broadband networks, after Paperwork Reduction Act review and a Public Notice, not before November 30, 2026 (para. 52). The streamlined filing itself (a dynamic form, fewer fields, finer location) waits for changes to DIRS announced by a further Public Notice (para. 41); none was found in the Federal Register through 2026-12-13 (federalregister.gov, docket PS 21-346, searched 2026-12-13: after the rule itself, only two notices of petitions for reconsideration, 91 FR 64872 and its correction 91 FR 66069, October 2026, and no notice setting an effective date; the FCC's own site refuses automated requests and was not checked). So the stored label "Streamlined DIRS (FCC 26-34)" overstates what was in force when Isaias 2026, the only storm after the date, was reported (October 2026); it is shown here as "Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and public-safety networks paragraph, 47 CFR 4.18(a)(1)–(5) and (c), delayed indefinitely)". The stored label is kept in `results.json`, the panel and every published file in 5.0.0 as well (Tim's decision, 2026-12-13): it is a published value in every P3 row, changing it is not one of this release's corrections, and the displayed wording above says what was in force.
 - **Layout.** Every storm from Barry (2019) on, including Isaias, prints cause columns on county rows; backup-power columns appear from Ian (2022) on (and in a few earlier reports, table above). Isaias's reports carry the same county-row columns as 2024's (cause and backup power, table above).
 
 ## `data/analysis/results.json`

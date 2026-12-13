@@ -22,6 +22,10 @@ SIMILAR = 0.9  # the masked sentences must match this closely (difflib ratio)
 # The site commit whose page was 3.2.1's (the site's main until 4.0.0 was deployed, 2026-12-01). ERRATA lists what
 # changed on the page from 3.2.1 to 4.0.0, so it always compares against this page, not against whatever main holds.
 PAGE_3_2_1 = "14cbcce62b85dcf773f8ce3db20d46a0a9887f63"
+# The site commit deployed as 4.0.1 (2026-12-02), whose page ERRATA's 4.0.0 section was generated from. The section
+# lists the 4.0.0 corrections as printed then, so later wording (5.0.0's "printed by state only" in the peaks table)
+# must not drop a row from it: the new page is pinned too (5.0.0).
+PAGE_4_0_1 = "e25db8a271e2eae2a4da6d3097155940dca3d0df"
 
 
 def previous_page(site: Path, ref: str = PAGE_3_2_1) -> str:

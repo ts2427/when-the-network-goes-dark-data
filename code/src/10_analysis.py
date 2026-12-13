@@ -33,6 +33,7 @@ import sys
 import numpy as np
 import pandas as pd
 
+import shared_reports
 from config import INTERIM, MANIFEST, OUTPUT, PROCESSED, REGIMES, STUDY_STATES
 
 # ---- config block: every threshold and setting ----
@@ -115,8 +116,35 @@ def nulls_for_nonfinite(obj):
     return obj
 
 
-def write_chapter(path, key: str, content: dict) -> None:
+def shared_only_storms() -> tuple[set, set]:
+    """Storm keys and names whose every report is shared with another storm (Nicholas: its two reports are the FCC's
+    combined Ida and Nicholas reports). 5.0.0, Tim's decision of 2026-12-13."""
+    p = pd.read_parquet(PROCESSED / "panel.parquet", columns=["storm_key", "storm", "report_shared_by_storms"])
+    g = p.groupby(["storm_key", "storm"]).report_shared_by_storms.all()
+    keys = {k for (k, _), v in g.items() if v}
+    return keys, {s for (k, s), v in g.items() if v}
+
+
+def mark_shared(obj, keys: set, names: set, inside: bool = False):
+    """Add report_shared_by_storms: true to every figure (a dict with a value) of a storm whose figures all come from
+    shared reports, where the figure has no such field yet. Only adds a field: no value changes."""
+    if isinstance(obj, dict):
+        here = inside or obj.get("storm_key") in keys or (obj.get("storm") in names and "storm_key" not in obj)
+        if here and "value" in obj and "report_shared_by_storms" not in obj:
+            obj = {**obj, "report_shared_by_storms": True}
+        return {k: mark_shared(v, keys, names, here) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [mark_shared(v, keys, names, inside) for v in obj]
+    return obj
+
+
+def write_chapter(path, key: str, content: dict, shared: tuple | None = None) -> None:
+    """Write one results.json key. Reads no build file (5.0.0 CI fix): the pipeline passes shared, the storms whose
+    figures all come from shared reports (shared_only_storms(), computed once per run), and only then are their
+    figures marked report_shared_by_storms."""
     results = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if shared is not None:
+        content = mark_shared(content, *shared)
     results[key] = round_floats(content)
     results = nulls_for_nonfinite(results)
     # LF on every platform (until 3.2.1 Windows builds wrote CRLF, so the file's hash depended on the platform)
@@ -182,9 +210,36 @@ def median_across(values, draws: int = BOOTSTRAP_DRAWS, seed: int = SEED, unit: 
                min=v.min(), max=v.max())
 
 
+CABLE_TABLE = PROCESSED / "dirs_cable_wireline.csv"  # step 17, built from the module (steps 25 to 27) before step 10
+
+
+def cable_at_peak(doc_id: str, storm_key: str, area_figure) -> tuple:
+    """The peak report's cable/wireline figure and its basis (5.0.0, Tim's decisions of 2026-12-13): the area-wide figure
+    step 3 reads ("area total"); where the report prints the figure by state only, the sum of the printed state
+    figures ("sum of printed states"); (None, None) where it prints neither. In a report shared by two storms only the
+    states attributed to this storm count (step 17, by the cell-site rule), and the basis names what was left out
+    (Nicholas: "Texas only; Louisiana figure covers both storms and stays with Ida")."""
+    if not pd.isna(area_figure):
+        return float(area_figure), "area total"
+    c = pd.read_csv(CABLE_TABLE, dtype=str, keep_default_na=False)
+    states = c[(c.doc_id == doc_id) & c.area.str.fullmatch(r"[A-Z]{2}") & (c.subscribers_out != "")]
+    own, other = states[states.storm_key == storm_key], states[states.storm_key != storm_key]
+    if own.empty:
+        return None, None
+    value = float(own.subscribers_out.astype(int).sum())
+    if other.empty:
+        return value, "sum of printed states"
+    names = shared_reports.CODE_NAMES
+    own_names = " and ".join(names.get(a, a) for a in own.area)
+    other_names = " and ".join(names.get(a, a) for a in other.area)
+    return value, (f"{own_names} only; {other_names} figure covers both storms and stays with "
+                   f"{' and '.join(dict.fromkeys(other.storm))}")
+
+
 def storm_peak(p: pd.DataFrame, seed: int) -> dict:
     t = report_totals(p)
     pk = peak_report(t)
+    cable, basis = cable_at_peak(pk.doc_id, pk.storm_key, pk.cable_wireline_subs_out)
     b = bootstrap_peak(p, seed=seed)
     lo_c, hi_c = np.percentile(b["sites_out"], CI)
     lo_p, hi_p = np.nanpercentile(b["pct_out"], CI)
@@ -197,10 +252,15 @@ def storm_peak(p: pd.DataFrame, seed: int) -> dict:
         "sites_served_at_peak": num(pk.sites_served, n=pk.n_counties, unit="cell sites served", method="as printed"),
         "peak_days_since_landfall": num(pk.days_since_landfall, lo_t, hi_t, n=len(t), unit="days",
                                         method="snapshot time; true peak lies between the neighbouring snapshots"),
-        "cable_wireline_subs_out_at_peak": num(pk.cable_wireline_subs_out, n=1, unit="subscribers out (report area)",
-                                               method="as printed; no interval",
+        "cable_wireline_subs_out_at_peak": num(cable, n=1, unit="subscribers out (report area)",
+                                               method=("sum of the printed state figures; no interval"
+                                                       if basis == "sum of printed states" else
+                                                       "the printed state figures attributed to this storm in a shared "
+                                                       "report; no interval" if basis and " only; " in basis
+                                                       else "as printed; no interval"),
                                                area_includes_out_of_scope=bool(pk.area_includes_out_of_scope),
                                                report_shared_by_storms=bool(pk.report_shared_by_storms)),
+        "cable_peak_basis": basis,
         "max_pct_report_differs": bool(t.loc[t.pct_out.idxmax(), "doc_id"] != pk.doc_id),
         "n_reports": len(t),
     }
@@ -1677,7 +1737,7 @@ def chapter_9(panel: pd.DataFrame, storms: pd.DataFrame, results: dict) -> dict:
             "notes": ["Descriptive only: no regression, test, p-value, hazard ratio or adjusted difference between periods.",
                       "With few storms per period, this is association, not proof.",
                       "Times to 90% are given under both treatments of counties that leave the reports.",
-                      "Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's changes from June 30, 2026 (Federal Register publication). Checked 2026-11-22."]}
+                      "Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's exemption and end of the final report from June 30, 2026 (Federal Register 2026-13155; its revised reporting list is delayed indefinitely). Checked 2026-11-22."]}
 
 
 # ---- chapters 1 and 2: the data, and Isaias ----
@@ -1847,24 +1907,26 @@ def main():
     storms = pd.read_parquet(PROCESSED / "storms.parquet")
     manifest = pd.read_csv(MANIFEST)
     chapters = sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9"]
+    shared = shared_only_storms()  # once per run; passed to every write (write_chapter reads no build file)
     if "1" in chapters:
-        write_chapter(RESULTS, "chapter_1", chapter_1(panel, storms, manifest))
+        write_chapter(RESULTS, "chapter_1", chapter_1(panel, storms, manifest), shared=shared)
     if "2" in chapters:
-        write_chapter(RESULTS, "chapter_2", chapter_2(panel, storms))
+        write_chapter(RESULTS, "chapter_2", chapter_2(panel, storms), shared=shared)
     if "3" in chapters:
-        write_chapter(RESULTS, "chapter_3", chapter_3(tp, storms, manifest))
+        write_chapter(RESULTS, "chapter_3", chapter_3(tp, storms, manifest), shared=shared)
     if "4" in chapters:
-        write_chapter(RESULTS, "chapter_4", chapter_4(tp, storms))
+        write_chapter(RESULTS, "chapter_4", chapter_4(tp, storms), shared=shared)
     if "5" in chapters:
-        write_chapter(RESULTS, "chapter_5", chapter_5(panel, storms))
+        write_chapter(RESULTS, "chapter_5", chapter_5(panel, storms), shared=shared)
     if "6" in chapters:
-        write_chapter(RESULTS, "chapter_6", chapter_6(panel, storms))
+        write_chapter(RESULTS, "chapter_6", chapter_6(panel, storms), shared=shared)
     if "7" in chapters:
-        write_chapter(RESULTS, "chapter_7", chapter_7(panel, storms))
+        write_chapter(RESULTS, "chapter_7", chapter_7(panel, storms), shared=shared)
     if "8" in chapters:
-        write_chapter(RESULTS, "chapter_8", chapter_8(tp, storms))
+        write_chapter(RESULTS, "chapter_8", chapter_8(tp, storms), shared=shared)
     if "9" in chapters:  # built from chapters 3 and 4 in results.json
-        write_chapter(RESULTS, "chapter_9", chapter_9(tp, storms, json.loads(RESULTS.read_text(encoding="utf-8"))))
+        write_chapter(RESULTS, "chapter_9", chapter_9(tp, storms, json.loads(RESULTS.read_text(encoding="utf-8"))),
+                      shared=shared)
     print(f"chapters {', '.join(chapters)} written to {RESULTS.name}")
 
 

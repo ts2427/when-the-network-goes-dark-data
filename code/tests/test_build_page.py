@@ -64,7 +64,7 @@ def test_every_figure_marker_has_a_figure():
         r, (DOCS / "decisions.md").read_text(encoding="utf-8"),
         (DOCS / "analysis_plan.md").read_text(encoding="utf-8"),
         pd.read_csv(OUTPUT / "validation_dirs.csv"),
-        pd.read_csv(OUTPUT / "excluded_reports.csv", keep_default_na=False))
+        pd.read_csv(OUTPUT / "excluded_reports.csv", keep_default_na=False)) + step11.wireline_section()  # 5.0.0: Explore
     ids = {f["id"] for f in step11.figures_front_matter({k: True for k in step11.figure_rows(r)}, r)}
     import re
     assert set(re.findall(r"\[figure:([a-z0-9-]+)\]", body)) == ids

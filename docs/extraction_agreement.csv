@@ -1,0 +1,121 @@
+breakdown,group,field,fields_compared,agree,disagree,both_blank,one_sided,pct_agreement,disagreements_per_10000
+all,all,served,10051,10051,0,0,0,100.0,0.0
+all,all,out,10051,10051,0,0,0,100.0,0.0
+all,all,pct_out,10051,10051,0,0,0,100.0,0.0
+all,all,damage,7055,7055,0,2996,0,100.0,0.0
+all,all,transport,7055,7055,0,2996,0,100.0,0.0
+all,all,power,7055,7055,0,2996,0,100.0,0.0
+all,all,backup,4019,4019,0,6031,0,100.0,0.0
+all,all,all fields,55337,55337,0,15019,0,100.0,0.0
+year,2017,served,1108,1108,0,0,0,100.0,0.0
+year,2017,out,1108,1108,0,0,0,100.0,0.0
+year,2017,pct_out,1108,1108,0,0,0,100.0,0.0
+year,2017,damage,0,0,0,1108,0,,
+year,2017,transport,0,0,0,1108,0,,
+year,2017,power,0,0,0,1108,0,,
+year,2017,backup,0,0,0,1108,0,,
+year,2017,all fields,3324,3324,0,4432,0,100.0,0.0
+year,2018,served,1888,1888,0,0,0,100.0,0.0
+year,2018,out,1888,1888,0,0,0,100.0,0.0
+year,2018,pct_out,1888,1888,0,0,0,100.0,0.0
+year,2018,damage,0,0,0,1888,0,,
+year,2018,transport,0,0,0,1888,0,,
+year,2018,power,0,0,0,1888,0,,
+year,2018,backup,0,0,0,1888,0,,
+year,2018,all fields,5664,5664,0,7552,0,100.0,0.0
+year,2019,served,509,509,0,0,0,100.0,0.0
+year,2019,out,509,509,0,0,0,100.0,0.0
+year,2019,pct_out,509,509,0,0,0,100.0,0.0
+year,2019,damage,509,509,0,0,0,100.0,0.0
+year,2019,transport,509,509,0,0,0,100.0,0.0
+year,2019,power,509,509,0,0,0,100.0,0.0
+year,2019,backup,0,0,0,509,0,,
+year,2019,all fields,3054,3054,0,509,0,100.0,0.0
+year,2020,served,1620,1620,0,0,0,100.0,0.0
+year,2020,out,1620,1620,0,0,0,100.0,0.0
+year,2020,pct_out,1620,1620,0,0,0,100.0,0.0
+year,2020,damage,1620,1620,0,0,0,100.0,0.0
+year,2020,transport,1620,1620,0,0,0,100.0,0.0
+year,2020,power,1620,1620,0,0,0,100.0,0.0
+year,2020,backup,74,74,0,1545,0,100.0,0.0
+year,2020,all fields,9794,9794,0,1545,0,100.0,0.0
+year,2021,served,981,981,0,0,0,100.0,0.0
+year,2021,out,981,981,0,0,0,100.0,0.0
+year,2021,pct_out,981,981,0,0,0,100.0,0.0
+year,2021,damage,981,981,0,0,0,100.0,0.0
+year,2021,transport,981,981,0,0,0,100.0,0.0
+year,2021,power,981,981,0,0,0,100.0,0.0
+year,2021,backup,0,0,0,981,0,,
+year,2021,all fields,5886,5886,0,981,0,100.0,0.0
+year,2022,served,585,585,0,0,0,100.0,0.0
+year,2022,out,585,585,0,0,0,100.0,0.0
+year,2022,pct_out,585,585,0,0,0,100.0,0.0
+year,2022,damage,585,585,0,0,0,100.0,0.0
+year,2022,transport,585,585,0,0,0,100.0,0.0
+year,2022,power,585,585,0,0,0,100.0,0.0
+year,2022,backup,585,585,0,0,0,100.0,0.0
+year,2022,all fields,4095,4095,0,0,0,100.0,0.0
+year,2023,served,160,160,0,0,0,100.0,0.0
+year,2023,out,160,160,0,0,0,100.0,0.0
+year,2023,pct_out,160,160,0,0,0,100.0,0.0
+year,2023,damage,160,160,0,0,0,100.0,0.0
+year,2023,transport,160,160,0,0,0,100.0,0.0
+year,2023,power,160,160,0,0,0,100.0,0.0
+year,2023,backup,160,160,0,0,0,100.0,0.0
+year,2023,all fields,1120,1120,0,0,0,100.0,0.0
+year,2024,served,3069,3069,0,0,0,100.0,0.0
+year,2024,out,3069,3069,0,0,0,100.0,0.0
+year,2024,pct_out,3069,3069,0,0,0,100.0,0.0
+year,2024,damage,3069,3069,0,0,0,100.0,0.0
+year,2024,transport,3069,3069,0,0,0,100.0,0.0
+year,2024,power,3069,3069,0,0,0,100.0,0.0
+year,2024,backup,3069,3069,0,0,0,100.0,0.0
+year,2024,all fields,21483,21483,0,0,0,100.0,0.0
+year,2026,served,131,131,0,0,0,100.0,0.0
+year,2026,out,131,131,0,0,0,100.0,0.0
+year,2026,pct_out,131,131,0,0,0,100.0,0.0
+year,2026,damage,131,131,0,0,0,100.0,0.0
+year,2026,transport,131,131,0,0,0,100.0,0.0
+year,2026,power,131,131,0,0,0,100.0,0.0
+year,2026,backup,131,131,0,0,0,100.0,0.0
+year,2026,all fields,917,917,0,0,0,100.0,0.0
+layout,cause,served,3035,3035,0,0,0,100.0,0.0
+layout,cause,out,3035,3035,0,0,0,100.0,0.0
+layout,cause,pct_out,3035,3035,0,0,0,100.0,0.0
+layout,cause,damage,3035,3035,0,0,0,100.0,0.0
+layout,cause,transport,3035,3035,0,0,0,100.0,0.0
+layout,cause,power,3035,3035,0,0,0,100.0,0.0
+layout,cause,backup,8,8,0,3027,0,100.0,0.0
+layout,cause,all fields,18218,18218,0,3027,0,100.0,0.0
+layout,cause_backup,served,3975,3975,0,0,0,100.0,0.0
+layout,cause_backup,out,3975,3975,0,0,0,100.0,0.0
+layout,cause_backup,pct_out,3975,3975,0,0,0,100.0,0.0
+layout,cause_backup,damage,3975,3975,0,0,0,100.0,0.0
+layout,cause_backup,transport,3975,3975,0,0,0,100.0,0.0
+layout,cause_backup,power,3975,3975,0,0,0,100.0,0.0
+layout,cause_backup,backup,3966,3966,0,8,0,100.0,0.0
+layout,cause_backup,all fields,27816,27816,0,8,0,100.0,0.0
+layout,no_cause,served,2957,2957,0,0,0,100.0,0.0
+layout,no_cause,out,2957,2957,0,0,0,100.0,0.0
+layout,no_cause,pct_out,2957,2957,0,0,0,100.0,0.0
+layout,no_cause,damage,0,0,0,2957,0,,
+layout,no_cause,transport,0,0,0,2957,0,,
+layout,no_cause,power,0,0,0,2957,0,,
+layout,no_cause,backup,0,0,0,2957,0,,
+layout,no_cause,all fields,8871,8871,0,11828,0,100.0,0.0
+layout,no_state_col,served,45,45,0,0,0,100.0,0.0
+layout,no_state_col,out,45,45,0,0,0,100.0,0.0
+layout,no_state_col,pct_out,45,45,0,0,0,100.0,0.0
+layout,no_state_col,damage,45,45,0,0,0,100.0,0.0
+layout,no_state_col,transport,45,45,0,0,0,100.0,0.0
+layout,no_state_col,power,45,45,0,0,0,100.0,0.0
+layout,no_state_col,backup,45,45,0,0,0,100.0,0.0
+layout,no_state_col,all fields,315,315,0,0,0,100.0,0.0
+layout,two_day,served,39,39,0,0,0,100.0,0.0
+layout,two_day,out,39,39,0,0,0,100.0,0.0
+layout,two_day,pct_out,39,39,0,0,0,100.0,0.0
+layout,two_day,damage,0,0,0,39,0,,
+layout,two_day,transport,0,0,0,39,0,,
+layout,two_day,power,0,0,0,39,0,,
+layout,two_day,backup,0,0,0,39,0,,
+layout,two_day,all fields,117,117,0,156,0,100.0,0.0

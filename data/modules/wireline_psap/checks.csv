@@ -1,0 +1,188 @@
+check,doc_id,storm,report_date,key,printed,found,result
+cable previous day,DOC-403846A1,Beryl,2024-07-10,disaster area,803501,803501,match
+cable previous day,DOC-403893A1,Beryl,2024-07-11,disaster area,527700,527700,match
+cable previous day,DOC-403926A1,Beryl,2024-07-12,disaster area,455820,455820,match
+cable previous day,DOC-403935A1,Beryl,2024-07-13,disaster area,497793,497793,match
+cable previous day,DOC-404555A1,Debby,2024-08-07,disaster area,22422,22422,match
+cable previous day,DOC-404643A1,Debby,2024-08-09,disaster area,4875,4875,match
+cable previous day,DOC-359471A1,Dorian,2019-09-04,FL,6884,6884,match
+cable previous day,DOC-405502A1,Francine,2024-09-14,disaster area,72939,72939,match
+cable previous day,DOC-346381A1,Harvey,2017-08-28,disaster area,148565,148565,match
+cable previous day,DOC-346419A1,Harvey,2017-08-29,disaster area,189487,189487,match
+cable previous day,DOC-346445A1,Harvey,2017-08-30,disaster area,283593,283593,match
+cable previous day,DOC-346455A1,Harvey,2017-08-31,disaster area,267426,267426,match
+cable previous day,DOC-346475A1,Harvey,2017-09-01,disaster area,270139,270139,match
+cable previous day,DOC-346477A1,Harvey,2017-09-02,disaster area,238259,238259,match
+cable previous day,DOC-346478A1,Harvey,2017-09-03,disaster area,179981,197142,differs
+cable previous day,DOC-346482A1,Harvey,2017-09-04,disaster area,164544,164544,match
+cable previous day,DOC-346499A1,Harvey,2017-09-05,disaster area,158086,158086,match
+cable previous day,DOC-405876A1,Helene,2024-09-27,disaster area,7278,7278,match
+cable previous day,DOC-405893A1,Helene,2024-09-28,disaster area,380087,380087,match
+cable previous day,DOC-405897A1,Helene,2024-09-29,disaster area,1199087,1199087,match
+cable previous day,DOC-405943A1,Helene,2024-09-30,disaster area,1004610,1004610,match
+cable previous day,DOC-406099A1,Helene,2024-10-02,disaster area,750761,796999,differs
+cable previous day,DOC-406144A1,Helene,2024-10-03,disaster area,654220,654220,match
+cable previous day,DOC-406202A1,Helene,2024-10-05,disaster area,342375,342375,match
+cable previous day,DOC-406206A1,Helene,2024-10-06,disaster area,324549,324549,match
+cable previous day,DOC-406257A1,Helene,2024-10-07,disaster area,332701,332701,match
+cable previous day,DOC-406403A1,Helene,2024-10-09,disaster area,84085,84085,match
+cable previous day,DOC-406461A1,Helene,2024-10-10,disaster area,68602,68602,match
+cable previous day,DOC-406495A1,Helene,2024-10-11,disaster area,68520,68520,match
+cable previous day,DOC-406511A1,Helene,2024-10-12,disaster area,68948,68948,match
+cable previous day,DOC-406529A1,Helene,2024-10-14,disaster area,47219,47219,match
+cable previous day,DOC-406585A1,Helene,2024-10-15,disaster area,43696,43696,match
+cable previous day,DOC-406641A1,Helene,2024-10-16,disaster area,40963,40963,match
+cable previous day,DOC-406692A1,Helene,2024-10-17,disaster area,29314,29314,match
+cable previous day,DOC-406759A1,Helene,2024-10-18,disaster area,28826,28826,match
+cable previous day,DOC-406771A1,Helene,2024-10-19,disaster area,26989,26989,match
+cable previous day,DOC-387727A1,Ian,2022-09-29,disaster area,26716,26716,match
+cable previous day,DOC-387791A1,Ian,2022-09-30,disaster area,525966,525966,match
+cable previous day,DOC-375856A1,Ida,2021-09-19,LA,78137,78137,match
+cable previous day,DOC-375878A1,Ida,2021-09-20,LA,71369,71369,match
+cable previous day,DOC-346690A1,Irma,2017-09-12,disaster area,7597945,,no earlier figure for this geography
+cable previous day,DOC-346710A1,Irma,2017-09-13,disaster area,7184909,7184909,match
+cable previous day,DOC-346732A1,Irma,2017-09-14,disaster area,8190407,8190407,match
+cable previous day,DOC-346759A1,Irma,2017-09-16,FL,1691484,1691484,match
+cable previous day,DOC-346761A1,Irma,2017-09-17,FL,1308186,1308186,match
+cable previous day,DOC-346768A1,Irma,2017-09-18,FL,1115752,1115752,match
+cable previous day,DOC-425794A1,Isaias,2026-10-11,disaster area,45760,45760,match
+cable previous day,DOC-425795A1,Isaias,2026-10-12,disaster area,193964,193964,match
+cable previous day,DOC-366433A1,Laura,2020-08-26,disaster area,11539,11539,match
+cable previous day,DOC-366480A1,Laura,2020-08-27,disaster area,19687,19687,match
+cable previous day,DOC-354663A1,Michael,2018-10-19,FL,103811,103811,match
+cable previous day,DOC-354667A1,Michael,2018-10-20,FL,63856,63856,match
+cable previous day,DOC-354668A1,Michael,2018-10-21,FL,60300,60300,match
+cable previous day,DOC-354677A1,Michael,2018-10-22,FL,56334,56334,match
+cable previous day,DOC-354719A1,Michael,2018-10-23,FL,55006,55006,match
+cable previous day,DOC-354749A1,Michael,2018-10-24,FL,50367,50387,differs
+cable previous day,DOC-354788A1,Michael,2018-10-25,FL,45506,45506,match
+cable previous day,DOC-354814A1,Michael,2018-10-26,FL,44917,44917,match
+cable previous day,DOC-406503A1,Milton,2024-10-11,disaster area,1273354,1273354,match
+cable previous day,DOC-406515A1,Milton,2024-10-12,disaster area,1185677,1185677,match
+cable previous day,DOC-406525A1,Milton,2024-10-13,disaster area,642618,642618,match
+cable previous day,DOC-406535A1,Milton,2024-10-14,disaster area,517221,517221,match
+cable previous day,DOC-389105A1,Nicole,2022-11-11,disaster area,175903,175903,match
+PSAP total against its rows,DOC-346368A1,Harvey,2017-08-26,disaster area | affected (any),9,9,match
+PSAP total against its rows,DOC-346369A1,Harvey,2017-08-27,disaster area | affected (any),17,17,match
+PSAP total against its rows,DOC-346381A1,Harvey,2017-08-28,TX | affected (any),16,16,match
+PSAP total against its rows,DOC-346419A1,Harvey,2017-08-29,disaster area | affected (any),15,15,match
+PSAP total against its rows,DOC-346445A1,Harvey,2017-08-30,disaster area | affected (any),11,11,match
+PSAP total against its rows,DOC-346455A1,Harvey,2017-08-31,disaster area | affected (any),7,7,match
+PSAP total against its rows,DOC-346475A1,Harvey,2017-09-01,TX | affected (any),7,7,match
+PSAP total against its rows,DOC-346477A1,Harvey,2017-09-02,TX | affected (any),6,6,match
+PSAP total against its rows,DOC-346478A1,Harvey,2017-09-03,disaster area | affected (any),6,6,match
+PSAP total against its rows,DOC-346482A1,Harvey,2017-09-04,disaster area | affected (any),5,5,match
+PSAP total against its rows,DOC-346499A1,Harvey,2017-09-05,disaster area | affected (any),5,5,match
+PSAP total against its rows,DOC-346607A1,Irma,2017-09-07,disaster area | affected (any),4,4,match
+PSAP total against its rows,DOC-346626A1,Irma,2017-09-08,disaster area | affected (any),4,4,match
+PSAP total against its rows,DOC-346632A1,Irma,2017-09-09,disaster area | affected (any),2,2,match
+PSAP total against its rows,DOC-346634A1,Irma,2017-09-10,disaster area | affected (any),2,2,match
+PSAP total against its rows,DOC-346655A1,Irma,2017-09-11,FL | affected (any),27,27,match
+PSAP total against its rows,DOC-346655A1,Irma,2017-09-11,VI | affected (any),2,2,match
+PSAP total against its rows,DOC-346690A1,Irma,2017-09-12,FL | affected (any),29,29,match
+PSAP total against its rows,DOC-346690A1,Irma,2017-09-12,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-346710A1,Irma,2017-09-13,FL | affected (any),29,29,match
+PSAP total against its rows,DOC-346710A1,Irma,2017-09-13,GA | affected (any),5,5,match
+PSAP total against its rows,DOC-346710A1,Irma,2017-09-13,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-346710A1,Irma,2017-09-13,disaster area | rerouted with location,8,8,match
+PSAP total against its rows,DOC-346710A1,Irma,2017-09-13,disaster area | rerouted without location,13,13,match
+PSAP total against its rows,DOC-346732A1,Irma,2017-09-14,FL | affected (any),21,21,match
+PSAP total against its rows,DOC-346732A1,Irma,2017-09-14,GA | affected (any),1,1,match
+PSAP total against its rows,DOC-346732A1,Irma,2017-09-14,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-346732A1,Irma,2017-09-14,disaster area | rerouted without location,4,4,match
+PSAP total against its rows,DOC-346754A1,Irma,2017-09-15,FL | affected (any),6,6,match
+PSAP total against its rows,DOC-346754A1,Irma,2017-09-15,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-346759A1,Irma,2017-09-16,FL | affected (any),4,4,match
+PSAP total against its rows,DOC-346759A1,Irma,2017-09-16,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-346761A1,Irma,2017-09-17,FL | affected (any),4,4,match
+PSAP total against its rows,DOC-346761A1,Irma,2017-09-17,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-346768A1,Irma,2017-09-18,FL | affected (any),4,4,match
+PSAP total against its rows,DOC-346768A1,Irma,2017-09-18,VI | affected (any),2,0,differs
+PSAP total against its rows,DOC-354105A1,Florence,2018-09-15,NC | rerouted (any),6,6,match
+PSAP total against its rows,DOC-354106A1,Florence,2018-09-16,NC | rerouted (any),2,2,match
+PSAP total against its rows,DOC-354120A1,Florence,2018-09-17,NC | rerouted (any),3,3,match
+PSAP total against its rows,DOC-354165A1,Florence,2018-09-18,NC | rerouted (any),2,2,match
+PSAP total against its rows,DOC-354165A1,Florence,2018-09-18,SC | rerouted (any),1,1,match
+PSAP total against its rows,DOC-354186A1,Florence,2018-09-19,NC | rerouted (any),2,2,match
+PSAP total against its rows,DOC-354186A1,Florence,2018-09-19,SC | rerouted (any),1,1,match
+PSAP total against its rows,DOC-354198A1,Florence,2018-09-20,NC | rerouted (any),2,2,match
+PSAP total against its rows,DOC-354510A1,Michael,2018-10-11,disaster area | rerouted with location,9,9,match
+PSAP total against its rows,DOC-354510A1,Michael,2018-10-11,disaster area | rerouted without location,6,6,match
+PSAP total against its rows,DOC-354529A1,Michael,2018-10-12,disaster area | rerouted with location,8,8,match
+PSAP total against its rows,DOC-354529A1,Michael,2018-10-12,disaster area | rerouted without location,7,7,match
+PSAP total against its rows,DOC-354533A1,Michael,2018-10-13,disaster area | rerouted with location,8,8,match
+PSAP total against its rows,DOC-354533A1,Michael,2018-10-13,disaster area | rerouted without location,4,4,match
+PSAP total against its rows,DOC-354534A1,Michael,2018-10-14,disaster area | rerouted without location,3,3,match
+PSAP count against the names,DOC-346607A1,Irma,2017-09-07,PR | operational without location,2,2,match
+PSAP count against the names,DOC-346626A1,Irma,2017-09-08,PR | operational without location,2,2,match
+PSAP count against the names,DOC-346655A1,Irma,2017-09-11,FL | down,14,14,match
+PSAP count against the names,DOC-346655A1,Irma,2017-09-11,FL | operational without location,2,2,match
+PSAP count against the names,DOC-346655A1,Irma,2017-09-11,FL | rerouted with location,7,7,match
+PSAP count against the names,DOC-346655A1,Irma,2017-09-11,FL | rerouted without location,4,4,match
+PSAP count against the names,DOC-346690A1,Irma,2017-09-12,FL | down,3,3,match
+PSAP count against the names,DOC-346690A1,Irma,2017-09-12,FL | operational without location,9,9,match
+PSAP count against the names,DOC-346690A1,Irma,2017-09-12,FL | rerouted with location,9,9,match
+PSAP count against the names,DOC-346690A1,Irma,2017-09-12,FL | rerouted without location,8,8,match
+PSAP count against the names,DOC-346710A1,Irma,2017-09-13,FL | down,4,4,match
+PSAP count against the names,DOC-346710A1,Irma,2017-09-13,FL | operational without location,9,9,match
+PSAP count against the names,DOC-346732A1,Irma,2017-09-14,FL | operational without location,14,14,match
+PSAP count against the names,DOC-346732A1,Irma,2017-09-14,FL | rerouted with location,4,4,match
+PSAP count against the names,DOC-346754A1,Irma,2017-09-15,FL | rerouted with location,6,6,match
+PSAP count against the names,DOC-346759A1,Irma,2017-09-16,FL | rerouted with location,4,4,match
+PSAP count against the names,DOC-346761A1,Irma,2017-09-17,FL | rerouted with location,4,4,match
+PSAP count against the names,DOC-346768A1,Irma,2017-09-18,FL | rerouted with location,4,4,match
+PSAP count against the names,DOC-354105A1,Florence,2018-09-15,NC | rerouted with location,3,3,match
+PSAP count against the names,DOC-354105A1,Florence,2018-09-15,NC | rerouted without location,3,3,match
+PSAP count against the names,DOC-354106A1,Florence,2018-09-16,NC | rerouted with location,2,2,match
+PSAP count against the names,DOC-354120A1,Florence,2018-09-17,NC | rerouted with location,2,2,match
+PSAP count against the names,DOC-354510A1,Michael,2018-10-11,FL | down,1,1,match
+PSAP count against the names,DOC-354534A1,Michael,2018-10-14,FL | rerouted with location,6,6,match
+PSAP count against the names,DOC-354544A1,Michael,2018-10-15,FL | rerouted with location,6,6,match
+PSAP count against the names,DOC-354544A1,Michael,2018-10-15,FL | rerouted without location,1,1,match
+PSAP count against the names,DOC-354587A1,Michael,2018-10-16,FL | rerouted with location,3,3,match
+PSAP count against the names,DOC-354587A1,Michael,2018-10-16,FL | rerouted without location,1,1,match
+PSAP count against the names,DOC-354617A1,Michael,2018-10-17,FL | rerouted with location,3,3,match
+PSAP count against the names,DOC-354644A1,Michael,2018-10-18,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354663A1,Michael,2018-10-19,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354667A1,Michael,2018-10-20,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354668A1,Michael,2018-10-21,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354677A1,Michael,2018-10-22,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354719A1,Michael,2018-10-23,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354749A1,Michael,2018-10-24,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354788A1,Michael,2018-10-25,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-354814A1,Michael,2018-10-26,FL | rerouted with location,2,2,match
+PSAP count against the names,DOC-359471A1,Dorian,2019-09-04,disaster area | rerouted with location,2,2,match
+PSAP count against the names,DOC-359498A1,Dorian,2019-09-05,disaster area | rerouted with location,1,1,match
+PSAP count against the names,DOC-359533A1,Dorian,2019-09-06,SC | down,1,1,match
+PSAP total previous day,DOC-346369A1,Harvey,2017-08-27,disaster area | affected (any),9,9,match
+PSAP total previous day,DOC-346381A1,Harvey,2017-08-28,TX (previous report: disaster area) | affected (any),17,17,match
+PSAP total previous day,DOC-346419A1,Harvey,2017-08-29,disaster area (previous report: TX) | affected (any),16,16,match
+PSAP total previous day,DOC-346445A1,Harvey,2017-08-30,disaster area | affected (any),15,15,match
+PSAP total previous day,DOC-346455A1,Harvey,2017-08-31,disaster area | affected (any),11,11,match
+PSAP total previous day,DOC-346475A1,Harvey,2017-09-01,TX (previous report: disaster area) | affected (any),7,7,match
+PSAP total previous day,DOC-346477A1,Harvey,2017-09-02,TX | affected (any),7,7,match
+PSAP total previous day,DOC-346478A1,Harvey,2017-09-03,disaster area (previous report: TX) | affected (any),6,6,match
+PSAP total previous day,DOC-346482A1,Harvey,2017-09-04,disaster area | affected (any),6,6,match
+PSAP total previous day,DOC-346499A1,Harvey,2017-09-05,disaster area | affected (any),5,5,match
+PSAP total previous day,DOC-346634A1,Irma,2017-09-10,disaster area | affected (any),2,2,match
+PSAP total previous day,DOC-346690A1,Irma,2017-09-12,FL | affected (any),27,27,match
+PSAP total previous day,DOC-346690A1,Irma,2017-09-12,VI | affected (any),2,2,match
+PSAP total previous day,DOC-346710A1,Irma,2017-09-13,FL | affected (any),29,29,match
+PSAP total previous day,DOC-346710A1,Irma,2017-09-13,GA | affected (any),0,,no earlier total for this geography
+PSAP total previous day,DOC-346710A1,Irma,2017-09-13,VI | affected (any),2,2,match
+PSAP total previous day,DOC-346732A1,Irma,2017-09-14,FL | affected (any),29,29,match
+PSAP total previous day,DOC-346732A1,Irma,2017-09-14,GA | affected (any),5,5,match
+PSAP total previous day,DOC-346732A1,Irma,2017-09-14,VI | affected (any),2,2,match
+PSAP total previous day,DOC-346754A1,Irma,2017-09-15,FL | affected (any),20,21,differs
+PSAP total previous day,DOC-346754A1,Irma,2017-09-15,VI | affected (any),2,2,match
+PSAP total previous day,DOC-346759A1,Irma,2017-09-16,FL | affected (any),6,6,match
+PSAP total previous day,DOC-346759A1,Irma,2017-09-16,VI | affected (any),2,2,match
+PSAP total previous day,DOC-346761A1,Irma,2017-09-17,FL | affected (any),4,4,match
+PSAP total previous day,DOC-346761A1,Irma,2017-09-17,VI | affected (any),2,2,match
+PSAP total previous day,DOC-346768A1,Irma,2017-09-18,FL | affected (any),4,4,match
+PSAP total previous day,DOC-346768A1,Irma,2017-09-18,VI | affected (any),2,2,match
+PSAP total previous day,DOC-354529A1,Michael,2018-10-12,disaster area | rerouted with location,9,9,match
+PSAP total previous day,DOC-354529A1,Michael,2018-10-12,disaster area | rerouted without location,6,6,match
+PSAP total previous day,DOC-354533A1,Michael,2018-10-13,disaster area | rerouted with location,8,8,match
+PSAP total previous day,DOC-354533A1,Michael,2018-10-13,disaster area | rerouted without location,7,7,match
+PSAP total previous day,DOC-354534A1,Michael,2018-10-14,disaster area | rerouted without location,4,4,match

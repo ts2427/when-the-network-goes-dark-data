@@ -33,8 +33,9 @@ import load
 from config import (BDC_COUNTS, BDC_COUNTS_META, DOWNLOADS_LOG, EAGLEI_EXTRACT, EAGLEI_RAW_DIR, OUTPUT, PROCESSED,
                     RAW, REGIMES, ROOT)
 
-VERSION = "4.0.1"
-RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_4_0_1  # one date: step 11 (Tim, 2026-12-02)
+VERSION = "5.0.0"
+RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_5_0_0  # one date: step 11 (5.0.0 release day)
+RELEASE_DATE_4_0_1 = importlib.import_module("11_build_page").RELEASE_DATE_4_0_1  # the [4.0.1] entry keeps its date
 RELEASE_DATE_4_0_0 = importlib.import_module("11_build_page").RELEASE_DATE_4_0_0  # the [4.0.0] entry keeps its date
 CREATED = f"{RELEASE_DATE}T12:00:00-06:00"  # datapackage.json created: ISO 8601 date-time (v2.2.0)
 # Set to True only after CI has passed on both ubuntu-latest and windows-latest (README then says so).
@@ -94,9 +95,9 @@ MAX_BYTES = 50 * 1024 * 1024
 # Display wording for a stored rule-period label that overstates what was in force (decision log, 2026-11-25): FCC
 # 26-34's DIRS streamlining (47 CFR 4.18, amendatory instruction 3, and the new forms) was not in force when Isaias was
 # reported. The stored label (config.REGIMES, results.json) changes only in the next major version.
-PERIOD_DISPLAY = {"Streamlined DIRS (FCC 26-34)":
-                  "Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list, 47 CFR 4.18, not "
-                  "yet in effect)"}  # 3.2.1: worded so it cannot be read as DIRS being suspended
+PERIOD_DISPLAY = {"Streamlined DIRS (FCC 26-34)":  # 5.0.0: the delayed part named exactly (Tim's decision, 2026-12-13)
+                  "Mandatory DIRS, with FCC 26-34 in effect from 2026-06-30 (its revised reporting list and "
+                  "public-safety networks paragraph, 47 CFR 4.18(a)(1)\u2013(5) and (c), delayed indefinitely)"}  # 3.2.1: worded so it cannot be read as DIRS being suspended
 PERIODS = "; ".join(f"P{i}: {PERIOD_DISPLAY.get(name, name)} ({start} to {end if end < '2099' else 'present'})"
                     for i, (name, start, end) in enumerate(REGIMES))
 SITE_LIMIT = ("Cell sites as reported by providers to the FCC; a site out is not a count of people without service "
@@ -412,6 +413,8 @@ DOWNLOADS_LOG = ROOT / "manifest" / "downloads.csv"  # every download; a rerun a
 # steps 20 to 24 (4.0.0): built into build/; tests/test_reproduction.py compares them with data/derived and docs/
 DERIVED = BUILD / "derived"
 DOCS_BUILT = BUILD / "docs"
+# data modules (5.0.0): built into build/modules/<name>/; the reproduction test compares them with data/modules/<name>/
+MODULES = BUILD / "modules"
 STORM_LISTING = RAW / "storm_pages" / "fcc_past_response_efforts_2026-11-27.txt"
 # MCC.csv and coverage_history.csv only (the year files are not redistributed); EAGLEI_RAW_DIR overrides it
 EAGLEI_RAW_DIR = Path(os.environ.get("EAGLEI_RAW_DIR", str(RAW / "eaglei")))
@@ -420,7 +423,7 @@ EAGLEI_EXTRACT = RAW / "eaglei" / "eaglei_extract.parquet"
 NCEI_RAW_DIR = Path(os.environ.get("NCEI_RAW_DIR", str(RAW / "ncei")))
 BDC_COUNTS = RAW / "bdc" / "bdc_county_provider_counts.csv"
 BDC_COUNTS_META = RAW / "bdc" / "bdc_county_provider_counts_meta.json"
-for _d in (INTERIM, PROCESSED, OUTPUT, DERIVED, DOCS_BUILT):
+for _d in (INTERIM, PROCESSED, OUTPUT, DERIVED, DOCS_BUILT, MODULES):
     _d.mkdir(parents=True, exist_ok=True)
 '''
 
@@ -503,8 +506,12 @@ def copy_docs(T: Path) -> None:
                  "analysis_plan_addendum_4x.md", "scoping_4x.md", "roadmap_modules.md", "dirs_activations.csv", "changes_4_0_0_results.csv",
                  "external_review_2026-11-27.zip", "sensitivity_single_report_counties.csv",
                  "manual_downloads_needed.csv", "scoping_earlier_years.md", "storm_inventory.csv", "STORM_COVERAGE.md",
-                 "gap_audit_2026-11-28.md"):
+                 "gap_audit_2026-11-28.md", "wireline_psap_spec.md", "wireline_psap_inventory.csv",
+                 "extraction_agreement.csv"):
         copy(ROOT / "docs" / name, T / "docs" / name)
+    # 5.0.0: the cable/wireline and PSAP module (steps 25 to 27), with the second extraction it is checked against
+    for f in sorted((ROOT / "data" / "modules").rglob("*.csv")):
+        copy(f, T / "data" / "modules" / f.relative_to(ROOT / "data" / "modules"))
     # Part A (2026-11-28): the citations log, at the path Tim gave (data/raw/ is ignored in the private project)
     copy(ROOT / "data" / "raw" / "why_citations_2026-11-28.csv", T / "data" / "raw" / "why_citations_2026-11-28.csv")
     # Part B (2026-11-28) and M12: the cause-quality checks and sensitivity tables, steps 20, 21 and 24
@@ -564,9 +571,11 @@ CABLE_FIELDS = [
      "Blank where the report prints 'None' or no figure. Subscribers, not people or premises; not allocated to "
      "counties. No total is added up from state rows."),
     ("printed", "string", "The figure as printed in the report.", "", ""),
-    ("form", "string", "How it is printed: sentence, code table, name list or colon list ('and sentence' when the "
-     "same figure is printed twice).", "", ""),
-    ("source", "string", "Which file the figure was read from: txt or pdf.", "", ""),
+    ("form", "string", "How it is printed: sentence, code table (the module's state table), name list (state names "
+     "on one line, figures on the next) or colon list ('State: N'; both the module's state list), or none (no figure; "
+     "area 'none printed').", "", ""),
+    ("source", "string", "pdf: since 5.0.0 every figure is the module's reading of the report PDF (until 4.0.1, txt or "
+     "pdf: which file step 17 read).", "", ""),
     ("previous_day_printed", "integer", "The previous-day figure the report prints ('up/down from N yesterday').",
      "subscribers", "Only where printed."),
     ("previous_report_value", "integer", "The previous report's figure for the same storm and area.", "subscribers", ""),
@@ -649,7 +658,11 @@ def context_resources() -> list:
     return [
         res("dirs_cable_wireline", "dirs_cable_wireline.csv", "Cable and wireline subscribers out, per DIRS report",
             "One row per report and area, from the reports' Cable Systems and Wireline section, with the "
-            "previous-day check. Built by code/src/17_cable_wireline.py.", CABLE_FIELDS,
+            "previous-day check. Kept for continuity: since 5.0.0 code/src/17_cable_wireline.py builds it from the main "
+            "table, data/modules/wireline_psap/cable_wireline.csv (the module's checked extraction, which also has "
+            "at_least), with the same rows and figures; until 4.0.1 step 17 read the reports itself and missed three "
+            "reports' figures and 16 previous-day figures (corrected in 5.0.0; ERRATA.md). results.json chapter_3 "
+            "cable_wireline_subs_out_at_peak reads it where a peak report prints the figure by state only.", CABLE_FIELDS,
             ["storm_key", "doc_id", "area", "form"]),
         res("fema_ia_county_storm", "fema_ia_county_storm.csv", "FEMA Individual Assistance by storm and county",
             "One row per storm and panel county, from OpenFEMA RI-IHP v2 and Housing Assistance Renters v2. "
@@ -803,6 +816,164 @@ DERIVED_RESOURCES = {
 
 
 # M8 (review, 2026-11-28): the same sentence in the DATASHEET and the README
+# 5.0.0 (Part B): the cable/wireline and PSAP module. Every field described, so the codebook explains each one.
+_W = "data/modules/wireline_psap"
+_REPORT = {"doc_id": "The FCC report's document ID (EDOCS), as in code/manifest/dirs_reports.csv.",
+           "storm": "Storm name, as in the manifest.", "report_date": "The report's date (YYYY-MM-DD), as in the manifest."}
+_CABLE = {**_REPORT,
+          "geography": "As printed: 'disaster area' (a figure for the whole reporting area, or for several named states "
+                       "together), a two-letter state code (a state table row, a state list item, or a sentence naming "
+                       "one state), or 'none printed' (the section prints no figure).",
+          "states_named": "For a 'disaster area' figure whose sentence names several states, their codes joined with "
+                          "';'; else empty.",
+          "subscribers_out": "Cable and wireline subscribers out of service, as printed (commas removed). Empty where "
+                             "the report prints 'None' or no figure. Subscribers out as reported in aggregate; not "
+                             "attributable to any provider; never allocated to counties.",
+          "printed": "The figure exactly as printed (for example '7,184,909' or 'None').",
+          "at_least": "y if printed as 'at least N' (2017 reports), a lower bound; else n.",
+          "form": "sentence, state table, state list or statement only (no figure).",
+          "previous_day_printed": "The previous day's figure the report prints for this geography ('down from N "
+                                  "yesterday'); empty if none. Checked in checks.csv, never corrected.",
+          "shared_report": "Empty unless the report is shared by two storms (Ida and Nicholas, from 2021-09-15): then "
+                           "which storm the figure is given to and why, by the cell-site rule (a state whose every "
+                           "county in the report is one storm's goes to that storm; otherwise it stays with the "
+                           "report's own storm, covering both, and is not split)."}
+_PSAP = {**_REPORT,
+         "geography": "A two-letter state code where the report gives the state (a heading, 'in Louisiana', or a state "
+                      "after every PSAP named; PR and VI for Puerto Rico and the U.S. Virgin Islands), else 'disaster "
+                      "area'.",
+         "status": "The printed status, mapped to: down; rerouted with location; rerouted without location; rerouted, "
+                   "location not stated; operational without location; operational without location or number; "
+                   "operational with location; and, for statements that none are affected, down, rerouted (any) or "
+                   "affected (any) with psaps 0. Location means automatic location information (ALI).",
+         "psaps": "PSAPs (911 call centres) in this status: the printed count where one is printed for this row, else "
+                  "the number of PSAPs named; 0 for a statement that there are none.",
+         "count_basis": "printed (a count printed for this row), named (counted from the names listed) or none "
+                        "statement.",
+         "psaps_named": "The PSAPs named for this row, as printed, joined with '; ' (public agencies; no provider is "
+                        "named).",
+         "previous_day_printed": "The previous day's count printed for this row; empty if none.",
+         "note": "partially re-routed, a secondary PSAP, evacuated, or a reroute in place before the storm, as printed."}
+_TOTALS = {**_REPORT,
+           "geography": "As in psap_status.csv; 'disaster area' for a total over every state the report covers.",
+           "scope": "What the total counts: affected (any) for 'a total of N PSAPs affected', rerouted (any) for 'N "
+                    "PSAPs in <state> have their 911 calls rerouted', or one status, for a count printed for several "
+                    "states at once.",
+           "printed_total": "The total as printed (number words converted).",
+           "previous_day_printed": "The previous day's total as printed ('same as yesterday' gives the same number; "
+                                   "'up from none yesterday' gives 0); empty if none."}
+MODULE_RESOURCES = {
+    f"{_W}/cable_wireline.csv": (
+        "Cable and wireline subscribers out of service, per report", "One row per report and geography as printed in "
+        "the reports' 'Cable Systems and Wireline (Combined)' section, read from the PDFs by "
+        "code/src/25_wireline_psap.py. Subscribers out as reported in aggregate; not attributable to any provider; no "
+        "county figures exist and none is estimated. The main cable/wireline table: since 5.0.0 "
+        "data/analysis/context/dirs_cable_wireline.csv is built from it by step 17 and kept for continuity.",
+        _CABLE),
+    f"{_W}/psap_status.csv": (
+        "PSAPs (911 call centres) by status, per report", "One row per report, geography and status as printed in the "
+        "reports' '911 Services' section; code/src/25_wireline_psap.py. A PSAP the reports never name is not "
+        "'unaffected': PSAP status comes from 911 service providers' filings and the FCC's contacts with state 911 "
+        "administrators and PSAPs.", _PSAP),
+    f"{_W}/dirs_footprint_changes.csv": (
+        "Counties added and dropped between consecutive reports", "Per storm (keyed as the panel keys it, so the shared "
+        "Ida and Nicholas reports give each storm its own counties), each county that a report adds to or drops from "
+        "the previous report's county table, with both reports' dates and documents; code/src/29_footprint_eaglei.py. "
+        "A dropped county is censored, not recovered.",
+        {"storm_key": "NHC ID and DIRS activation date.", "storm": "Storm name.",
+         "previous_doc_id": "The earlier report's FCC document ID.", "previous_report_date": "Its date.",
+         "doc_id": "The later report's FCC document ID: the source of the change.", "report_date": "Its date.",
+         "change": "added (in this report, not the previous one) or dropped (the reverse).",
+         "state": "State.", "county": "County as printed.", "fips": "5-digit county FIPS code."}),
+    f"{_W}/eaglei_matched_to_dirs_area.csv": (
+        "EAGLE-I customers out over each report's counties", "One row per report and storm: EAGLE-I customers (meters) "
+        "out summed over exactly that report's counties of the storm at its as-of time, zero-filled first (EAGLE-I omits "
+        "zero rows; a county with EAGLE-I records but none within 30 minutes counts 0), with the counties that have no "
+        "EAGLE-I coverage counted and listed, never filled; code/src/29_footprint_eaglei.py. No EAGLE-I release covers "
+        "2026, so Isaias has no sum.",
+        {"storm_key": "NHC ID and DIRS activation date.", "storm": "Storm name.", "doc_id": "FCC document ID.",
+         "report_date": "Report date.", "as_of_utc": "The report's as-of time (UTC), as matched by step 6.",
+         "counties": "Counties in the report's cell-site table for this storm.",
+         "counties_matched": "Counties with an EAGLE-I record within 30 minutes of the as-of time.",
+         "counties_zero_filled": "Counties with EAGLE-I records but none within 30 minutes, counted as 0.",
+         "counties_no_coverage": "Counties EAGLE-I does not cover (or no release), left out of the sum.",
+         "counties_low_coverage": "Counties whose state's EAGLE-I coverage is low or unknown (step 6's flag).",
+         "customers_out": "EAGLE-I customers out, summed over the matched and zero-filled counties; empty with no "
+                          "release.",
+         "eaglei_release": "True if an EAGLE-I release covers the report's year.",
+         "no_coverage_fips": "The FIPS codes of the counties left out, joined with '; '.",
+         "area_includes_out_of_scope": "The report's area includes places outside the ten study states.",
+         "report_shared_by_storms": "The report is one of the FCC's combined reports for two storms."}),
+    f"{_W}/psap_printed_totals.csv": (
+        "PSAP totals as printed", "Every printed PSAP total the rows can be checked against (checks.csv); "
+        "code/src/25_wireline_psap.py.", _TOTALS),
+    f"{_W}/unparsed.csv": (
+        "911 sentences not read", "Sentences of the 911 section that the extraction rules do not read (a status no "
+        "category fits, or a sentence that changes an earlier one); left out of psap_status.csv, never guessed.",
+        {**_REPORT, "section": "911 (the section the sentence is in).", "sentence": "The sentence as printed."}),
+    f"{_W}/second_extraction_comparison.csv": (
+        "First extraction against the second, field by field", "Step 25's rows against step 26's "
+        "(code/src/26_wireline_psap_second.py: written separately from the same spec, docs/wireline_psap_spec.md, "
+        "reading the PDFs with a different library); code/src/27_wireline_psap_check.py.",
+        {"table": "Which module table.", "doc_id": _REPORT["doc_id"], "key": "The row's key within the report "
+         "(geography and status, form or scope).", "field": "The field compared, or (row) for a row in one "
+         "extraction only.", "first": "Step 25's value.", "second": "Step 26's value.",
+         "result": "match, differs, first only or second only."}),
+    f"{_W}/checks.csv": (
+        "Checks against printed figures", "Each cable previous-day figure against the previous report; each printed "
+        "PSAP total against its rows; each printed PSAP count against the names listed; each total's previous-day "
+        "figure against the previous report; code/src/27_wireline_psap_check.py.",
+        {"check": "Which check.", "doc_id": _REPORT["doc_id"], "storm": _REPORT["storm"],
+         "report_date": _REPORT["report_date"], "key": "The geography (and status or scope) checked.",
+         "printed": "The figure as printed.", "found": "What the module's rows give.",
+         "result": "match, differs, or no earlier figure to check against."}),
+    f"{_W}/fcc_inconsistencies.csv": (
+        "Checks that differ, with what reading the report found", "Every row of checks.csv that differs: an FCC "
+        "inconsistency, logged and never corrected, or a sentence the rules do not read; "
+        "code/src/27_wireline_psap_check.py.",
+        {"check": "As in checks.csv.", "doc_id": _REPORT["doc_id"], "storm": _REPORT["storm"],
+         "report_date": _REPORT["report_date"], "key": "As in checks.csv.", "printed": "As in checks.csv.",
+         "found": "As in checks.csv.", "result": "differs.", "reading": "What reading the report found."}),
+    f"{_W}/external_check.csv": (
+        "The module against figures the FCC states in text", "Each FCC narrative figure on cable/wireline subscribers "
+        "or PSAPs that the project already holds (the 2017 season report, DOC-353805A1), against the module; "
+        "code/src/27_wireline_psap_check.py.",
+        {"id": "Figure ID.", "source": "The FCC document and page.", "fcc_text": "The FCC's words.",
+         "fcc_value": "The FCC's figure.", "module": "What the module gives, and from which report.",
+         "match": "y, n or partial.", "explanation": "Why they differ, where they do."}),
+    **{f"{_W}/second_extraction/{n}": (
+        f"Second extraction: {n}", "The module's second extraction (code/src/26_wireline_psap_second.py), coded "
+        "separately from the same spec (docs/wireline_psap_spec.md, which defines every column) and reading the PDFs "
+        "with a different library; compared with the first in second_extraction_comparison.csv. The first "
+        "extraction's tables are the module's published values.")
+       for n in ("cable_wireline.csv", "psap_status.csv", "psap_printed_totals.csv", "unparsed.csv")},
+    "docs/wireline_psap_inventory.csv": (
+        "What each report prints on cable/wireline and PSAPs", "One row per in-scope report: whether its cable/wireline "
+        "section prints a figure and at what geography (never by county), whether its 911 section prints PSAP status "
+        "and in what form, the totals it prints, and the layout notes the parser needs; "
+        "code/src/25_wireline_psap.py.",
+        {"doc_id": _REPORT["doc_id"], "storm": _REPORT["storm"], "nhc_id": "The storm's NHC ID.",
+         "report_date": _REPORT["report_date"], "cable_printed": "y if a cable/wireline figure is printed.",
+         "cable_geography": "total, state, total and state, or none.", "cable_form": "The printed forms.",
+         "cable_total_printed": "Each sentence figure as printed, with its geography.",
+         "psap_printed": "y if the report prints PSAP status.",
+         "psap_form": "counts by status, names by status, printed total, or none-affected statements only.",
+         "psap_geography": "The geographies the PSAP status is printed for.",
+         "psap_totals_printed": "The printed totals, with geography and scope.",
+         "layout_notes": "What the parser needs to know about this report's layout.",
+         "as_of_time": "The time of the report's 'as of' line, as printed ('not printed' if there is none).",
+         "as_of_zone": "The time zone printed with it (EDT, EST), or 'not printed'.",
+         "cause_columns": "Where sites out by cause are printed: county rows (cause columns in the county tables), "
+                          "state total only, or none.",
+         "backup_column": "The states whose county table has a 'Cell Sites Up but On Back-up Power' column, or none.",
+         "cable_wording": "How the cable/wireline section defines its figure: R1 'users who get service from cable "
+                          "system or wireline providers', R2 'may include the loss of telephone, television, and/or "
+                          "Internet services', R3 'This includes the loss of ...', or none.",
+         "broadcast_printed": "The Broadcast section's station counts as printed (its sentences, spaces normalised, "
+                              "without the lists of station call signs)."}),
+}
+
+
 PROVIDERS_SENTENCE = ("The derived and analysis files (`data/analysis/`, `data/derived/`, the panel and "
                       "`datapackage.json`) name no providers. The FCC source documents in `data/input/` are "
                       "redistributed unmodified as public-domain government works; some of them name providers, and "
@@ -836,10 +1007,16 @@ def _infer_type(s: pd.Series) -> str:
 
 def derived_resources(T: Path) -> list:
     out = []
-    for path, (title, desc) in DERIVED_RESOURCES.items():
+    for path, (title, desc, *described) in {**DERIVED_RESOURCES, **MODULE_RESOURCES}.items():
         d = pd.read_csv(T / path, dtype=str, keep_default_na=False)
-        fields = [(c, _infer_type(d[c]), "See the resource description.", "", "") for c in d.columns]
-        out.append({"name": Path(path).stem.lower().replace("-", "_"), "path": path, "profile": "tabular-data-resource",
+        about = described[0] if described else {}  # 5.0.0: the module's tables describe every field
+        if about and set(about) != set(d.columns):
+            raise SystemExit(f"{path}: field descriptions {sorted(about)} do not match the columns {list(d.columns)}")
+        fields = [(c, _infer_type(d[c]), about.get(c, "See the resource description."), "", "") for c in d.columns]
+        # a module's files are named by their path under data/modules/ (the second extraction repeats the file names)
+        name = (path[len("data/modules/"):-len(".csv")].replace("/", "_") if path.startswith("data/modules/")
+                else Path(path).stem).lower().replace("-", "_")
+        out.append({"name": name, "path": path, "profile": "tabular-data-resource",
                     "format": "csv", "mediatype": "text/csv", "encoding": "utf-8", "title": title,
                     "description": desc, "schema": {k: v for k, v in schema(fields, []).items() if k != "primaryKey"}})
     return out
@@ -1055,14 +1232,33 @@ def codebook_report_notes() -> list:
           "broadband networks, after Paperwork Reduction Act review and a Public Notice, not before November 30, 2026 "
           "(para. 52). The streamlined filing itself (a dynamic form, fewer fields, finer location) waits for changes "
           "to DIRS announced by a further Public Notice (para. 41); none was found in the Federal Register through "
-          "2026-11-25 (the FCC's own site refuses automated requests and was not checked). So the stored label "
+          "2026-12-13 (federalregister.gov, docket PS 21-346, searched 2026-12-13: after the rule itself, only two "
+          "notices of petitions for reconsideration, 91 FR 64872 and its correction 91 FR 66069, October 2026, and no "
+          "notice setting an effective date; the FCC's own site refuses automated requests and was not checked). So "
+          "the stored label "
           "\"Streamlined DIRS (FCC 26-34)\" overstates what was in force when Isaias 2026, the only storm after the "
           "date, was reported (October 2026); it is shown here as \"" + PERIOD_DISPLAY["Streamlined DIRS (FCC 26-34)"]
-          + "\", and `results.json` keeps the stored label until the next major version.",
+          + "\". The stored label is kept in `results.json`, the panel and every published file in 5.0.0 as well "
+          "(Tim's decision, 2026-12-13): it is a published value in every P3 row, changing it is not one of this "
+          "release's corrections, and the displayed wording above says what was in force.",
           "- **Layout.** Every storm from Barry (2019) on, including Isaias, prints cause columns on county rows; "
           "backup-power columns appear from Ian (2022) on (and in a few earlier reports, table above). Isaias's "
           "reports carry the same county-row columns as 2024's (cause and backup power, table above).", ""]
     return L
+
+
+def cable_corrections_md() -> list:
+    """5.0.0 (Tim's decision, 2026-12-13): the corrections to the cable and wireline figures, each with its report, the
+    PDF line, old and new value and why step 17 missed it; from manifest/errata.csv, as ERRATA.md is."""
+    t = pd.read_csv(ERRATA, dtype=str, keep_default_na=False)
+    t = t[(t.version == "5.0.0") & t.correction.str.contains("cable table|peak cable figure")]
+    L = ["## Corrections to the cable and wireline figures (5.0.0)", "",
+         "`data/analysis/context/dirs_cable_wireline.csv` and `results.json` chapter_3 as released in 4.0.1, against "
+         "the report PDFs. Each row: the report (doc_id) and the line it prints, the value before and after, and why "
+         "step 17's own extraction (used until 4.0.1) missed it. The same rows are in `ERRATA.md` and the CHANGELOG.",
+         "", "| Report and PDF line | Before | After | Why |", "|---|---|---|---|"]
+    L += [f"| {r.what} | {r.before} | {r.after} | {r.why} |" for r in t.itertuples()]
+    return L + [""]
 
 
 def codebook_md(T: Path, pkg: dict) -> None:
@@ -1080,6 +1276,7 @@ def codebook_md(T: Path, pkg: dict) -> None:
             L.append(f"| `{f['name']}` | {f['type']} | {f.get('unit', '')} | {f['description']} | "
                      f"{f.get('limitations', '')} |")
         L.append("")
+    L += cable_corrections_md()
     L += ["## Cleaning levels (`clean_rows`)", "",
           "`clean_rows(panel, level)` in `code/src/load.py` (since 3.1.0) drops rows of the analysis-ready panel at one "
           "of two levels; it never changes a value. The main analysis uses every row except as noted; the flags behind "
@@ -1177,6 +1374,44 @@ def zenodo_json(T: Path) -> None:
     write(T / ".zenodo.json", json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
 
+def module_datasheet_line(T: Path) -> str:
+    """5.0.0: the cable/wireline and PSAP module, what it counts, at what geography, its limits and its gaps."""
+    w = T / "data" / "modules" / "wireline_psap"
+    cable = pd.read_csv(w / "cable_wireline.csv", dtype=str, keep_default_na=False)
+    psap = pd.read_csv(w / "psap_status.csv", dtype=str, keep_default_na=False)
+    inv = pd.read_csv(T / "docs" / "wireline_psap_inventory.csv", dtype=str, keep_default_na=False)
+    cmp_ = pd.read_csv(w / "second_extraction_comparison.csv", dtype=str, keep_default_na=False)
+    chk = pd.read_csv(w / "checks.csv", dtype=str, keep_default_na=False)
+    unparsed = pd.read_csv(w / "unparsed.csv", dtype=str, keep_default_na=False)
+    fields = cmp_[cmp_.field != "(row)"]
+    with_fig = inv[inv.cable_printed == "y"]
+    no_fig = inv[inv.cable_printed == "n"]
+    by_state = inv[inv.cable_geography.str.contains("state")]
+    return (
+        "- **Also in the dataset: cable/wireline and PSAP outages (5.0.0, `data/modules/wireline_psap/`).** Two other "
+        "things the same FCC reports print, read from their PDFs as printed: cable and wireline subscribers out of "
+        f"service ({len(cable)} rows; {len(with_fig)} of {len(inv)} reports print a figure, for "
+        f"{with_fig.storm.nunique()} of {inv.storm.nunique()} storms; {len(by_state)} print it by state, the rest for "
+        f"the whole reporting area; no report prints it by county, and none is estimated), and the status of Public "
+        f"Safety Answering Points (911 call centres: {len(psap)} rows, every one of the {len(inv)} reports, by "
+        "status as printed, by state where the report gives it). Subscribers out as reported in aggregate; not "
+        "attributable to any provider. A PSAP the reports never name is not 'unaffected'. Every value is as "
+        "printed: no imputation, no total the FCC did not print. Checks: a second extraction, coded separately and "
+        f"reading the PDFs with a different library, agrees on {int((fields.result == 'match').sum())} of "
+        f"{len(fields)} fields ({int((cmp_.field == '(row)').sum())} rows in one extraction only, each read against "
+        f"the report); of {len(chk)} checks against printed figures, {int((chk.result == 'differs').sum())} differ "
+        "and are logged, not corrected (`fcc_inconsistencies.csv`). Gaps: "
+        f"{len(no_fig)} report{'s' if len(no_fig) != 1 else ''} print no cable/wireline figure "
+        f"({', '.join(sorted(set(no_fig.storm)))}); {len(unparsed)} 911 sentences the rules do not read are listed in "
+        "`unparsed.csv`; PSAP status from 911 service providers' filings and the FCC's contacts, not a census of "
+        "PSAPs. What each report prints: `docs/wireline_psap_inventory.csv`. No finding is drawn from the module in "
+        "this release; the analyses it could support are pre-registered, not run (`docs/analysis_plan.md`, addendum "
+        "of 2026-12-02). Since 5.0.0 `data/analysis/context/dirs_cable_wireline.csv` is built from the module's "
+        "`cable_wireline.csv`, the main table, and kept for continuity; where a storm's peak report prints the cable "
+        "and wireline figure by state only, `results.json` chapter_3 gives the sum of those state figures "
+        "(`cable_peak_basis`).")
+
+
 def datasheet_md(T: Path) -> None:
     """DATASHEET.md (v3.1.1), following Gebru et al. (2021), Datasheets for Datasets: assembled from the README,
     CODEBOOK, SOURCES, the decision log and ERRATA, with every number from results.json or the data."""
@@ -1229,7 +1464,22 @@ def datasheet_md(T: Path) -> None:
         f"- **Created by** {AUTHOR['given']} {AUTHOR['family']} (ORCID {AUTHOR['orcid']}), Threshold Data Sciences, for "
         f"the page *When the Network Goes Dark* ({PAGE_URL}).",
         f"- **Funding and interests.** {step11.FUNDING_AND_INTERESTS}",
-        f"- **Novelty.** {step11.NOVELTY}",
+        f"- **Related releases searched.** {step11.NOVELTY}",
+        "- **Extraction agreement (5.0.0, `docs/extraction_agreement.csv`).** Before reconciliation, the panel as published "
+        "in v3.2.1 and the independent re-extraction of 2026-11-27 (`docs/external_review_2026-11-27.zip`, its own "
+        "pdftotext extractor and scripts, rerun unchanged with poppler's pdftotext; the rerun reproduces the archive's "
+        "comparison table exactly) agree on every compared field: 55,337 of 55,337 fields over 10,051 county rows "
+        "(sites served, out, percent, and the cause and backup columns where the layout prints them), 0 "
+        "disagreements per 10,000 (zero in 55,337: a 95% upper bound of about 0.54 per 10,000), with the same result in "
+        "every report year and every layout. It covers the rows in the v3.2.1 panel only, not the four reports that "
+        "version excluded and 4.0.0 restored. The re-extraction was done by an AI review agent, not by a person: it "
+        "is an independent code path, not a hand-keyed sample, which is still planned. Rebuilt by the private "
+        "project's tools/extraction_agreement.py.",
+        "- **Subject headings in the archive.** `.zenodo.json` lists Library of Congress Subject Headings as subjects "
+        "(term, identifier and scheme, each URI checked on id.loc.gov; `code/manifest/subjects.csv`). Version 4.0.1 "
+        "lost them on import: its Zenodo record (10.5281/zenodo.24757924) and its DataCite record carry the keywords, "
+        "each as its own subject, but none of the four headings (read from both public APIs, 2026-12-13). The "
+        "headings are kept in the same form for 5.0.0, and the minted record is to be checked after the release.",
         "- **Related work.** " + page_keys(" ".join(f"{c} {d}" for c, d in step11.related_work_items())), "",
         "## Composition", "",
         f"- **Instances.** One row per county per FCC DIRS report: {n0(v('n_county_days'))} county-report rows "
@@ -1256,6 +1506,7 @@ def datasheet_md(T: Path) -> None:
         f"- **Providers.** {PROVIDERS_SENTENCE} Provider counts in `v2_5_groups` and "
         "`v2_5_network_redundancy` come from the FCC's "
         "Broadband Data Collection; raw BDC data is not redistributed.",
+        module_datasheet_line(T),
         "- **Confidential data.** None: every input is public (`SOURCES.md`).", "",
         "## Collection process", "",
         f"- **DIRS reports.** The FCC's Communications Status Reports (text file and PDF) for each storm, listed by hand "
@@ -1439,6 +1690,114 @@ keywords:
 """)
 
 
+def changelog_5_0_0(T: Path) -> str:
+    """The [5.0.0] entry (Tim's prompt of 2026-12-02, Part C): Added for the module, Fixed for Part A, the correction to
+    the tagged [4.0.1] entry, and the two CI fixes merged after v4.0.1 (docs/open_items.md)."""
+    w = T / "data" / "modules" / "wireline_psap"
+    cable = pd.read_csv(w / "cable_wireline.csv", dtype=str, keep_default_na=False)
+    psap = pd.read_csv(w / "psap_status.csv", dtype=str, keep_default_na=False)
+    inv = pd.read_csv(T / "docs" / "wireline_psap_inventory.csv", dtype=str, keep_default_na=False)
+    subj = pd.read_csv(SUBJECTS, dtype=str, keep_default_na=False)
+    fixes = pd.read_csv(ERRATA, dtype=str, keep_default_na=False)
+    fixes = fixes[(fixes.version == "5.0.0")]
+    corr = "\n".join(f"- {r.what}: {r.before} -> {r.after}. {r.why}" for r in fixes.itertuples())
+    return f"""## [{VERSION}] - {RELEASE_DATE}
+
+Major: corrections to published values, with the planned 4.1.0 additions in the same release (Tim's decision of
+2026-12-13). The released `data/analysis/context/dirs_cable_wireline.csv` was wrong against the report PDFs in three
+reports and left 16 printed previous-day figures blank; since this version step 17 builds it from the module's checked
+extraction (`data/modules/wireline_psap/cable_wireline.csv`, the main table; the context file is kept for
+continuity). Where a storm's peak report prints the cable and wireline figure by state only, `results.json` chapter_3
+`cable_wireline_subs_out_at_peak` is now the sum of the printed state figures (for Nicholas, whose peak report is
+shared with Ida, the Texas figure only: every Texas county in it is Nicholas's, and the Louisiana figure covers both
+storms and stays with Ida), with a new field `cable_peak_basis`.
+Nothing else under `data/analysis/` or `data/derived/` changes (the version guard's snapshot for major version 5 lists
+every file's hash); the citations log changes in the rows listed under Fixed (documentation only). Every correction,
+with its report, the PDF line, before and after, and why, is below, in `ERRATA.md` and in `CODEBOOK.md`.
+
+### Corrections
+{corr}
+
+### Added
+- `data/modules/wireline_psap/`: cable and wireline subscribers out of service ({len(cable)} rows; {(inv.cable_printed ==
+  "y").sum()} of {len(inv)} reports print a figure, for the whole reporting area or by state, never by county) and the
+  status of Public Safety Answering Points, the 911 call centres ({len(psap)} rows: every report, by status and state as
+  printed), read from the stored report PDFs by `code/src/25_wireline_psap.py`. New files only. Each value as printed:
+  no imputation, no total the FCC did not print; subscribers out as reported in aggregate, not attributable to any
+  provider. Checked by a second extraction coded separately (`code/src/26_wireline_psap_second.py`, a different PDF
+  library, the same spec: `docs/wireline_psap_spec.md`), compared row by row, and against every printed total and
+  previous-day figure (`code/src/27_wireline_psap_check.py`); FCC inconsistencies are logged in
+  `fcc_inconsistencies.csv`, never corrected. Datapackage resources with schemas, a codebook section for each table,
+  and a DATASHEET paragraph on what is counted, at what geography, the limits and the gaps.
+- `docs/wireline_psap_inventory.csv`: what each report prints on cable/wireline and PSAPs, in what form and at what
+  geography, with the layout notes the parser needs; since 5.0.0 also each report's as-of time and zone as printed,
+  where it prints causes (county rows or none), which states' tables have a backup-power column (first: Laura
+  2020-08-25, then Delta 2020-10-10, then every report from Ian 2022 on), the cable definition's wording (R1, R2, R3)
+  and its broadcast counts as printed (`code/src/report_layout.py`).
+- `data/modules/wireline_psap/dirs_footprint_changes.csv` (step 29): per storm, the counties added and dropped between
+  consecutive reports, with each report's date and document.
+- `data/modules/wireline_psap/eaglei_matched_to_dirs_area.csv` (step 29): EAGLE-I customers out over each report's
+  counties at its as-of time, zero-filled, with uncovered counties counted and listed.
+- `results.json` `v5_0_cable_power_lag` (step 30), Exploratory: the cable/wireline and power recovery lag, as
+  pre-registered in `docs/analysis_plan.md` (addendum of 2026-12-13, committed before it was run); shown on the Explore
+  page as small multiples, each series as a percent of its own peak. No existing key changes.
+- `results.json`: `report_shared_by_storms: true` on every figure of Nicholas, whose reports are all shared with Ida
+  (an added field), and the page marks those rows.
+- `docs/extraction_agreement.csv`: cell-level agreement between the panel and the independent re-extraction of
+  2026-11-27, before reconciliation (DATASHEET).
+- Step 28 (`code/src/28_cable_sweep.py`): every stored report PDF's cable section read again with poppler's pdftotext
+  and compared with the module; any difference stops the build.
+- The module table's `shared_report` column: in the shared Ida and Nicholas reports, the Texas figure is Nicholas's
+  and the Louisiana figure stays with Ida, by the rule the cell-site figures follow.
+- `docs/analysis_plan.md`, addendum of 2026-12-02: two analyses the module could support (wireline and cell outages
+  moving together; PSAP disruption by wind zone), proposed and not run. No finding is drawn from the module in 5.0.0.
+- `.zenodo.json` subjects: {len(subj)} Library of Congress Subject Headings, each checked on id.loc.gov
+  (`code/manifest/subjects.csv`): {", ".join(subj.term)}. Two are new (Telecommunication systems, Emergency
+  management). The access right stays "open", and keywords stay a list of separate terms. Metadata only.
+
+### Fixed
+- Data & methods page: the external-validation link points at this version (it pointed at v3.2.0); the context-table
+  link stays at v3.2.0 and its text says why ("the version that added the context tables"). A site test now fails if
+  any repository link on the three pages targets another version, unless it is on a commented allowlist. Page only.
+- Data & methods page: the peaks table's cable and wireline column shows the sum of the printed state figures where
+  the peak report prints by state only, marked, with a note (see Corrections; it said "not printed" for Ida and
+  Nicholas in 4.0.1).
+- Finding 5's share image shows each storm's county count beside its bar, as the page does, so a high share over few
+  counties (Beryl's, over 6) is not misread. Page only.
+- `data/raw/why_citations_2026-11-28.csv` (documentation only): A41's quotation marks its omissions with " ... "
+  instead of joining two passages with a semicolon; A41, R04, R07 and R08 are trimmed to faithful excerpts of 25 words
+  or fewer (R01, R03 and R05 stay longer: no shorter excerpt supports the whole claim; reasons in the private tool that
+  writes the log); R02, R10, R11 and R13 now give their retrieval time from `code/manifest/downloads.csv`, and R07 to
+  R09 the first download's time, as every other row does.
+- The page's Dataset JSON-LD lists the subject headings as schema.org DefinedTerms (in `about` and `keywords`) and each
+  keyword as its own term. Page only.
+
+### Corrections to earlier entries
+- [4.0.1] said `docs/dirs_activations.csv` changed for three Pacific-basin events (Lane 2018, Hilary 2023, Lowell 2026).
+  All six changed: Lane, Hilary, Lowell, Mawar, Bavi and Sinlaku. Its "not 'pending manual download'" did not match the
+  earlier rows either: in 4.0.0, Lane, Hilary and Lowell read "Not in the panel: no county rows in the ten study states
+  are known (page not read; pending manual download)", and Mawar, Bavi and Sinlaku "Territories (or the Pacific),
+  outside the ten study states; planned territorial module". The [4.0.1] entry is left as tagged.
+
+### Version history (documentation only)
+- Versions archived under the concept DOI 10.5281/zenodo.24477809, with the storms in use: 2.0.0 and 2.1.0, 21
+  storms; 3.0.0 to 4.0.1 (and the superseded 3.1.0-docs), 22. The 22nd, Nate (2017), was added in 3.0.0, when its one
+  report was restored (see [3.0.0]).
+
+### CI: Windows job uses poppler
+- The Windows CI job installs poppler's pdftotext (26.09.0, pinned by SHA-256) and logs `pdftotext -v` on both
+  systems; step 21 and its reproduction test stop with "step 21 needs poppler's pdftotext; found xpdf <version>"
+  instead of writing or comparing a different `delta_zeta_pdf_check.csv`. Merged after v4.0.1; no data change.
+
+### CI: Ubuntu job runs the PDF re-read
+- The Ubuntu CI job had no `pdftotext`, so the Delta/Zeta PDF re-read was skipped there, not passed. It now installs
+  `poppler-utils` and logs `pdftotext -v`; CI sets `PDFTOTEXT_REQUIRED=1`, so the test fails rather than skips if
+  `pdftotext` is missing (a local run without one still skips, with the message), and a last step posts the test's
+  outcome per system as an annotation. Merged after v4.0.1; no data change.
+
+"""
+
+
 def changelog(T: Path) -> None:
     ext = importlib.import_module("15_external_validation")
     ev = ext.summary(pd.read_csv(ext.OUT_CSV, dtype=str, keep_default_na=False))
@@ -1454,7 +1813,7 @@ def changelog(T: Path) -> None:
 
 This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, stated exactly): {POLICY_TEXT}.
 
-{unreleased}## [{VERSION}] - {RELEASE_DATE}
+{unreleased}{changelog_5_0_0(T)}## [4.0.1] - {RELEASE_DATE_4_0_1}
 
 Presentation only: the report page is restructured into three pages (story, explore, methods), with confidence ratings,
 research questions and per-finding share pages; coverage text and dirs_activations.csv corrected for the six
@@ -1899,7 +2258,7 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
 """)
     write(T / "LICENSE-DATA.md", """# Data license
 
-The author's data in this repository (everything in `data/analysis/` and `data/derived/`, the tables in `docs/`
+The author's data in this repository (everything in `data/analysis/`, `data/derived/` and `data/modules/`, the tables in `docs/`
 (`docs/*.csv`), the citations log `data/raw/why_citations_*.csv` except the quotations in it, which are the sources'
 own words, the derived files in `data/input/` marked "derived" or "modified" in `data/input/INPUTS.csv`,
 `datapackage.json` and `CODEBOOK.md`) are licensed under the
@@ -2139,13 +2498,22 @@ RUN_ORDER = [
     ("07_nhc.py", "", "tracks, wind radii, distance to track, day 0"),
     ("08_fema_svi_bdc.py", "", "ACS, SVI and OpenFEMA declarations (from the stored files; no request is made)"),
     ("09_build_panel.py", "", "the panel, the storm table and dirs_county_day.csv"),
+    ("25_wireline_psap.py", "", "5.0.0: the cable/wireline and PSAP module, first extraction, and its inventory, from "
+                                "the stored report PDFs (to build/modules/wireline_psap and build/docs)"),
+    ("26_wireline_psap_second.py", "", "5.0.0: the module's second extraction, coded separately (to "
+                                       "build/modules/wireline_psap/second_extraction)"),
+    ("27_wireline_psap_check.py", "", "5.0.0: the module's checks: the two extractions row by row, printed totals and "
+                                      "previous-day figures, FCC narrative figures (to build/modules/wireline_psap)"),
+    ("17_cable_wireline.py", "", "v3.2.0, rebuilt in 5.0.0: context/dirs_cable_wireline.csv from the module's checked "
+                                 "table (no extraction of its own); before step 10, whose peak figure reads it"),
+    ("28_cable_sweep.py", "", "5.0.0: the completeness sweep: every stored report PDF's cable section read again "
+                              "with poppler's pdftotext and compared with the module; any mismatch stops the build"),
     ("10_analysis.py", "3 4 5 6 7 8 9", "chapters 3-9 to results.json"),
     ("10_analysis.py", "1 2", "chapters 1 and 2 (run second so results.json keeps the published key order)"),
     ("12_v2_analysis.py", "v2_1 v2_2 v2_3 v2_5_groups v2_5 report_card", "chapters 10-14 to results.json"),
     ("12b_analysis_ready.py", "", "the analysis-ready panel (CSV and Parquet): the panel with every covariate"),
     ("15_external_validation.py", "", "external check against the FCC's 2017 season report (Harvey and Irma figures)"),
     ("16_fema_ia.py", "", "v3.2.0: FEMA Individual Assistance by storm and county (from the stored OpenFEMA responses)"),
-    ("17_cable_wireline.py", "", "v3.2.0: cable and wireline subscribers out, per report and area"),
     ("18_hazard_ncei.py", "", "v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI "
                               "files are supplied: they are not redistributed)"),
     ("15b_external_michael_olukola.py", "", "v3.2.0: external checks against the FCC's Michael report and "
@@ -2159,6 +2527,10 @@ RUN_ORDER = [
     ("23_storm_inventory.py", "", "4.0.0: the storm coverage inventory, from stored files only (to build/docs)"),
     ("24_external_headline_check.py", "", "4.0.0: our numbers against figures the FCC states in text (to "
                                           "build/derived)"),
+    ("29_footprint_eaglei.py", "", "5.0.0: per storm, the counties added and dropped between consecutive reports, and "
+                                   "EAGLE-I customers out over each report's counties (to build/modules/wireline_psap)"),
+    ("30_cable_power_lag.py", "", "5.0.0: Exploratory, pre-registered 2026-12-13: the cable/wireline and power recovery "
+                                  "lag (results.json key v5_0_cable_power_lag)"),
 ]
 
 
@@ -2273,12 +2645,15 @@ def context_section() -> list:
     h = pd.read_csv(PROCESSED / "hazard_ncei_county_storm.csv", dtype=str, keep_default_na=False)
     checks = c.previous_day_check.value_counts()
     return ["## Context tables (3.2.0)", "",
-            "Exploratory, under addendum 4.x-1: descriptive tables added in 3.2.0. No published result reads them, "
-            "and no association with cell outages has been computed. Variables: `CODEBOOK.md`.", "",
-            f"- `data/analysis/context/dirs_cable_wireline.csv`: cable and wireline subscribers out, {len(c):,} rows "
+            "Exploratory, under addendum 4.x-1: descriptive tables added in 3.2.0. No association with cell outages "
+            "has been computed. Variables: `CODEBOOK.md`.", "",
+            f"- `data/analysis/context/dirs_cable_wireline.csv`, kept for continuity (the main table since 5.0.0 is "
+            f"`data/modules/wireline_psap/cable_wireline.csv`, from which step 17 now builds it; corrections in "
+            f"`ERRATA.md`): cable and wireline subscribers out, {len(c):,} rows "
             f"from {c.doc_id.nunique()} reports, by area as printed (the whole disaster area, or state rows). Where a "
             f"report prints the previous day's figure it is checked against the previous report: "
-            f"{checks.get('match', 0)} match, {checks.get('mismatch', 0)} do not (flagged, not corrected).",
+            f"{checks.get('match', 0)} match, {checks.get('mismatch', 0)} do not (flagged, not corrected). "
+            "`results.json` chapter_3 reads it for the peak figure where a peak report prints by state only.",
             f"- `data/analysis/context/fema_ia_county_storm.csv`: FEMA Individual Assistance by storm and county "
             f"({len(f):,} storm-counties, {int((f.ia_declared == 'True').sum())} with IA declared), from OpenFEMA "
             "RI-IHP v2 and Housing Assistance Renters v2; rows that name no single county (tribal areas, statewide, "
@@ -2392,7 +2767,7 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          f"{PROVIDERS_SENTENCE}", "",
          "## Which licence covers what", "",
          "| Part | Licence |", "|---|---|",
-         "| `data/analysis/`, `data/derived/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` "
+         "| `data/analysis/`, `data/derived/`, `data/modules/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` "
          "(marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |",
          "| `data/raw/why_citations_*.csv` | CC BY 4.0, except the quotations, which are the sources' own words |",
          "| `code/`, `run_all.py` | MIT |",
@@ -2405,6 +2780,8 @@ def readme(T: Path, idx: pd.DataFrame, plan: dict) -> None:
          "data/derived/    4.0.0 checks and sensitivity tables (steps 20, 21 and 24): cause carry-over and",
          "                 quality flags, the Delta/Zeta PDF re-read, the external headline check, the",
          "                 Helene-Milton overlap display",
+         "data/modules/    5.0.0: wireline_psap/, cable and wireline subscribers out and PSAP (911 call centre) status",
+         "                 as the reports print them, with the second extraction and the checks (steps 25 to 27)",
          "data/raw/        the citations log for the page's 'Why this happens' layer",
          "code/src/        numbered pipeline steps, load.py (load_panel(), clean_rows()); code/manifest/",
          "                 hand-made tables; code/tests/",
@@ -2669,9 +3046,20 @@ def test_ncei_tables_match_published_when_built(built_path, published):
 # byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
 DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
                  "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
-DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv",
+              "wireline_psap_inventory.csv"]
+# 5.0.0: the cable/wireline and PSAP module (steps 25 to 27), every published file, the second extraction's included
+MODULE_FILES = sorted(p.relative_to(REPO / "data").as_posix() for p in (REPO / "data" / "modules").rglob("*.csv"))
 PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
-           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
+           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES]
+           + [(n, REPO / "data" / n) for n in MODULE_FILES])
+
+
+def test_the_module_is_published_and_checked():
+    """5.0.0: the module's files are there, and none of its checks or comparisons was left unread (step 27 stops)."""
+    names = {p.split("/")[-1] for p in MODULE_FILES}
+    assert {"cable_wireline.csv", "psap_status.csv", "psap_printed_totals.csv", "checks.csv",
+            "second_extraction_comparison.csv", "fcc_inconsistencies.csv", "external_check.csv"} <= names, names
 
 
 @built
@@ -3174,7 +3562,7 @@ def page_visible_section(listed_text: str, n_changed: int) -> list:
     page of 3.2.1 (the site's deployed branch), with the passage it is printed in on the 4.0.0 page."""
     ec = importlib.import_module("errata_check")
     site = ROOT.parent
-    new = (site / "content" / "analysis" / "when-the-network-goes-dark.md").read_text(encoding="utf-8")
+    new = ec.previous_page(site, ec.PAGE_4_0_1)  # 5.0.0: the page as released, so the section cannot shrink
     ch = pd.read_csv(ROOT / "docs" / "changes_4_0_0_results.csv", dtype=str, keep_default_na=False)
     v = ec.page_visible_changes(ec.previous_page(site), new, ch)
     rest = v[[not ec.listed(listed_text, a) for a in v.after]]
