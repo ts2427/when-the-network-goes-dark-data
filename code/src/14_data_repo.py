@@ -34,7 +34,7 @@ from config import (BDC_COUNTS, BDC_COUNTS_META, DOWNLOADS_LOG, EAGLEI_EXTRACT, 
                     RAW, REGIMES, ROOT)
 
 VERSION = "5.0.0"
-RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_5_0_0  # one date: step 11 (5.0.0 placeholder)
+RELEASE_DATE = importlib.import_module("11_build_page").RELEASE_DATE_5_0_0  # one date: step 11 (5.0.0 release day)
 RELEASE_DATE_4_0_1 = importlib.import_module("11_build_page").RELEASE_DATE_4_0_1  # the [4.0.1] entry keeps its date
 RELEASE_DATE_4_0_0 = importlib.import_module("11_build_page").RELEASE_DATE_4_0_0  # the [4.0.0] entry keeps its date
 CREATED = f"{RELEASE_DATE}T12:00:00-06:00"  # datapackage.json created: ISO 8601 date-time (v2.2.0)

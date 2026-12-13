@@ -2,7 +2,7 @@
 
 This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, stated exactly): major: an existing published value, or the meaning of a variable, changes; minor: rows, storms, files or variables are added and every existing published value is unchanged; patch: no value changes (bytes may change, for example a format or documentation fix, and the changelog says so).
 
-## [5.0.0] - 2026-12-02
+## [5.0.0] - 2026-12-13
 
 Major: corrections to published values, with the planned 4.1.0 additions in the same release (Tim's decision of
 2026-12-13). The released `data/analysis/context/dirs_cable_wireline.csv` was wrong against the report PDFs in three

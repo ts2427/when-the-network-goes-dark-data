@@ -51,9 +51,8 @@ RELEASE_DATE_4_0_0 = "2026-11-28"  # the release day (Tim, 2026-11-28); the page
 # 4.0.1 (presentation only): the release day (Tim, 2026-12-02); it drives "Last updated" only, never "Published"
 RELEASE_DATE_4_0_1 = "2026-12-02"
 # 5.0.0 (major: the cable-table corrections and the peak cable figure, with the wireline/PSAP module and the queued
-# fixes): a placeholder, reset to the release day at step 0 of the
-# release procedure; it drives "Last updated" only, never "Published"
-RELEASE_DATE_5_0_0 = "2026-12-02"
+# fixes): the release day, set 2026-12-13 (Tim's decision); it drives "Last updated" only, never "Published"
+RELEASE_DATE_5_0_0 = "2026-12-13"
 UPDATED = RELEASE_DATE_5_0_0  # the page's "Last updated" date
 VERSION_DOI_TOKEN = "@@VERSIONDOI@@"  # the site build replaces it with the version DOI's sentence, or removes it
 DRAFT = False  # published 2026-11-23 (Tim's decision); the site build's guards apply to a published page
