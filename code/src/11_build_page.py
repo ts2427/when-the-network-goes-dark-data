@@ -2551,6 +2551,23 @@ def also_in_dataset_line() -> str:
             f"[`data/analysis/context/`]({DATA_REPO}/tree/v{DATA_VERSION}/data/analysis/context).\n")
 
 
+def lag_lines() -> str:
+    """The lag's result as pre-registered, and the labelled sensitivity (Tim's decision, 2026-12-13), from results.json."""
+    r = json.loads((OUTPUT / "results.json").read_text(encoding="utf-8"))["v5_0_cable_power_lag"]
+    m, s = r["lag_t50_days"], r["sensitivity_zero_cable_series_excluded"]
+
+    def signed(x):
+        return f"{x:g}".replace("-", "\u2212")
+    excl = _and([x.replace(" (", ", ").rstrip(")") for x in s["excluded"]])
+    return (f"**Result** (as pre-registered): the median lag from each series' peak to its first report at or below "
+            f"half of it, cable and wireline minus power, is {m['median']:.2f} days over the {m['n']} of "
+            f"{r['n_series']} series where both reach half (from {signed(m['min'])} to {signed(m['max'])} days; positive: cable and "
+            f"wireline came back later).\n\n"
+            f"**Sensitivity.** Excluding series whose cable figure is zero in every report ({excl}): median "
+            f"{s['lag_t50_days']['median']:.2f} days, {s['lag_t50_days']['n']} series; fixed-footprint median "
+            f"{s['fixed_footprint_lag_t50_days']['median']:.2f}.")
+
+
 def wireline_peaks() -> list[tuple]:
     """Each storm's largest cable/wireline figure as printed: (storm, year, figure, geography, report date, reports
     with a figure). Figures printed for different geographies are never added together."""
@@ -2593,6 +2610,7 @@ def wireline_section() -> str:
             + f"\n\n{EXPLORATORY_TAG}\nEach storm's cable and wireline figure against power outages over the same "
             "reports and counties, each as a percent of its own peak (pre-registered 2026-12-13; `results.json` "
             "`v5_0_cable_power_lag`). It shows when each came back, not why.\n\n[figure:fig-cable-power]"
+            + "\n\n" + lag_lines()
             + f"\n\nSource: FCC DIRS Communications Status Reports, \"Cable Systems and Wireline (Combined)\", as "
             f"printed; [`data/modules/wireline_psap/cable_wireline.csv`]({DATA_REPO}/blob/v{DATA_VERSION}/data/modules/"
             f"wireline_psap/cable_wireline.csv).\n")

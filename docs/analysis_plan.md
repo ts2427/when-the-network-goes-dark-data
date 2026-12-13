@@ -308,3 +308,9 @@ changes. Every result is labelled **Exploratory**. It reports its result whateve
   Spearman correlation within storm, median across storms. Proposed, not run.
 - **The 34–64 kt middle wind band for Finding 2.** The panel's wind zones split into outside 34 kt, 34–64 kt and inside
   64 kt, and Finding 2's peak share of sites out shown for the middle band beside the two others. Proposed, not run.
+
+### Note, 2026-12-13 (after (i) was run): proposed for the next version, not applied in 5.0.0
+- **Zero-peak series.** A series whose cable/wireline figure is zero in every report (in 5.0.0, Florence's Virginia
+  series) has no recovery to time, yet the rules of (i) make it eligible with a lag of 0. Proposed for the next version:
+  such a series is not eligible. In 5.0.0 the result of (i) stays as pre-registered, and its exclusion is shown beside it
+  as a labelled sensitivity (median 0.98 days over 21 series; fixed footprint 0.49), not as the result.

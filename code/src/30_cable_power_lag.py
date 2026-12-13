@@ -27,6 +27,7 @@ KEY = "v5_0_cable_power_lag"
 CODES = {"Alabama": "AL", "Arkansas": "AR", "Florida": "FL", "Georgia": "GA", "Louisiana": "LA", "Mississippi": "MS",
          "North Carolina": "NC", "South Carolina": "SC", "Tennessee": "TN", "Texas": "TX", "Virginia": "VA"}
 COVERED = ("matched", "no_record_within_30min")
+CODE_NAMES = {v: k for k, v in CODES.items()}
 
 
 def threshold_time(values: list, days: list, share: float) -> dict:
@@ -106,13 +107,22 @@ def build() -> dict:
     def summ(v):
         return ({"n": len(v), "median": float(np.median(v)), "min": float(min(v)), "max": float(max(v))} if v
                 else {"n": 0, "median": None, "min": None, "max": None})
+    # sensitivity (Tim's decision, 2026-12-13; not a deviation: the main result above is as pre-registered)
+    nonzero = [s for s in series if s["cable_wireline"]["peak"] > 0]
+    zero = [f"{s['storm']} ({CODE_NAMES.get(s['geography'], s['geography'])})" for s in series
+            if s["cable_wireline"]["peak"] == 0]
+    sens = {"label": "Sensitivity: excluding series whose cable figure is zero in every report",
+            "excluded": zero, "n_series": len(nonzero),
+            "lag_t50_days": summ([s["lag_t50_days"] for s in nonzero if s["lag_t50_days"] is not None]),
+            "fixed_footprint_lag_t50_days": summ([s["fixed_footprint"]["lag_t50_days"] for s in nonzero
+                                                  if s["fixed_footprint"]["lag_t50_days"] is not None])}
     return {"label": "Exploratory", "plan": "docs/analysis_plan.md, addendum of 2026-12-13 (commit b3601e8)",
             "definition": "lag = days from the cable/wireline peak to its first report at or below 50% of it, minus the "
                           "same for EAGLE-I customers out over the same reports and counties; positive: cable/wireline "
                           "came back later. Associations in time, not causes.",
             "n_series": len(series), "n_series_lag_uncensored": len(lags),
             "lag_t50_days": summ(lags), "fixed_footprint_lag_t50_days": summ(flags),
-            "series": series, "not_eligible": skipped}
+            "series": series, "not_eligible": skipped, "sensitivity_zero_cable_series_excluded": sens}
 
 
 def main() -> int:

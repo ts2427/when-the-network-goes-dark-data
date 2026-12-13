@@ -4353,8 +4353,8 @@
       "mediatype": "application/json",
       "title": "Every number on the page",
       "description": "Chapter results with intervals, n and method, written by code/src/10_analysis.py (chapters 1-9) and 12_v2_analysis.py (chapters 10-14); floats to 10 significant digits.",
-      "hash": "sha256:0613c26b9561d67f143021e33d17c5329c229b0f2913530d3935ee53dc460f70",
-      "bytes": 1062099
+      "hash": "sha256:33e7f1cc296fd39aaa21e60ff06f77696708dbfab30ce1a45e1ac90842752fa8",
+      "bytes": 1062572
     },
     {
       "name": "datasheet",
