@@ -98,9 +98,44 @@ Process corrections are not listed here: the 15 CORRECTION entries that changed 
 | Storm misses: Nate (chapter_7) | 0.1%, 8.6% | 0.1%, 8.8% | The restored reports |
 | Storm misses: Nicole (chapter_7) | 1.2%, 9.9% | 1.2%, 10.0% | The restored reports |
 
+## 5.0.0
+
+| What changed | Before | After | Why |
+|---|---|---|---|
+| context/dirs_cable_wireline.csv, Ida DOC-375778A1 (2021-09-15): "Louisiana Texas / 102,376 12,461" | none printed | LA 102,376 (Ida); TX 12,461 (Nicholas) | Step 17's state-list pattern needed "by state in the disaster area;"; this report adds "in Louisiana and Texas" before the semicolon. |
+| context/dirs_cable_wireline.csv, Ida DOC-375808A1 (2021-09-16): "Louisiana Texas / 104,417 23,416" | none printed | LA 104,417 (Ida); TX 23,416 (Nicholas) | Step 17's state-list pattern needed "by state in the disaster area;"; this report adds "in Louisiana and Texas" before the semicolon. |
+| context/dirs_cable_wireline.csv, Zeta DOC-367882A1 (2020-10-30): state table "AL 110,054 FL 1,434 GA 86,256 LA 181,885 MS 52,841 NC 126,416 SC 45,248" | AL 110,054 only | FL 1,434; GA 86,256; LA 181,885; MS 52,841; NC 126,416; SC 45,248 added | The report's text file has no cable section, and step 17's PDF reading put the FL to SC rows after the page number "10", away from the table header. |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346381A1 (2017-08-28): "There are at least 189,487 subscribers (up from at least 148,565 yesterday) out of service in the affected area." | blank | 148,565 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346419A1 (2017-08-29): "There are at least 283,593 subscribers (up from at least 189,487 yesterday) out of service in the affected area." | blank | 189,487 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346445A1 (2017-08-30): "There are at least 267,426 subscribers (down from at least 283,593 yesterday) out of service in the affected area." | blank | 283,593 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346455A1 (2017-08-31): "There are at least 270,139 subscribers (slightly up from at least 267,426 yesterday) out of service in the affected area." | blank | 267,426 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346475A1 (2017-09-01): "There are at least 238,259 subscribers (down from at least 270,139 yesterday) out of service in the affected area." | blank | 270,139 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346477A1 (2017-09-02): "There are at least 197,142 subscribers (down from at least 238,259 yesterday) out of service in the affected area." | blank | 238,259 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346478A1 (2017-09-03): "There are at least 164,544 subscribers (down from at least 179,981 yesterday) out of service in the affected area." | blank | 179,981 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346482A1 (2017-09-04): "There are at least 158,086 subscribers (down from at least 164,544 yesterday) out of service in the affected area." | blank | 164,544 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346499A1 (2017-09-05): "There are at least 153,850 subscribers (down from at least 158,086 yesterday) out of service in the affected area." | blank | 158,086 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346759A1 (2017-09-16): "There are at least 1,308,186 (down from at least 1,691,484 yesterday) subscribers out of service in the affected areas in Florida." | blank | 1,691,484 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346761A1 (2017-09-17): "There are at least 1,115,752 (down from at least 1,308,186 yesterday) subscribers out of service in the affected areas in Florida." | blank | 1,308,186 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346768A1 (2017-09-18): "There are at least 893,409 (down from at least 1,115,752 yesterday) subscribers out of service in the affected areas in Florida." | blank | 1,115,752 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Ian DOC-387727A1 (2022-09-29): "This is up from 26,716 subscribers out of service yesterday." | blank | 26,716 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Ian DOC-387791A1 (2022-09-30): "This is down from 525,966 subscribers out of service yesterday." | blank | 525,966 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Helene DOC-406099A1 (2024-10-02): "Cable and wireline companies reported 654,220 (down from 750,761) subscribers out of service in the disaster area." | blank | 750,761 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv previous_day_printed, Helene DOC-406144A1 (2024-10-03): "Cable and wireline companies reported 598,411 (down from 654,220) subscribers out of service in the disaster area." | blank | 654,220 | Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday". |
+| context/dirs_cable_wireline.csv source column (118 rows) | txt | pdf | Every figure now comes from the module, which reads the PDFs only. |
+| results.json chapter_3 > storms > Florence > cable_wireline_subs_out_at_peak (peak report 2018-09-15; cable_peak_basis "sum of printed states") | blank | 74,622 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Michael > cable_wireline_subs_out_at_peak (peak report 2018-10-11; cable_peak_basis "sum of printed states") | blank | 264,169 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Barry > cable_wireline_subs_out_at_peak (peak report 2019-07-14; cable_peak_basis "sum of printed states") | blank | 44,249 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Dorian > cable_wireline_subs_out_at_peak (peak report 2019-09-06; cable_peak_basis "sum of printed states") | blank | 147,772 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Ida > cable_wireline_subs_out_at_peak (peak report 2021-08-30; cable_peak_basis "sum of printed states") | blank | 354,699 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| results.json chapter_3 > storms > Nicholas > cable_wireline_subs_out_at_peak (peak report 2021-09-15, shared with Ida; cable_peak_basis "Texas only; Louisiana figure covers both storms and stays with Ida") | blank | 12,461 | The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13). |
+| Page, peaks table: Ida's and Nicholas's cable and wireline subscribers at peak | not printed | Ida 354,699 (sum of state figures, marked); Nicholas 12,461 (Texas only, shared report, marked) | Both peak reports print the figure by state; the v4.0.1 page said "not printed". |
+| context/dirs_cable_wireline.csv previous_day_check, Harvey DOC-346478A1 (2017-09-03): printed previous day 179,981; previous report 197,142 | blank | mismatch (179,981 printed; 197,142 in the previous report) | An FCC inconsistency, flagged and kept as printed; the check could not run while the previous-day figure was blank. |
+| context/dirs_cable_wireline.csv previous_day_check, Helene DOC-406099A1 (2024-10-02): printed previous day 750,761; previous report 796,999 | blank | mismatch (750,761 printed; 796,999 in the previous report) | An FCC inconsistency, flagged and kept as printed; the check could not run while the previous-day figure was blank. |
+| results.json chapter_9 notes[3] (the page's rule-period note): FCC 26-34 | FCC 26-34's changes from June 30, 2026 (Federal Register publication) | FCC 26-34's exemption and end of the final report from June 30, 2026 (Federal Register 2026-13155; its revised reporting list is delayed indefinitely) | Amendatory instruction 3 is delayed indefinitely; the note now names only what is in force. |
+
 ## 4.0.0: other values printed on the page
 
-The consequences, on the page, of the 4.0.0 corrections above: every value printed on the 3.2.1 page that changed, found by `code/src/errata_check.py` among the 2,070 changed results.json values (the same sentence or table row on both pages, once numbers are masked) and not already listed above. 215 values.
+The consequences, on the page, of the 4.0.0 corrections above: every value printed on the 3.2.1 page that changed, found by `code/src/errata_check.py` among the 2,070 changed results.json values (the same sentence or table row on both pages, once numbers are masked) and not already listed above. 211 values.
 
 | Before | After | Where it is printed on the 4.0.0 page |
 |---|---|---|
@@ -118,7 +153,6 @@ The consequences, on the page, of the 4.0.0 corrections above: every value print
 | 0.90 | 0.91 | Odds ratios: inside 64-knot winds 43.4 (20.0 to 94.1), 50-64 knots 21.2 (12.0 to 37.5), 34-50 knots 7.0 (4.2 to 11.5), log distance 0.87... |
 | 1.12 | 1.10 | Odds ratios: inside 64-knot winds 43.4 (20.0 to 94.1), 50-64 knots 21.2 (12.0 to 37.5), 34-50 knots 7.0 (4.2 to 11.5), log distance 0.87... |
 | 12.8 | 11.5 | Odds ratios: inside 64-knot winds 43.4 (20.0 to 94.1), 50-64 knots 21.2 (12.0 to 37.5), 34-50 knots 7.0 (4.2 to 11.5), log distance 0.87... |
-| 11.8 | 12.0 | Odds ratios: inside 64-knot winds 43.4 (20.0 to 94.1), 50-64 knots 21.2 (12.0 to 37.5), 34-50 knots 7.0 (4.2 to 11.5), log distance 0.87... |
 | 45.6 | 37.5 | Odds ratios: inside 64-knot winds 43.4 (20.0 to 94.1), 50-64 knots 21.2 (12.0 to 37.5), 34-50 knots 7.0 (4.2 to 11.5), log distance 0.87... |
 | 11.3 | 12.5 | P0: 345 storm-counties in 14 storms; power first 12.5%, same report 23.5%, cell first 33.9%, undetermined 30.1%; |
 | 24.5 | 23.5 | P0: 345 storm-counties in 14 storms; power first 12.5%, same report 23.5%, cell first 33.9%, undetermined 30.1%; |
@@ -156,8 +190,6 @@ The consequences, on the page, of the 4.0.0 corrections above: every value print
 | 40 | 42 | 2020 · 4 · 31 · 31 of 31 (100%) · 24 of 31 (77%) · 13 of 31 (42%) · 0 of 31 (0%) · 0 of 31 (0%) · 2 of 31 (6%) · 1 of 31 (3%) · 3 of 31 (... |
 | 41 | 42 | 2020 · 4 · 31 · 31 of 31 (100%) · 24 of 31 (77%) · 13 of 31 (42%) · 0 of 31 (0%) · 0 of 31 (0%) · 2 of 31 (6%) · 1 of 31 (3%) · 3 of 31 (... |
 | 45 | 42 | 2020 · 4 · 31 · 31 of 31 (100%) · 24 of 31 (77%) · 13 of 31 (42%) · 0 of 31 (0%) · 0 of 31 (0%) · 2 of 31 (6%) · 1 of 31 (3%) · 3 of 31 (... |
-| 19 | 17 | 2021 · 2 · 22 · 22 of 22 (100%) · 10 of 22 (45%) · 17 of 22 (77%) · 0 of 22 (0%) · 0 of 22 (0%) · 2 of 22 (9%) · 0 of 22 (0%) · 0 of 22 (... |
-| 15 | 17 | 2021 · 2 · 22 · 22 of 22 (100%) · 10 of 22 (45%) · 17 of 22 (77%) · 0 of 22 (0%) · 0 of 22 (0%) · 2 of 22 (9%) · 0 of 22 (0%) · 0 of 22 (... |
 | 43 | 45 | 2021 · 2 · 22 · 22 of 22 (100%) · 10 of 22 (45%) · 17 of 22 (77%) · 0 of 22 (0%) · 0 of 22 (0%) · 2 of 22 (9%) · 0 of 22 (0%) · 0 of 22 (... |
 | 71 | 60 | 2022 · 2 · 15 · 15 of 15 (100%) · 2 of 15 (13%) · 0 of 15 (0%) · 0 of 15 (0%) · 0 of 15 (0%) · 9 of 15 (60%) · 0 of 15 (0%) · 15 of 15 (1... |
 | 71 | 67 | 2023 · 1 · 6 · 6 of 6 (100%) · 4 of 6 (67%) · 0 of 6 (0%) · 1 of 6 (17%) · 0 of 6 (0%) · 1 of 6 (17%) · 0 of 6 (0%) · 6 of 6 (100%) · 0 o... |
@@ -237,7 +269,6 @@ The consequences, on the page, of the 4.0.0 corrections above: every value print
 | 0.55 | 0.59 | Irma · 0.70 (0.59 to 0.79) · 369 · coverage unknown 369 |
 | 0.77 | 0.79 | Irma · 0.70 (0.59 to 0.79) · 369 · coverage unknown 369 |
 | 75 | 67 | Irma · 2017-09-18 · 437 · 3,973 · 11.0% · 41 of 67 · 465 (11.7%) |
-| 11.0 | 12.0 | Isaias · 2026-10-12 · 75 · 627 · 12.0% · 11 of 44 · 75 (12.0%) |
 | 5.9 | 5.8 | Isaias · 55.2 · 37.2 · 1.8 · 5.8 · 0.0 |
 | 17.7 | 10.7 | Laura · 2020-09-08 · 91 · 852 · 10.7% · 5 of 5 · 288 (33.8%) |
 | 231 | 288 | Laura · 2020-09-08 · 91 · 852 · 10.7% · 5 of 5 · 288 (33.8%) |

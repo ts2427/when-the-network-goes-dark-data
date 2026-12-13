@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24477809.svg)](https://doi.org/10.5281/zenodo.24477809) [![CI](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml/badge.svg)](https://github.com/ts2427/when-the-network-goes-dark-data/actions/workflows/ci.yml)
 
-Version 4.0.1 (2026-12-02). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
+Version 5.0.0 (2026-12-02). Data: CC BY 4.0 (`LICENSE-DATA.md`). Code: MIT (`LICENSE`).
 
 The data and code behind the page *When the Network Goes Dark* (https://thresholddatasciences.com/analysis/when-the-network-goes-dark/): a county-by-report panel of FCC DIRS cell-site outages for 22 storms in ten Gulf and Southeast states, 2017-2026, each report checked against its printed totals, joined to power outages (EAGLE-I), storm tracks (NHC), social vulnerability (CDC/ATSDR SVI) and broadband provider counts (FCC BDC). Every number on the page is in `data/analysis/results.json`, and `run_all.py` rebuilds it and the panel from `data/input/`.
 
@@ -35,7 +35,7 @@ The derived and analysis files (`data/analysis/`, `data/derived/`, the panel and
 
 | Part | Licence |
 |---|---|
-| `data/analysis/`, `data/derived/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |
+| `data/analysis/`, `data/derived/`, `data/modules/`, the tables in `docs/` (`docs/*.csv`), derived files in `data/input/` (marked in `INPUTS.csv`), `datapackage.json`, `CODEBOOK.md` | CC BY 4.0 |
 | `data/raw/why_citations_*.csv` | CC BY 4.0, except the quotations, which are the sources' own words |
 | `code/`, `run_all.py` | MIT |
 | Third-party inputs in `data/input/` | their own terms; see `SOURCES.md` |
@@ -50,6 +50,8 @@ data/analysis/   dirs_county_day.csv (the panel), storms.csv, results.json, vali
 data/derived/    4.0.0 checks and sensitivity tables (steps 20, 21 and 24): cause carry-over and
                  quality flags, the Delta/Zeta PDF re-read, the external headline check, the
                  Helene-Milton overlap display
+data/modules/    5.0.0: wireline_psap/, cable and wireline subscribers out and PSAP (911 call centre) status
+                 as the reports print them, with the second extraction and the checks (steps 25 to 27)
 data/raw/        the citations log for the page's 'Why this happens' layer
 code/src/        numbered pipeline steps, load.py (load_panel(), clean_rows()); code/manifest/
                  hand-made tables; code/tests/
@@ -115,15 +117,15 @@ Since 3.2.0, three more checks (`code/src/15b_external_michael_olukola.py`, expl
 
 ## Context tables (3.2.0)
 
-Exploratory, under addendum 4.x-1: descriptive tables added in 3.2.0. No published result reads them, and no association with cell outages has been computed. Variables: `CODEBOOK.md`.
+Exploratory, under addendum 4.x-1: descriptive tables added in 3.2.0. No association with cell outages has been computed. Variables: `CODEBOOK.md`.
 
-- `data/analysis/context/dirs_cable_wireline.csv`: cable and wireline subscribers out, 233 rows from 178 reports, by area as printed (the whole disaster area, or state rows). Where a report prints the previous day's figure it is checked against the previous report: 45 match, 1 do not (flagged, not corrected).
+- `data/analysis/context/dirs_cable_wireline.csv`, kept for continuity (the main table since 5.0.0 is `data/modules/wireline_psap/cable_wireline.csv`, from which step 17 now builds it; corrections in `ERRATA.md`): cable and wireline subscribers out, 241 rows from 178 reports, by area as printed (the whole disaster area, or state rows). Where a report prints the previous day's figure it is checked against the previous report: 59 match, 3 do not (flagged, not corrected). `results.json` chapter_3 reads it for the peak figure where a peak report prints by state only.
 - `data/analysis/context/fema_ia_county_storm.csv`: FEMA Individual Assistance by storm and county (2,375 storm-counties, 537 with IA declared), from OpenFEMA RI-IHP v2 and Housing Assistance Renters v2; rows that name no single county (tribal areas, statewide, other states) are counted in `fema_ia_set_aside.csv`.
 - `data/analysis/context/hazard_ncei_county_storm.csv`: surge, flood and wind flags and damage by storm and county (2,375 storm-counties), from NOAA NCEI Storm Events. Damage from county events is in `damage_property_usd` and `damage_crops_usd`; damage from zone events is in the `zone_..._unallocated` columns, undivided, with `zone_n_counties`, and must never be summed across counties. `hazard_ncei_storm_summary.csv` gives each storm's window and the zone events not mapped. The NCEI files are not redistributed (no licence or use statement was found), so the reproduction test compares this table only when they are supplied (`NCEI_RAW_DIR`). No high-water marks: both USGS sources refused automated requests.
 
 ## Related work
 
-To our knowledge, this is the first openly licensed, versioned, DOI-archived county-by-report panel of FCC DIRS cell-site outages spanning multiple hurricanes and states, validated against the reports' printed totals. The other DIRS-derived compilations we found cover a single storm (Helene) or a single state (Florida); for a ten-hurricane county-level study (Du, 2024) we found no public data release.
+What we looked for and found: other public releases of data derived from FCC DIRS reports (the related work below, `docs/literature.md`, and the search log in `docs/gap_audit_2026-11-28.md`). The DIRS-derived compilations we found cover a single storm (Helene) or a single state (Florida); for a ten-hurricane county-level study (Du, 2024) we found no public data release; and the Olukola et al. (2026) preprint says its data are released, but its arXiv record links none. None of these is an openly licensed, versioned, DOI-archived county-by-report panel spanning several hurricanes and states.
 
 - Olukola, O., Addeh, O. D., Konan, E. A., & Rahimi, N. (2026). *The towers were standing: A cause decomposition of cellular outages during Hurricane Helene* [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2609.10944 Helene only, from the same FCC reports; its abstract says the dataset is released, and its arXiv record links none (checked November 28, 2026). This dataset adds 22 storms, county reports linked to power outages (EAGLE-I), storm hazard (NHC tracks and wind fields) and social vulnerability (SVI), and a public, versioned release. This page uses it as a check (chapter 4 and the methods).
 - Andrews, J. R. (2026, July 7). Which communities go dark in a storm? *Digital Beat*. Benton Institute for Broadband & Society. https://www.benton.org/blog/which-communities-go-dark-storm A related effort: a census-tract index of broadband outage risk (HABRI) for North Carolina and Tennessee, built from public pre-storm data and checked against Helene, including the county outage reports providers filed with the FCC; it estimates risk, where this work records the outages the FCC reported.
@@ -203,21 +205,27 @@ python -m ruff check code examples run_all.py        # lint (ruff.toml)
 | 7 | `07_nhc.py` |  | tracks, wind radii, distance to track, day 0 |
 | 8 | `08_fema_svi_bdc.py` |  | ACS, SVI and OpenFEMA declarations (from the stored files; no request is made) |
 | 9 | `09_build_panel.py` |  | the panel, the storm table and dirs_county_day.csv |
-| 10 | `10_analysis.py` | 3 4 5 6 7 8 9 | chapters 3-9 to results.json |
-| 11 | `10_analysis.py` | 1 2 | chapters 1 and 2 (run second so results.json keeps the published key order) |
-| 12 | `12_v2_analysis.py` | v2_1 v2_2 v2_3 v2_5_groups v2_5 report_card | chapters 10-14 to results.json |
-| 13 | `12b_analysis_ready.py` |  | the analysis-ready panel (CSV and Parquet): the panel with every covariate |
-| 14 | `15_external_validation.py` |  | external check against the FCC's 2017 season report (Harvey and Irma figures) |
-| 15 | `16_fema_ia.py` |  | v3.2.0: FEMA Individual Assistance by storm and county (from the stored OpenFEMA responses) |
-| 16 | `17_cable_wireline.py` |  | v3.2.0: cable and wireline subscribers out, per report and area |
-| 17 | `18_hazard_ncei.py` |  | v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI files are supplied: they are not redistributed) |
-| 18 | `15b_external_michael_olukola.py` |  | v3.2.0: external checks against the FCC's Michael report and Olukola et al. (2026) |
-| 19 | `19_activations.py` |  | 4.0.0: the DIRS activation inventory, from the manifest, the parsed tables and the FCC listing (to build/docs) |
-| 20 | `20_overlap_sensitivity.py` |  | 4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived) |
-| 21 | `21_cause_quality_check.py` |  | 4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read needs poppler's pdftotext and is skipped without it (to build/derived) |
-| 22 | `22_single_report_sensitivity.py` |  | 4.0.0: storm-counties listed in a single report (to build/docs) |
-| 23 | `23_storm_inventory.py` |  | 4.0.0: the storm coverage inventory, from stored files only (to build/docs) |
-| 24 | `24_external_headline_check.py` |  | 4.0.0: our numbers against figures the FCC states in text (to build/derived) |
+| 10 | `25_wireline_psap.py` |  | 5.0.0: the cable/wireline and PSAP module, first extraction, and its inventory, from the stored report PDFs (to build/modules/wireline_psap and build/docs) |
+| 11 | `26_wireline_psap_second.py` |  | 5.0.0: the module's second extraction, coded separately (to build/modules/wireline_psap/second_extraction) |
+| 12 | `27_wireline_psap_check.py` |  | 5.0.0: the module's checks: the two extractions row by row, printed totals and previous-day figures, FCC narrative figures (to build/modules/wireline_psap) |
+| 13 | `17_cable_wireline.py` |  | v3.2.0, rebuilt in 5.0.0: context/dirs_cable_wireline.csv from the module's checked table (no extraction of its own); before step 10, whose peak figure reads it |
+| 14 | `28_cable_sweep.py` |  | 5.0.0: the completeness sweep: every stored report PDF's cable section read again with poppler's pdftotext and compared with the module; any mismatch stops the build |
+| 15 | `10_analysis.py` | 3 4 5 6 7 8 9 | chapters 3-9 to results.json |
+| 16 | `10_analysis.py` | 1 2 | chapters 1 and 2 (run second so results.json keeps the published key order) |
+| 17 | `12_v2_analysis.py` | v2_1 v2_2 v2_3 v2_5_groups v2_5 report_card | chapters 10-14 to results.json |
+| 18 | `12b_analysis_ready.py` |  | the analysis-ready panel (CSV and Parquet): the panel with every covariate |
+| 19 | `15_external_validation.py` |  | external check against the FCC's 2017 season report (Harvey and Irma figures) |
+| 20 | `16_fema_ia.py` |  | v3.2.0: FEMA Individual Assistance by storm and county (from the stored OpenFEMA responses) |
+| 21 | `18_hazard_ncei.py` |  | v3.2.0: NCEI hazard flags and damage by storm and county (skipped unless the NCEI files are supplied: they are not redistributed) |
+| 22 | `15b_external_michael_olukola.py` |  | v3.2.0: external checks against the FCC's Michael report and Olukola et al. (2026) |
+| 23 | `19_activations.py` |  | 4.0.0: the DIRS activation inventory, from the manifest, the parsed tables and the FCC listing (to build/docs) |
+| 24 | `20_overlap_sensitivity.py` |  | 4.0.0: the plan's Helene-Milton overlap display, run late (to build/derived) |
+| 25 | `21_cause_quality_check.py` |  | 4.0.0: the cause-quality checks (Delta, Zeta; carry-over); the PDF re-read needs poppler's pdftotext and is skipped without it (to build/derived) |
+| 26 | `22_single_report_sensitivity.py` |  | 4.0.0: storm-counties listed in a single report (to build/docs) |
+| 27 | `23_storm_inventory.py` |  | 4.0.0: the storm coverage inventory, from stored files only (to build/docs) |
+| 28 | `24_external_headline_check.py` |  | 4.0.0: our numbers against figures the FCC states in text (to build/derived) |
+| 29 | `29_footprint_eaglei.py` |  | 5.0.0: per storm, the counties added and dropped between consecutive reports, and EAGLE-I customers out over each report's counties (to build/modules/wireline_psap) |
+| 30 | `30_cable_power_lag.py` |  | 5.0.0: Exploratory, pre-registered 2026-12-13: the cable/wireline and power recovery lag (results.json key v5_0_cable_power_lag) |
 
 `code/tests/test_reproduction.py` then compares `build/` with `data/analysis/`: `dirs_county_day.csv`, `storms.csv` and the validation tables byte for byte, `results.json` with numbers within a relative 1e-8 (absolute 1e-12 near zero) and everything else exactly, and the analysis-ready panel value by value. `code/tests/test_datapackage.py` checks `datapackage.json` with frictionless (`frictionless validate datapackage.json`: 0 errors).
 
@@ -278,7 +286,7 @@ The repository is archived on Zenodo. For specific numbers, cite the version DOI
 - Version 3.1.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.1.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24537335
 - Version 3.2.0: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24542647
 - Version 3.2.1: Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 3.2.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24595378
-- Version 4.0.1 (this one): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 4.0.1) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809 (the concept DOI with the version number; the version's own DOI is on its Zenodo record once it is published, and nothing in this archive needs it).
+- Version 5.0.0 (this one): Spivey, T. D. (2026). When the Network Goes Dark: Gulf Coast cell-site outages in hurricanes, 2017-2026 (data and code) (Version 5.0.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.24477809 (the concept DOI with the version number; the version's own DOI is on its Zenodo record once it is published, and nothing in this archive needs it).
 
 `CITATION.cff` lists every DOI, and GitHub's "Cite this repository" button reads it.
 

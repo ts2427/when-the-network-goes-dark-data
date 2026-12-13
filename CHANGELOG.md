@@ -2,6 +2,126 @@
 
 This project follows [Semantic Versioning](https://semver.org/) (since 4.0.0, stated exactly): major: an existing published value, or the meaning of a variable, changes; minor: rows, storms, files or variables are added and every existing published value is unchanged; patch: no value changes (bytes may change, for example a format or documentation fix, and the changelog says so).
 
+## [5.0.0] - 2026-12-02
+
+Major: corrections to published values, with the planned 4.1.0 additions in the same release (Tim's decision of
+2026-12-13). The released `data/analysis/context/dirs_cable_wireline.csv` was wrong against the report PDFs in three
+reports and left 16 printed previous-day figures blank; since this version step 17 builds it from the module's checked
+extraction (`data/modules/wireline_psap/cable_wireline.csv`, the main table; the context file is kept for
+continuity). Where a storm's peak report prints the cable and wireline figure by state only, `results.json` chapter_3
+`cable_wireline_subs_out_at_peak` is now the sum of the printed state figures, with a new field `cable_peak_basis`.
+Nothing else under `data/analysis/` or `data/derived/` changes (the version guard's snapshot for major version 5 lists
+every file's hash); the citations log changes in the rows listed under Fixed (documentation only). Every correction,
+with its report, the PDF line, before and after, and why, is below, in `ERRATA.md` and in `CODEBOOK.md`.
+
+### Corrections
+- context/dirs_cable_wireline.csv, Ida DOC-375778A1 (2021-09-15): "Louisiana Texas / 102,376 12,461": none printed -> LA 102,376 (Ida); TX 12,461 (Nicholas). Step 17's state-list pattern needed "by state in the disaster area;"; this report adds "in Louisiana and Texas" before the semicolon.
+- context/dirs_cable_wireline.csv, Ida DOC-375808A1 (2021-09-16): "Louisiana Texas / 104,417 23,416": none printed -> LA 104,417 (Ida); TX 23,416 (Nicholas). Step 17's state-list pattern needed "by state in the disaster area;"; this report adds "in Louisiana and Texas" before the semicolon.
+- context/dirs_cable_wireline.csv, Zeta DOC-367882A1 (2020-10-30): state table "AL 110,054 FL 1,434 GA 86,256 LA 181,885 MS 52,841 NC 126,416 SC 45,248": AL 110,054 only -> FL 1,434; GA 86,256; LA 181,885; MS 52,841; NC 126,416; SC 45,248 added. The report's text file has no cable section, and step 17's PDF reading put the FL to SC rows after the page number "10", away from the table header.
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346381A1 (2017-08-28): "There are at least 189,487 subscribers (up from at least 148,565 yesterday) out of service in the affected area.": blank -> 148,565. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346419A1 (2017-08-29): "There are at least 283,593 subscribers (up from at least 189,487 yesterday) out of service in the affected area.": blank -> 189,487. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346445A1 (2017-08-30): "There are at least 267,426 subscribers (down from at least 283,593 yesterday) out of service in the affected area.": blank -> 283,593. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346455A1 (2017-08-31): "There are at least 270,139 subscribers (slightly up from at least 267,426 yesterday) out of service in the affected area.": blank -> 267,426. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346475A1 (2017-09-01): "There are at least 238,259 subscribers (down from at least 270,139 yesterday) out of service in the affected area.": blank -> 270,139. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346477A1 (2017-09-02): "There are at least 197,142 subscribers (down from at least 238,259 yesterday) out of service in the affected area.": blank -> 238,259. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346478A1 (2017-09-03): "There are at least 164,544 subscribers (down from at least 179,981 yesterday) out of service in the affected area.": blank -> 179,981. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346482A1 (2017-09-04): "There are at least 158,086 subscribers (down from at least 164,544 yesterday) out of service in the affected area.": blank -> 164,544. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Harvey DOC-346499A1 (2017-09-05): "There are at least 153,850 subscribers (down from at least 158,086 yesterday) out of service in the affected area.": blank -> 158,086. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346759A1 (2017-09-16): "There are at least 1,308,186 (down from at least 1,691,484 yesterday) subscribers out of service in the affected areas in Florida.": blank -> 1,691,484. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346761A1 (2017-09-17): "There are at least 1,115,752 (down from at least 1,308,186 yesterday) subscribers out of service in the affected areas in Florida.": blank -> 1,308,186. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Irma DOC-346768A1 (2017-09-18): "There are at least 893,409 (down from at least 1,115,752 yesterday) subscribers out of service in the affected areas in Florida.": blank -> 1,115,752. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Ian DOC-387727A1 (2022-09-29): "This is up from 26,716 subscribers out of service yesterday.": blank -> 26,716. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Ian DOC-387791A1 (2022-09-30): "This is down from 525,966 subscribers out of service yesterday.": blank -> 525,966. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Helene DOC-406099A1 (2024-10-02): "Cable and wireline companies reported 654,220 (down from 750,761) subscribers out of service in the disaster area.": blank -> 750,761. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv previous_day_printed, Helene DOC-406144A1 (2024-10-03): "Cable and wireline companies reported 598,411 (down from 654,220) subscribers out of service in the disaster area.": blank -> 654,220. Step 17's pattern did not allow "at least", a figure without "yesterday", or "subscribers out of service yesterday".
+- context/dirs_cable_wireline.csv source column (118 rows): txt -> pdf. Every figure now comes from the module, which reads the PDFs only.
+- results.json chapter_3 > storms > Florence > cable_wireline_subs_out_at_peak (peak report 2018-09-15; cable_peak_basis "sum of printed states"): blank -> 74,622. The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13).
+- results.json chapter_3 > storms > Michael > cable_wireline_subs_out_at_peak (peak report 2018-10-11; cable_peak_basis "sum of printed states"): blank -> 264,169. The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13).
+- results.json chapter_3 > storms > Barry > cable_wireline_subs_out_at_peak (peak report 2019-07-14; cable_peak_basis "sum of printed states"): blank -> 44,249. The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13).
+- results.json chapter_3 > storms > Dorian > cable_wireline_subs_out_at_peak (peak report 2019-09-06; cable_peak_basis "sum of printed states"): blank -> 147,772. The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13).
+- results.json chapter_3 > storms > Ida > cable_wireline_subs_out_at_peak (peak report 2021-08-30; cable_peak_basis "sum of printed states"): blank -> 354,699. The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13).
+- results.json chapter_3 > storms > Nicholas > cable_wireline_subs_out_at_peak (peak report 2021-09-15, shared with Ida; cable_peak_basis "Texas only; Louisiana figure covers both storms and stays with Ida"): blank -> 12,461. The peak report prints the figure by state only; the value is now the sum of the printed state figures (Tim's decision, 2026-12-13).
+- Page, peaks table: Ida's and Nicholas's cable and wireline subscribers at peak: not printed -> Ida 354,699 (sum of state figures, marked); Nicholas 12,461 (Texas only, shared report, marked). Both peak reports print the figure by state; the v4.0.1 page said "not printed".
+- context/dirs_cable_wireline.csv previous_day_check, Harvey DOC-346478A1 (2017-09-03): printed previous day 179,981; previous report 197,142: blank -> mismatch (179,981 printed; 197,142 in the previous report). An FCC inconsistency, flagged and kept as printed; the check could not run while the previous-day figure was blank.
+- context/dirs_cable_wireline.csv previous_day_check, Helene DOC-406099A1 (2024-10-02): printed previous day 750,761; previous report 796,999: blank -> mismatch (750,761 printed; 796,999 in the previous report). An FCC inconsistency, flagged and kept as printed; the check could not run while the previous-day figure was blank.
+- results.json chapter_9 notes[3] (the page's rule-period note): FCC 26-34: FCC 26-34's changes from June 30, 2026 (Federal Register publication) -> FCC 26-34's exemption and end of the final report from June 30, 2026 (Federal Register 2026-13155; its revised reporting list is delayed indefinitely). Amendatory instruction 3 is delayed indefinitely; the note now names only what is in force.
+
+### Added
+- `data/modules/wireline_psap/`: cable and wireline subscribers out of service (241 rows; 174 of 178 reports print a figure, for the whole reporting area or by state, never by county) and the
+  status of Public Safety Answering Points, the 911 call centres (405 rows: every report, by status and state as
+  printed), read from the stored report PDFs by `code/src/25_wireline_psap.py`. New files only. Each value as printed:
+  no imputation, no total the FCC did not print; subscribers out as reported in aggregate, not attributable to any
+  provider. Checked by a second extraction coded separately (`code/src/26_wireline_psap_second.py`, a different PDF
+  library, the same spec: `docs/wireline_psap_spec.md`), compared row by row, and against every printed total and
+  previous-day figure (`code/src/27_wireline_psap_check.py`); FCC inconsistencies are logged in
+  `fcc_inconsistencies.csv`, never corrected. Datapackage resources with schemas, a codebook section for each table,
+  and a DATASHEET paragraph on what is counted, at what geography, the limits and the gaps.
+- `docs/wireline_psap_inventory.csv`: what each report prints on cable/wireline and PSAPs, in what form and at what
+  geography, with the layout notes the parser needs; since 5.0.0 also each report's as-of time and zone as printed,
+  where it prints causes (county rows or none), which states' tables have a backup-power column (first: Laura
+  2020-08-25, then Delta 2020-10-10, then every report from Ian 2022 on), the cable definition's wording (R1, R2, R3)
+  and its broadcast counts as printed (`code/src/report_layout.py`).
+- `data/modules/wireline_psap/dirs_footprint_changes.csv` (step 29): per storm, the counties added and dropped between
+  consecutive reports, with each report's date and document.
+- `data/modules/wireline_psap/eaglei_matched_to_dirs_area.csv` (step 29): EAGLE-I customers out over each report's
+  counties at its as-of time, zero-filled, with uncovered counties counted and listed.
+- `results.json` `v5_0_cable_power_lag` (step 30), Exploratory: the cable/wireline and power recovery lag, as
+  pre-registered in `docs/analysis_plan.md` (addendum of 2026-12-13, committed before it was run); shown on the Explore
+  page as small multiples, each series as a percent of its own peak. No existing key changes.
+- `results.json`: `report_shared_by_storms: true` on every figure of Nicholas, whose reports are all shared with Ida
+  (an added field), and the page marks those rows.
+- `docs/extraction_agreement.csv`: cell-level agreement between the panel and the independent re-extraction of
+  2026-11-27, before reconciliation (DATASHEET).
+- Step 28 (`code/src/28_cable_sweep.py`): every stored report PDF's cable section read again with poppler's pdftotext
+  and compared with the module; any difference stops the build.
+- The module table's `shared_report` column: in the shared Ida and Nicholas reports, the Texas figure is Nicholas's
+  and the Louisiana figure stays with Ida, by the rule the cell-site figures follow.
+- `docs/analysis_plan.md`, addendum of 2026-12-02: two analyses the module could support (wireline and cell outages
+  moving together; PSAP disruption by wind zone), proposed and not run. No finding is drawn from the module in 5.0.0.
+- `.zenodo.json` subjects: 6 Library of Congress Subject Headings, each checked on id.loc.gov
+  (`code/manifest/subjects.csv`): Hurricanes, Cell phone systems, Electric power failures, Emergency communication systems, Telecommunication systems, Emergency management. Two are new (Telecommunication systems, Emergency
+  management). The access right stays "open", and keywords stay a list of separate terms. Metadata only.
+
+### Fixed
+- Data & methods page: the external-validation link points at this version (it pointed at v3.2.0); the context-table
+  link stays at v3.2.0 and its text says why ("the version that added the context tables"). A site test now fails if
+  any repository link on the three pages targets another version, unless it is on a commented allowlist. Page only.
+- Data & methods page: the peaks table's cable and wireline column shows the sum of the printed state figures where
+  the peak report prints by state only, marked, with a note (see Corrections; it said "not printed" for Ida and
+  Nicholas in 4.0.1).
+- Finding 5's share image shows each storm's county count beside its bar, as the page does, so a high share over few
+  counties (Beryl's, over 6) is not misread. Page only.
+- `data/raw/why_citations_2026-11-28.csv` (documentation only): A41's quotation marks its omissions with " ... "
+  instead of joining two passages with a semicolon; A41, R04, R07 and R08 are trimmed to faithful excerpts of 25 words
+  or fewer (R01, R03 and R05 stay longer: no shorter excerpt supports the whole claim; reasons in the private tool that
+  writes the log); R02, R10, R11 and R13 now give their retrieval time from `code/manifest/downloads.csv`, and R07 to
+  R09 the first download's time, as every other row does.
+- The page's Dataset JSON-LD lists the subject headings as schema.org DefinedTerms (in `about` and `keywords`) and each
+  keyword as its own term. Page only.
+
+### Corrections to earlier entries
+- [4.0.1] said `docs/dirs_activations.csv` changed for three Pacific-basin events (Lane 2018, Hilary 2023, Lowell 2026).
+  All six changed: Lane, Hilary, Lowell, Mawar, Bavi and Sinlaku. Its "not 'pending manual download'" did not match the
+  earlier rows either: in 4.0.0, Lane, Hilary and Lowell read "Not in the panel: no county rows in the ten study states
+  are known (page not read; pending manual download)", and Mawar, Bavi and Sinlaku "Territories (or the Pacific),
+  outside the ten study states; planned territorial module". The [4.0.1] entry is left as tagged.
+
+### Version history (documentation only)
+- Versions archived under the concept DOI 10.5281/zenodo.24477809, with the storms in use: 2.0.0 and 2.1.0, 21
+  storms; 3.0.0 to 4.0.1 (and the superseded 3.1.0-docs), 22. The 22nd, Nate (2017), was added in 3.0.0, when its one
+  report was restored (see [3.0.0]).
+
+### CI: Windows job uses poppler
+- The Windows CI job installs poppler's pdftotext (26.09.0, pinned by SHA-256) and logs `pdftotext -v` on both
+  systems; step 21 and its reproduction test stop with "step 21 needs poppler's pdftotext; found xpdf <version>"
+  instead of writing or comparing a different `delta_zeta_pdf_check.csv`. Merged after v4.0.1; no data change.
+
+### CI: Ubuntu job runs the PDF re-read
+- The Ubuntu CI job had no `pdftotext`, so the Delta/Zeta PDF re-read was skipped there, not passed. It now installs
+  `poppler-utils` and logs `pdftotext -v`; CI sets `PDFTOTEXT_REQUIRED=1`, so the test fails rather than skips if
+  `pdftotext` is missing (a local run without one still skips, with the message), and a last step posts the test's
+  outcome per system as an annotation. Merged after v4.0.1; no data change.
+
 ## [4.0.1] - 2026-12-02
 
 Presentation only: the report page is restructured into three pages (story, explore, methods), with confidence ratings,
