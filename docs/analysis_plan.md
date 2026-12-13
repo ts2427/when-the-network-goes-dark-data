@@ -227,3 +227,84 @@ new files and change no existing value. Each reports its result whatever it is.
 - **Storms:** 2017 to 2026 in the study states, where IODA has data.
 - **Support:** a positive correlation, with its interval excluding 0.
 - **No support:** otherwise.
+
+## Addendum — proposed, not run (2026-12-02)
+
+Tim's prompt for 4.1.0, Part B5, 2026-12-02 (released as 5.0.0; Tim's decision of 2026-12-13). The release adds the cable/wireline and PSAP module
+(`data/modules/wireline_psap/`) as data only: no finding, analysis or page claim is drawn from it in 4.1.0. The two
+analyses below are proposed, not run. No number below is a result. Each runs only in a later release, after this
+addendum is committed, and reports its result whatever it is. Both are exploratory, and their results go in new files.
+
+### (g) Wireline and cell outages: do they move together?
+- **What the module allows:** cable/wireline subscribers out are printed for the whole report area in most reports,
+  and by state in some (Florence, Michael, Barry, Dorian, Zeta, Ida, Ian); never by county. So the unit is the storm's
+  report area (or the state where a report prints states), by report day, never the county.
+- **Outcome:** a report's cable/wireline subscribers out, as a share of the storm's own peak printed figure for the
+  same geography.
+- **Comparison:** the same report's cell sites out, summed from the panel's county rows over the same geography, as a
+  share of that storm's peak.
+- **Model:** within each storm, the Spearman correlation between the two daily series, then the median across storms
+  with a storm-bootstrap interval; and the lag (in report days) between the two series' peaks, by storm.
+- **Storms:** those with at least four reports that print a cable/wireline figure for a geography that does not change
+  across those reports (a change of geography, such as Irma's on 2017-09-12, ends the series).
+- **Support:** a median correlation above 0, with its interval excluding 0.
+- **No support:** otherwise. Either way, "move together" is the most it supports: no direction or cause.
+- **Limits:** "subscribers out as reported in aggregate; not attributable to any provider"; figures printed as "at
+  least" (2017) are lower bounds and are reported as such.
+
+### (h) PSAP disruption and wind exposure
+- **First:** a hand-kept table placing each PSAP the reports name in its county (5-digit FIPS), from the name as
+  printed and public sources only, with every unmatched name listed. Without it, only the state is known, and this
+  analysis does not run.
+- **Outcome:** for each storm and county, whether any PSAP there was reported down, re-routed, or operational without
+  location information in any report.
+- **Exposure:** the county's wind zone (inside the 34-, 50- and 64-knot radii), as the panel already defines it.
+- **Model:** the share of storm-counties with a disrupted PSAP by wind zone, with storm-bootstrap intervals; no
+  regression.
+- **Support:** a share that rises from outside 34 knots to inside 64 knots, with the 64-knot and outside-34-knot
+  intervals not overlapping.
+- **No support:** otherwise.
+- **Limits:** PSAP status comes from 911 service providers' filings, coordination with state 911 administrators and
+  direct contact with PSAPs, as each report says. A PSAP that was never reported is not "unaffected". The reports list
+  PSAPs by name in most storms but print only counts in some, so storm-counties are counted only where names are
+  printed.
+
+## Addendum — pre-registered before any result is computed (2026-12-13)
+
+Tim's finishing prompt for the 5.0.0 release (Step 3.4), 2026-12-13. Written and committed on its own before the
+analysis below is run; its results go in a new `results.json` namespace, `v5_0_cable_power_lag`, and no existing key
+changes. Every result is labelled **Exploratory**. It reports its result whatever it is.
+
+### (i) Cable/wireline and power recovery: the lag (run in 5.0.0)
+- **Series.** For each storm with an EAGLE-I release (2017 to 2025), each geography for which the module table
+  (`data/modules/wireline_psap/cable_wireline.csv`) prints a cable/wireline figure: the whole reporting area ("disaster
+  area") or one state. One series per storm and geography, in report order, using only the reports that print a figure
+  for that geography. Figures printed for different geographies are never added together. In a report shared by two
+  storms a figure belongs to the storm it is attributed to in the module table (Texas to Nicholas, Louisiana to Ida).
+- **Splicing.** A series never splices across the cable wording regimes (R1, R2, R3; `docs/wireline_psap_inventory.csv`,
+  `cable_wording`): where the regime changes within a storm and geography, each regime's reports form their own series.
+- **Power series.** For the same reports: EAGLE-I customers out at each report's as-of time, zero-filled (step 6's
+  match), summed over that report's counties for the same geography (all its counties for "disaster area", that
+  state's counties for a state); the counties of the storm's key only. Counties with no EAGLE-I coverage are left out
+  and counted.
+- **Peak.** The maximum value over the series' reports (ties: the earliest).
+- **t50 / t90.** The first report after the peak at or below 50% / 10% of the peak; its time is its as-of time, in days
+  since the peak report's as-of time.
+- **Lag.** t50 for cable/wireline minus t50 for power, in days (positive: cable/wireline later).
+- **Censoring.** A series that has not reached the threshold by its last report (DIRS deactivation, or the last report
+  printing a figure for that geography) is censored at that report; a lag with a censored side is reported as censored,
+  with its bound, and is not a number in any summary.
+- **Eligible series.** At least 3 reports, and the peak is not the series' last report.
+- **Sensitivity.** A fixed-footprint power series: only the counties present in every report of the series.
+- **Summary.** Per series: both peaks, t50 and t90 for each, the lag, censoring. Across series: the number of series,
+  the number with an uncensored lag, and the median of the uncensored lags (with its minimum and maximum). No
+  interval, no test, no comparison between periods.
+- **Never.** No percent out for cable/wireline: the reports print no denominator. No county-level figure. No claim of
+  direction or cause: "comes back later/earlier than", never "because of".
+
+### (j) Proposed, not run
+- **Cable/wireline and transport-caused cell outages.** For the reports that print both, a cable/wireline series against
+  the same report's cell sites out due to transport (summed over the same geography), each as a share of its own peak;
+  Spearman correlation within storm, median across storms. Proposed, not run.
+- **The 34–64 kt middle wind band for Finding 2.** The panel's wind zones split into outside 34 kt, 34–64 kt and inside
+  64 kt, and Finding 2's peak share of sites out shown for the middle band beside the two others. Proposed, not run.
