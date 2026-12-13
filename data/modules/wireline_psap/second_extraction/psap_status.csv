@@ -1,0 +1,404 @@
+doc_id,storm,report_date,geography,status,psaps,count_basis,psaps_named
+DOC-346368A1,Harvey,2017-08-26,TX,down,1,named,"Portland Police Department, TX"
+DOC-346368A1,Harvey,2017-08-26,TX,operational without location,1,named,"Calhoun County Sheriff, TX"
+DOC-346369A1,Harvey,2017-08-27,LA,rerouted with location,1,named,"Cameron Parish SO, LA"
+DOC-346369A1,Harvey,2017-08-27,TX,down,1,named,"Portland Police Department, TX"
+DOC-346369A1,Harvey,2017-08-27,TX,operational without location,1,named,"Calhoun County Sheriff, TX"
+DOC-346369A1,Harvey,2017-08-27,TX,rerouted with location,5,named,"Aransas Pass PD, TX; Richmond PD, TX; Robstown PD, TX; Victoria PD, TX; Wilson County SO, TX"
+DOC-346369A1,Harvey,2017-08-27,TX,rerouted without location,9,named,"Aransas County SO, TX; Bee PD, TX; Beeville PD, TX; Kingsville PD, TX; Kleberg County SO, TX; Mathis PD, TX; Port Aransas PD, TX; Refugio County SO, TX; Ingleside PD, TX"
+DOC-346381A1,Harvey,2017-08-28,TX,down,1,named,"Calhoun County Sheriff, TX"
+DOC-346381A1,Harvey,2017-08-28,TX,rerouted with location,4,named,"Aransas Pass PD, TX; Gonzales County SO, TX; Port Lavaca, TX; Wilson County SO, TX"
+DOC-346381A1,Harvey,2017-08-28,TX,rerouted without location,11,named,"Aransas County SO, TX; Bee PD, TX; Beeville PD, TX; Harris County Neutral SO, TX; Jackson County SO, TX; Kemah PD, TX; Kingsville PD, TX; Kleberg County SO, TX; Mathis PD, TX; Port Aransas PD, TX; Robstown PD, TX"
+DOC-346419A1,Harvey,2017-08-29,LA,rerouted with location,1,named,"Cameron Parish SO, LA"
+DOC-346419A1,Harvey,2017-08-29,TX,rerouted with location,9,named,"Aransas Pass PD, TX; Bay City PD, TX; Calhoun County Sheriff, TX; Cameron PD, TX; Houston EC Training, TX; Lee County SO, TX; Matagorda County SO, TX; Port Lavaca PD, TX; West Columbia PD, TX"
+DOC-346419A1,Harvey,2017-08-29,TX,rerouted without location,5,named,"Aransas County SO, TX; Harris County Neutral SO, TX; Port Aransas PD, TX; Refugio County SO, TX; Vidor PD, TX"
+DOC-346419A1,Harvey,2017-08-29,disaster area,down,0,none statement,
+DOC-346445A1,Harvey,2017-08-30,LA,rerouted with location,1,named,"Cameron Parish SO, LA"
+DOC-346445A1,Harvey,2017-08-30,TX,rerouted with location,6,named,"Calhoun County Sheriff, TX; Chambers County SO, TX; Harris County Neutral SO, TX; Houston EC Training, TX; Port Lavaca PD, TX; West Columbia PD, TX"
+DOC-346445A1,Harvey,2017-08-30,TX,rerouted without location,4,named,"Aransas County SO, TX; Port Aransas PD, TX; Refugio County SO, TX; Vidor PD, TX"
+DOC-346445A1,Harvey,2017-08-30,disaster area,down,0,none statement,
+DOC-346455A1,Harvey,2017-08-31,TX,rerouted with location,3,named,"Harris County Neutral SO, TX; Houston EC Training, TX; West Columbia PD, TX"
+DOC-346455A1,Harvey,2017-08-31,TX,rerouted without location,4,named,"Aransas County SO, TX; Port Aransas PD, TX; Refugio County SO, TX; Vidor PD, TX"
+DOC-346455A1,Harvey,2017-08-31,disaster area,down,0,none statement,
+DOC-346475A1,Harvey,2017-09-01,TX,rerouted with location,4,named,"Harris County Neutral SO, TX; Houston EC Training, TX; Port Aransas PD, TX; West Columbia PD, TX"
+DOC-346475A1,Harvey,2017-09-01,TX,rerouted without location,3,named,"Aransas County SO, TX; Refugio County SO, TX; Vidor PD, TX"
+DOC-346475A1,Harvey,2017-09-01,disaster area,down,0,none statement,
+DOC-346477A1,Harvey,2017-09-02,TX,rerouted with location,4,named,"Harris County Neutral SO, TX; Houston EC Training, TX; Port Aransas PD, TX; West Columbia PD, TX"
+DOC-346477A1,Harvey,2017-09-02,TX,rerouted without location,2,named,"Refugio County SO, TX; Vidor PD, TX"
+DOC-346477A1,Harvey,2017-09-02,disaster area,down,0,none statement,
+DOC-346478A1,Harvey,2017-09-03,TX,rerouted with location,4,named,"Harris County Neutral SO, TX; Houston EC Training, TX; Port Aransas PD, TX; West Columbia PD, TX"
+DOC-346478A1,Harvey,2017-09-03,TX,rerouted without location,2,named,"Refugio County SO, TX; Vidor PD, TX"
+DOC-346478A1,Harvey,2017-09-03,disaster area,down,0,none statement,
+DOC-346482A1,Harvey,2017-09-04,TX,rerouted with location,4,named,"Harris County Neutral SO, TX; Houston EC Training, TX; Port Aransas PD, TX; West Columbia PD, TX"
+DOC-346482A1,Harvey,2017-09-04,TX,rerouted without location,1,named,"Refugio County SO, TX"
+DOC-346482A1,Harvey,2017-09-04,disaster area,down,0,none statement,
+DOC-346499A1,Harvey,2017-09-05,TX,rerouted with location,4,named,"Harris County Neutral SO, TX; Houston EC Training, TX; Port Aransas PD, TX; West Columbia PD, TX"
+DOC-346499A1,Harvey,2017-09-05,TX,rerouted without location,1,named,"Refugio County SO, TX"
+DOC-346499A1,Harvey,2017-09-05,disaster area,down,0,none statement,
+DOC-346607A1,Irma,2017-09-07,PR,operational without location,2,printed,"Centro de Guaynabo, PR; Centro de Hato Rey, PR"
+DOC-346607A1,Irma,2017-09-07,VI,operational without location or number,2,printed,
+DOC-346626A1,Irma,2017-09-08,PR,operational without location,2,printed,"Centro de Guaynabo, PR; Centro de Hato Rey, PR"
+DOC-346626A1,Irma,2017-09-08,VI,operational without location or number,2,printed,
+DOC-346632A1,Irma,2017-09-09,VI,operational without location or number,2,printed,
+DOC-346634A1,Irma,2017-09-10,VI,operational without location or number,2,printed,
+DOC-346655A1,Irma,2017-09-11,FL,down,14,printed,Big Cypress Indian Reservation; Collier County EOC; Ft. Myers Police Department; Glades County Sheriff; Glades County Sheriff Back Up; Hardee County Back Up; Hendry County Sheriff; Highlands County Sheriff; Lee County Emergency Dispatch Center EOC; Naples PD; Okeechobee County Sheriff’s Department; Homestead Air Force; Marathon SO; Ocean Reef
+DOC-346655A1,Irma,2017-09-11,FL,operational without location,2,printed,Hardee County Sheriff; Lee County Sheriff
+DOC-346655A1,Irma,2017-09-11,FL,rerouted with location,7,printed,Atlantic Beach PD; Belle Glade PD; Indian River SO; Manalapan PD; Miami Beach PD; Neptune Beach PD; St. Augustine PD
+DOC-346655A1,Irma,2017-09-11,FL,rerouted without location,4,printed,Clewiston Police Department; Desoto County Sheriff; Lee County Backup; Sanibel Police Department
+DOC-346655A1,Irma,2017-09-11,VI,operational without location or number,2,printed,
+DOC-346690A1,Irma,2017-09-12,FL,down,3,printed,Homestead Air Force; Marathon County SO; Ocean Reef
+DOC-346690A1,Irma,2017-09-12,FL,operational without location,9,printed,Cape Coral PD; Collier County EOC; Ft. Myers Police Department; Hardee County Back Up; Hardee County Sheriff; Highlands County Sheriff; Lee County Emergency Dispatch Center EOC; Lee County Sheriff; Okeechobee County Sheriff’s Department
+DOC-346690A1,Irma,2017-09-12,FL,rerouted with location,9,printed,Atlantic Beach PD; Belle Glade PD; Broward County South Region; Indian River SO; Manalapan PD; Miami Beach PD; Neptune Beach PD; Sanibel Police Department; St. Augustine PD
+DOC-346690A1,Irma,2017-09-12,FL,rerouted without location,8,printed,Big Cypress Indian Reservation; Clewiston Police Department; Desoto County Sheriff; Glades County Sheriff; Glades County Sheriff Back Up; Hendry County Sheriff; Lee County Backup; Naples PD
+DOC-346710A1,Irma,2017-09-13,FL,down,4,printed,"Homestead Air Force, FL; Indian River EOC, FL; Marathon County SO, FL; Ocean Reef, FL"
+DOC-346710A1,Irma,2017-09-13,FL,operational without location,9,printed,"Cape Coral PD, FL; Collier County EOC, FL; Ft. Myers Police Department, FL; Hardee County Back Up, FL; Hardee County Sheriff, FL; Highlands County Sheriff, FL; Lee County Emergency Dispatch Center EOC, FL; Lee County Sheriff, FL; Okeechobee County Sheriff’s Department, FL"
+DOC-346710A1,Irma,2017-09-13,FL,rerouted with location,7,named,"Atlantic Beach PD, FL; Belle Glade PD, FL; Broward, FL; Florida Atlantic University, FL; Miami Beach PD, FL; Sanibel Police Department, FL; St. Augustine PD, FL"
+DOC-346710A1,Irma,2017-09-13,FL,rerouted without location,9,named,"Big Cypress Indian Reservation, FL; Clewiston Police Department, FL; Desoto County Sheriff, FL; Dixie County SO, FL; Glades County Sheriff, FL; Glades County Sheriff Back Up, FL; Hendry County Sheriff, FL; Lee County Backup, FL; Naples PD, FL"
+DOC-346710A1,Irma,2017-09-13,GA,rerouted with location,1,named,"Lamar County SO, GA"
+DOC-346710A1,Irma,2017-09-13,GA,rerouted without location,4,named,"Dawson County SO, GA; Jefferson County SO, GA; Monroe County SO, GA; Putnam County SO, GA"
+DOC-346732A1,Irma,2017-09-14,FL,operational without location,14,printed,"Big Cypress Indian Reservation, FL; Cape Coral PD, FL; Collier County EOC, FL; Desoto County Sheriff, FL; Ft. Myers Police Department, FL; Glades County Sheriff, FL; Hardee County Back Up, FL; Hardee County Sheriff, FL; Hendry County Sheriff, FL; Highlands County Sheriff, FL; Lee County Emergency Dispatch Center EOC, FL; Lee County Sheriff, FL; Naples PD, FL; Okeechobee County Sheriff’s Department, FL"
+DOC-346732A1,Irma,2017-09-14,FL,rerouted with location,4,printed,"Broward County, FL; Florida Atlantic University, FL; Marathon SO, FL; Sanibel Police Department, FL"
+DOC-346732A1,Irma,2017-09-14,FL,rerouted without location,3,named,"Clewiston Police Department, FL; Glades County Sheriff Back Up, FL; Lee County Backup, FL"
+DOC-346732A1,Irma,2017-09-14,GA,rerouted without location,1,named,"Monroe County SO, GA"
+DOC-346732A1,Irma,2017-09-14,disaster area,down,0,none statement,
+DOC-346754A1,Irma,2017-09-15,FL,down,0,none statement,
+DOC-346754A1,Irma,2017-09-15,FL,operational without location,0,none statement,
+DOC-346754A1,Irma,2017-09-15,FL,rerouted with location,6,printed,"Broward County, FL; Florida Atlantic University, FL; Glades County Sheriff Back Up, FL; Lee County Backup, FL; Marathon SO, FL; Sanibel Police Department, FL"
+DOC-346754A1,Irma,2017-09-15,FL,rerouted without location,0,none statement,
+DOC-346759A1,Irma,2017-09-16,FL,down,0,none statement,
+DOC-346759A1,Irma,2017-09-16,FL,operational without location,0,none statement,
+DOC-346759A1,Irma,2017-09-16,FL,rerouted with location,4,printed,"Broward County, FL; Florida Atlantic University, FL; Marathon SO, FL; Sanibel Police Department, FL"
+DOC-346759A1,Irma,2017-09-16,FL,rerouted without location,0,none statement,
+DOC-346761A1,Irma,2017-09-17,FL,down,0,none statement,
+DOC-346761A1,Irma,2017-09-17,FL,operational without location,0,none statement,
+DOC-346761A1,Irma,2017-09-17,FL,rerouted with location,4,printed,"Broward County, FL; Florida Atlantic University, FL; Marathon SO, FL; Sanibel Police Department, FL"
+DOC-346761A1,Irma,2017-09-17,FL,rerouted without location,0,none statement,
+DOC-346768A1,Irma,2017-09-18,FL,down,0,none statement,
+DOC-346768A1,Irma,2017-09-18,FL,operational without location,0,none statement,
+DOC-346768A1,Irma,2017-09-18,FL,rerouted with location,4,printed,"Broward County, FL; Florida Atlantic University, FL; Marathon SO, FL; Sanibel Police Department, FL"
+DOC-346768A1,Irma,2017-09-18,FL,rerouted without location,0,none statement,
+DOC-347137A1,Nate,2017-10-09,disaster area,affected (any),0,none statement,
+DOC-354079A1,Florence,2018-09-14,disaster area,affected (any),0,none statement,
+DOC-354105A1,Florence,2018-09-15,NC,rerouted with location,3,printed,Beaufort County Communication Center; Pamlico County Communications; Lumberton Communications
+DOC-354105A1,Florence,2018-09-15,NC,rerouted without location,3,printed,Washington Police Communications; Greene County Sheriff Communications; Brunswick County PSAP
+DOC-354106A1,Florence,2018-09-16,NC,rerouted with location,2,printed,Onslow County Communications; Pamlico County Communications
+DOC-354120A1,Florence,2018-09-17,NC,rerouted with location,2,printed,Columbus County Central Communications; Pamlico County Communications
+DOC-354120A1,Florence,2018-09-17,NC,rerouted without location,1,named,Washington Police Communications
+DOC-354165A1,Florence,2018-09-18,NC,rerouted without location,2,named,Columbus County Central Communications; Washington Police Communications
+DOC-354165A1,Florence,2018-09-18,SC,rerouted with location,1,named,Dillon County
+DOC-354186A1,Florence,2018-09-19,NC,rerouted without location,2,named,Columbus County Central Communications; Washington Police Communications
+DOC-354186A1,Florence,2018-09-19,SC,rerouted with location,1,named,Dillon County
+DOC-354198A1,Florence,2018-09-20,NC,rerouted without location,2,named,Columbus County Central Communications; Washington Police Communications
+DOC-354216A1,Florence,2018-09-21,NC,affected (any),0,none statement,
+DOC-354219A1,Florence,2018-09-22,NC,affected (any),0,none statement,
+DOC-354220A1,Florence,2018-09-23,NC,affected (any),0,none statement,
+DOC-354232A1,Florence,2018-09-24,NC,affected (any),0,none statement,
+DOC-354510A1,Michael,2018-10-11,FL,down,1,printed,"Jackson County Sheriffs Department in Marianna, FL"
+DOC-354510A1,Michael,2018-10-11,FL,rerouted with location,6,named,Lynn Haven PSAP FL; Panama City PD FL; Springfield PD FL; Panama City Beach PD FL; Tyndall Airforce FD FL; Tyndall Airforce Law FL
+DOC-354510A1,Michael,2018-10-11,FL,rerouted without location,2,named,Gadsden County SO FL; Walton County Emergency Operations Center FL
+DOC-354510A1,Michael,2018-10-11,GA,rerouted with location,3,named,Cook County SO GA; Kennesaw PD GA; Lee County SO GA
+DOC-354510A1,Michael,2018-10-11,GA,rerouted without location,4,named,Calhoun County SO GA; Colquitt County SO GA; Irwin County SO GA; Mitchell County SO GA
+DOC-354529A1,Michael,2018-10-12,FL,rerouted with location,6,named,Lynn Haven; Panama City Beach PD; Panama City PD FL; Springfield PD; Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354529A1,Michael,2018-10-12,FL,rerouted without location,2,named,Gadsden County SO; Jackson County SO
+DOC-354529A1,Michael,2018-10-12,GA,rerouted with location,2,named,Berrien County SO; Bulloch County
+DOC-354529A1,Michael,2018-10-12,GA,rerouted without location,5,named,Calhoun County SO; Colquitt County SO; Decatur-Grady County SO; Lee County SO; Seminole County SO
+DOC-354529A1,Michael,2018-10-12,disaster area,down,0,none statement,
+DOC-354533A1,Michael,2018-10-13,FL,rerouted with location,6,named,Lynn Haven; Panama City Beach PD; Panama City PD; Springfield PD; Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354533A1,Michael,2018-10-13,FL,rerouted without location,2,named,Gadsden County SO; Jackson County SO
+DOC-354533A1,Michael,2018-10-13,GA,rerouted with location,2,named,Seminole County SO; Southwest Regional E911 Center
+DOC-354533A1,Michael,2018-10-13,GA,rerouted without location,2,named,Calhoun County SO; Lee County SO
+DOC-354533A1,Michael,2018-10-13,disaster area,down,0,none statement,
+DOC-354534A1,Michael,2018-10-14,FL,rerouted with location,6,printed,Lynn Haven; Panama City Beach PD; Panama City PD; Springfield PD; Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354534A1,Michael,2018-10-14,FL,rerouted without location,1,named,Gadsden County SO
+DOC-354534A1,Michael,2018-10-14,GA,rerouted without location,2,named,Calhoun County SO; Lee County SO
+DOC-354534A1,Michael,2018-10-14,disaster area,down,0,none statement,
+DOC-354544A1,Michael,2018-10-15,FL,rerouted with location,6,printed,Lynn Haven; Panama City Beach PD; Panama City PD; Springfield PD; Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354544A1,Michael,2018-10-15,FL,rerouted without location,1,printed,Gadsden County SO
+DOC-354544A1,Michael,2018-10-15,disaster area,down,0,none statement,
+DOC-354587A1,Michael,2018-10-16,FL,rerouted with location,3,printed,Panama City PD; Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354587A1,Michael,2018-10-16,FL,rerouted without location,1,printed,Gadsden County SO
+DOC-354587A1,Michael,2018-10-16,disaster area,down,0,none statement,
+DOC-354617A1,Michael,2018-10-17,FL,rerouted with location,3,printed,Panama City PD; Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354617A1,Michael,2018-10-17,disaster area,down,0,none statement,
+DOC-354644A1,Michael,2018-10-18,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354644A1,Michael,2018-10-18,disaster area,down,0,none statement,
+DOC-354663A1,Michael,2018-10-19,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354663A1,Michael,2018-10-19,disaster area,down,0,none statement,
+DOC-354667A1,Michael,2018-10-20,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354667A1,Michael,2018-10-20,disaster area,down,0,none statement,
+DOC-354668A1,Michael,2018-10-21,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354668A1,Michael,2018-10-21,disaster area,down,0,none statement,
+DOC-354677A1,Michael,2018-10-22,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354677A1,Michael,2018-10-22,disaster area,down,0,none statement,
+DOC-354719A1,Michael,2018-10-23,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354719A1,Michael,2018-10-23,disaster area,down,0,none statement,
+DOC-354749A1,Michael,2018-10-24,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354749A1,Michael,2018-10-24,disaster area,down,0,none statement,
+DOC-354788A1,Michael,2018-10-25,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354788A1,Michael,2018-10-25,disaster area,down,0,none statement,
+DOC-354814A1,Michael,2018-10-26,FL,rerouted with location,2,printed,Tyndall Airforce FD; Tyndall Airforce Law
+DOC-354814A1,Michael,2018-10-26,disaster area,down,0,none statement,
+DOC-358472A1,Barry,2019-07-14,disaster area,down,0,none statement,
+DOC-358472A1,Barry,2019-07-14,disaster area,rerouted (any),0,none statement,
+DOC-358495A1,Barry,2019-07-15,disaster area,down,0,none statement,
+DOC-358495A1,Barry,2019-07-15,disaster area,rerouted (any),0,none statement,
+DOC-359432A1,Dorian,2019-09-03,disaster area,down,0,none statement,
+DOC-359432A1,Dorian,2019-09-03,disaster area,rerouted without location,1,named,The Atlantic Beach Police Department
+DOC-359471A1,Dorian,2019-09-04,disaster area,down,0,none statement,
+DOC-359471A1,Dorian,2019-09-04,disaster area,rerouted with location,2,printed,Atlantic Beach Police Department; Neptune Beach Police Department
+DOC-359498A1,Dorian,2019-09-05,disaster area,down,0,none statement,
+DOC-359498A1,Dorian,2019-09-05,disaster area,rerouted with location,1,printed,Atlantic Beach Police Department
+DOC-359533A1,Dorian,2019-09-06,SC,down,1,printed,Dorchester Dispatch Center
+DOC-359539A1,Dorian,2019-09-07,disaster area,affected (any),0,none statement,
+DOC-366394A1,Laura,2020-08-25,disaster area,affected (any),0,none statement,
+DOC-366433A1,Laura,2020-08-26,LA,"rerouted, location not stated",1,named,Cameron Parish Sheriff’s Office
+DOC-366480A1,Laura,2020-08-27,LA,"rerouted, location not stated",2,named,Cameron Parish Sheriff’s Office; Jefferson Davis Parish Sheriff’s Office
+DOC-366480A1,Laura,2020-08-27,TX,"rerouted, location not stated",1,named,Pinehurst Police Department
+DOC-366519A1,Laura,2020-08-28,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366519A1,Laura,2020-08-28,LA,rerouted without location,3,named,Beauregard Parish E911 CTR; Bienville Parish; Rapides Parish E911
+DOC-366519A1,Laura,2020-08-28,TX,"rerouted, location not stated",1,named,Orange Police Department
+DOC-366524A1,Laura,2020-08-29,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366524A1,Laura,2020-08-29,LA,rerouted without location,3,named,Beauregard Parish E911 CTR; Rapides Parish E911; Winn Parish Sheriff’s Office
+DOC-366524A1,Laura,2020-08-29,TX,rerouted without location,1,named,Vidor Police Department
+DOC-366526A1,Laura,2020-08-30,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366526A1,Laura,2020-08-30,LA,rerouted without location,2,named,Allen Parish Communications; Rapides Parish E911
+DOC-366526A1,Laura,2020-08-30,TX,rerouted with location,1,named,Port Arthur Police Department
+DOC-366550A1,Laura,2020-08-31,LA,rerouted without location,1,named,Rapides Parish E911
+DOC-366550A1,Laura,2020-08-31,TX,affected (any),0,none statement,
+DOC-366601A1,Laura,2020-09-01,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366601A1,Laura,2020-09-01,TX,affected (any),0,none statement,
+DOC-366633A1,Laura,2020-09-02,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366633A1,Laura,2020-09-02,TX,affected (any),0,none statement,
+DOC-366670A1,Laura,2020-09-03,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366670A1,Laura,2020-09-03,TX,affected (any),0,none statement,
+DOC-366712A1,Laura,2020-09-04,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366717A1,Laura,2020-09-05,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366718A1,Laura,2020-09-06,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366724A1,Laura,2020-09-07,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366749A1,Laura,2020-09-08,LA,rerouted with location,1,named,Cameron Parish Sheriff’s Office
+DOC-366908A1,Sally,2020-09-15,disaster area,affected (any),0,none statement,
+DOC-366946A1,Sally,2020-09-16,disaster area,affected (any),0,none statement,
+DOC-366977A1,Sally,2020-09-17,FL,rerouted with location,1,named,South Walton Fire Department
+DOC-367015A1,Sally,2020-09-18,FL,rerouted with location,1,named,South Walton Fire Department
+DOC-367020A1,Sally,2020-09-19,FL,rerouted with location,1,named,South Walton Fire Department
+DOC-367021A1,Sally,2020-09-20,FL,rerouted with location,1,named,South Walton Fire Department
+DOC-367032A1,Sally,2020-09-21,FL,rerouted with location,1,named,South Walton Fire Department
+DOC-367454A1,Delta,2020-10-10,LA,rerouted with location,2,named,Baker Police Department; St Martin Parish Sheriff Office
+DOC-367454A1,Delta,2020-10-10,LA,rerouted without location,1,named,Calcasieu Parish Emergency Operation Center
+DOC-367456A1,Delta,2020-10-11,LA,operational without location,1,named,East Baton Rouge EMS
+DOC-367456A1,Delta,2020-10-11,LA,rerouted with location,1,named,Baker Police Department
+DOC-367465A1,Delta,2020-10-12,disaster area,affected (any),0,none statement,
+DOC-367488A1,Delta,2020-10-13,disaster area,affected (any),0,none statement,
+DOC-367541A1,Delta,2020-10-14,disaster area,affected (any),0,none statement,
+DOC-367859A1,Zeta,2020-10-29,disaster area,affected (any),0,none statement,
+DOC-367882A1,Zeta,2020-10-30,GA,rerouted without location,1,named,Fannin County PSAP
+DOC-367882A1,Zeta,2020-10-30,MS,rerouted with location,1,named,Pass Christian Police Department
+DOC-367895A1,Zeta,2020-10-31,disaster area,affected (any),0,none statement,
+DOC-367896A1,Zeta,2020-11-01,disaster area,affected (any),0,none statement,
+DOC-375318A1,Ida,2021-08-30,AL,affected (any),0,none statement,
+DOC-375318A1,Ida,2021-08-30,LA,operational without location,3,named,Livingston Parish 911; St. Mary Parish; Vermilion Parish 911
+DOC-375318A1,Ida,2021-08-30,LA,rerouted with location,2,named,Orleans Parish; St. John Parish Sheriff’s Office
+DOC-375318A1,Ida,2021-08-30,LA,rerouted without location,3,named,St. Bernard Parish Fire; St. Bernard Parish Sheriff’s Office; Terrebonne Parish
+DOC-375318A1,Ida,2021-08-30,MS,affected (any),0,none statement,
+DOC-375367A1,Ida,2021-08-31,AL,affected (any),0,none statement,
+DOC-375367A1,Ida,2021-08-31,LA,down,3,named,Naval Air Station Joint Reserve Base New Orleans; Tangipahoa Parish Comm; West Baton Rouge Parish Sheriff’s Office
+DOC-375367A1,Ida,2021-08-31,LA,rerouted with location,1,named,St. John Parish Sheriff’s Office
+DOC-375367A1,Ida,2021-08-31,LA,rerouted without location,5,named,St. Mary’s Parish; St. Bernard’s Fire; St. Bernard’s Sheriff’s Office; St. Charles County LA; Terrebonne Parish Comm
+DOC-375367A1,Ida,2021-08-31,MS,affected (any),0,none statement,
+DOC-375403A1,Ida,2021-09-01,AL,affected (any),0,none statement,
+DOC-375403A1,Ida,2021-09-01,LA,down,1,named,Assumption Parish 911 LA
+DOC-375403A1,Ida,2021-09-01,LA,operational without location,1,named,Terrebonne Parish Comm
+DOC-375403A1,Ida,2021-09-01,LA,rerouted with location,1,named,St. Johns Parish Sheriff’s Office
+DOC-375403A1,Ida,2021-09-01,LA,rerouted without location,1,named,St. Mary’s Parish
+DOC-375403A1,Ida,2021-09-01,MS,affected (any),0,none statement,
+DOC-375442A1,Ida,2021-09-02,AL,affected (any),0,none statement,
+DOC-375442A1,Ida,2021-09-02,LA,rerouted with location,1,named,St. Johns Parish Sheriff’s Office
+DOC-375442A1,Ida,2021-09-02,LA,rerouted without location,3,named,Assumption Parish 911 LA; St. Charles Parish; St. Mary’s Parish
+DOC-375442A1,Ida,2021-09-02,MS,affected (any),0,none statement,
+DOC-375487A1,Ida,2021-09-03,AL,affected (any),0,none statement,
+DOC-375487A1,Ida,2021-09-03,LA,rerouted with location,1,named,St. Johns Parish Sheriff’s Office
+DOC-375487A1,Ida,2021-09-03,LA,rerouted without location,1,named,Terrebonne Parish
+DOC-375487A1,Ida,2021-09-03,MS,affected (any),0,none statement,
+DOC-375489A1,Ida,2021-09-04,LA,affected (any),0,none statement,
+DOC-375490A1,Ida,2021-09-05,LA,affected (any),0,none statement,
+DOC-375504A1,Ida,2021-09-06,LA,affected (any),0,none statement,
+DOC-375534A1,Ida,2021-09-07,LA,affected (any),0,none statement,
+DOC-375568A1,Ida,2021-09-08,LA,affected (any),0,none statement,
+DOC-375605A1,Ida,2021-09-09,LA,affected (any),0,none statement,
+DOC-375667A1,Ida,2021-09-10,LA,affected (any),0,none statement,
+DOC-375678A1,Ida,2021-09-11,LA,affected (any),0,none statement,
+DOC-375679A1,Ida,2021-09-12,LA,affected (any),0,none statement,
+DOC-375697A1,Ida,2021-09-13,LA,affected (any),0,none statement,
+DOC-375741A1,Ida,2021-09-14,LA,affected (any),0,none statement,
+DOC-375778A1,Ida,2021-09-15,LA,affected (any),0,none statement,
+DOC-375778A1,Ida,2021-09-15,TX,affected (any),0,none statement,
+DOC-375808A1,Ida,2021-09-16,LA,affected (any),0,none statement,
+DOC-375808A1,Ida,2021-09-16,TX,rerouted with location,1,named,Clute PD
+DOC-375845A1,Ida,2021-09-17,LA,affected (any),0,none statement,
+DOC-375855A1,Ida,2021-09-18,LA,affected (any),0,none statement,
+DOC-375856A1,Ida,2021-09-19,LA,affected (any),0,none statement,
+DOC-375878A1,Ida,2021-09-20,LA,affected (any),0,none statement,
+DOC-387679A1,Ian,2022-09-28,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-387727A1,Ian,2022-09-29,FL,rerouted with location,4,named,Glades County Emergency Management; Hendry County Sheriff’s Department; Highlands County Sheriff’s Department; Sanibel Police Department Headquarters
+DOC-387791A1,Ian,2022-09-30,FL,rerouted with location,2,named,Highlands County Sheriff’s Department; Sanibel Police Department Headquarters
+DOC-387791A1,Ian,2022-09-30,FL,rerouted without location,1,named,Desoto County Sheriffs Department
+DOC-387810A1,Ian,2022-10-01,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-387810A1,Ian,2022-10-01,FL,rerouted without location,3,named,Desoto County Sheriff’s Department; Highlands County Sheriff’s Department; Hardee County Sheriff’s Department
+DOC-387810A1,Ian,2022-10-01,GA,affected (any),0,none statement,
+DOC-387810A1,Ian,2022-10-01,SC,affected (any),0,none statement,
+DOC-387813A1,Ian,2022-10-02,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-387813A1,Ian,2022-10-02,FL,rerouted without location,2,named,Hardee County Sheriff’s Department; Highlands County Sheriff’s Department
+DOC-387813A1,Ian,2022-10-02,SC,affected (any),0,none statement,
+DOC-387842A1,Ian,2022-10-03,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-387891A1,Ian,2022-10-04,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-387932A1,Ian,2022-10-05,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-387977A1,Ian,2022-10-06,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-388021A1,Ian,2022-10-07,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-388037A1,Ian,2022-10-08,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-388038A1,Ian,2022-10-09,FL,rerouted with location,1,named,Sanibel Police Department Headquarters
+DOC-388051A1,Ian,2022-10-10,FL,affected (any),0,none statement,
+DOC-389077A1,Nicole,2022-11-10,FL,affected (any),0,none statement,
+DOC-389105A1,Nicole,2022-11-11,FL,affected (any),0,none statement,
+DOC-396514A1,Idalia,2023-08-30,FL,rerouted with location,1,named,Gilchrist County Sheriff’s Office
+DOC-396514A1,Idalia,2023-08-30,FL,rerouted without location,1,named,Dixie County PSAP
+DOC-396566A1,Idalia,2023-08-31,FL,operational without location,1,named,Columbia County PSAP
+DOC-396566A1,Idalia,2023-08-31,FL,rerouted without location,3,named,Dixie County PSAP; Gilchrist County Sheriff’s Office; Jefferson County Sheriff’s Office
+DOC-396566A1,Idalia,2023-08-31,SC,affected (any),0,none statement,
+DOC-396609A1,Idalia,2023-09-01,FL,affected (any),0,none statement,
+DOC-396613A1,Idalia,2023-09-02,FL,affected (any),0,none statement,
+DOC-396617A1,Idalia,2023-09-03,FL,affected (any),0,none statement,
+DOC-396621A1,Idalia,2023-09-04,FL,affected (any),0,none statement,
+DOC-403805A1,Beryl,2024-07-09,TX,rerouted without location,2,named,Bay City Police Department; Matagorda County Sheriff’s Office
+DOC-403846A1,Beryl,2024-07-10,TX,down,1,named,Humble Police Department
+DOC-403846A1,Beryl,2024-07-10,TX,rerouted with location,9,named,Bay City Police Department; Matagorda County Sheriff’s Office; West Columbia Police Department; Dickinson Police Department; Galveston County Sheriff’s Office; Galveston Police Department; La Marque Police Department; Santa Fe Police Department; Texas City Police Department
+DOC-403893A1,Beryl,2024-07-11,TX,down,1,named,Humble Police Department
+DOC-403893A1,Beryl,2024-07-11,TX,rerouted with location,8,named,Bay City Police Department; Matagorda County Sheriff’s Office; Dickinson Police Department; Galveston County Sheriff’s Office; Galveston Police Department; La Marque Police Department; Santa Fe Police Department; Texas City Police Department
+DOC-403926A1,Beryl,2024-07-12,TX,down,0,none statement,
+DOC-403926A1,Beryl,2024-07-12,TX,rerouted with location,3,named,Bay City Police Department; Matagorda County Sheriff’s Office; West Columbia Police Department
+DOC-403935A1,Beryl,2024-07-13,TX,rerouted with location,1,named,Matagorda County Sheriff’s Office
+DOC-403941A1,Beryl,2024-07-14,TX,down,0,none statement,
+DOC-404487A1,Debby,2024-08-05,FL,down,0,none statement,
+DOC-404525A1,Debby,2024-08-06,FL,down,0,none statement,
+DOC-404525A1,Debby,2024-08-06,SC,down,0,none statement,
+DOC-404555A1,Debby,2024-08-07,FL,affected (any),0,none statement,
+DOC-404555A1,Debby,2024-08-07,SC,affected (any),0,none statement,
+DOC-404595A1,Debby,2024-08-08,NC,affected (any),0,none statement,
+DOC-404595A1,Debby,2024-08-08,SC,affected (any),0,none statement,
+DOC-404643A1,Debby,2024-08-09,NC,affected (any),0,none statement,
+DOC-404643A1,Debby,2024-08-09,SC,affected (any),0,none statement,
+DOC-405443A1,Francine,2024-09-12,LA,affected (any),0,none statement,
+DOC-405443A1,Francine,2024-09-12,MS,affected (any),0,none statement,
+DOC-405482A1,Francine,2024-09-13,LA,affected (any),0,none statement,
+DOC-405502A1,Francine,2024-09-14,LA,affected (any),0,none statement,
+DOC-405827A1,Helene,2024-09-26,FL,affected (any),0,none statement,
+DOC-405827A1,Helene,2024-09-26,GA,affected (any),0,none statement,
+DOC-405827A1,Helene,2024-09-26,NC,affected (any),0,none statement,
+DOC-405827A1,Helene,2024-09-26,SC,affected (any),0,none statement,
+DOC-405876A1,Helene,2024-09-27,FL,rerouted without location,1,named,Jefferson County Sheriff’s Office
+DOC-405876A1,Helene,2024-09-27,GA,affected (any),0,none statement,
+DOC-405876A1,Helene,2024-09-27,NC,affected (any),0,none statement,
+DOC-405876A1,Helene,2024-09-27,SC,affected (any),0,none statement,
+DOC-405893A1,Helene,2024-09-28,FL,operational without location,3,named,"Washington County Sheriff’s Office; Columbia County, Fl; Panama City Police Department"
+DOC-405893A1,Helene,2024-09-28,FL,rerouted without location,1,named,Jefferson County Sheriff’s Office
+DOC-405893A1,Helene,2024-09-28,GA,operational without location,70,named,"Cook County, Ga; Marine Corps Police Department Ga; Bacon County, Ga; Turner County, Ga; Augusta Ga; Lamar County, Ga; Southwest Ga Regional E911 Center Ga; Fannin County, Ga; Haralson County, Ga; Gordon County, Ga; Franklin County, Ga; Carroll County, Ga; Bartow County, Ga; Rabun County, Ga; White County, Ga; Bleckley County, Ga; College Park Police Department Ga; Miller County, Ga; Oglethorpe County, Ga; Lumpkin County, Ga; Whitfield County, Ga; Madison County, Ga; Terrell County, Ga; Coffee County, Ga; Laurens County, Ga; Stephens County, Ga; Dodge Wilcox County, Ga; Gilmer County, Ga; Ben Hill County, Ga; Peach County, Ga; Hall County, Ga; Meriwether County, Ga; Spalding County, Ga; Hapeville Police Department Ga; Hartsfield Airport Police Department Ga; Banks Ga; Butts County, Ga; Pickens County, Ga; Clayton County, Ga; Cobb County, Backup Ga; Kennesaw Police Department Ga; Crawford County, Ga; Lee County, Ga; Toombs County, Ga; Macon-Bibb County, E-911 Center Ga; Cobb County, Ga; Telfair Wheeler County, Ga; Walton County, Ga; Jasper County, Ga; Colquitt County, Ga; Brantley County, Ga; Coweta County, Ga; Brooks County, Ga; Bryan Ga; Catoosa County, Ga; Walker County, Ga; Roswell Police Department Ga; Chatcomm 911, Chattahoochee, Ga; Hancock County, Ga; Effingham County, Ga; Bulloch Ga; Worth County, Ga; Tybee Island Police Department Ga; Lowndes County, Ga; Houston County, Ga; Oconee County, Ga; Burke Ga; Camden County, Ga; Cherokee County, Ga; Pike County, Ga"
+DOC-405893A1,Helene,2024-09-28,GA,rerouted without location,7,named,"Appling, Ga; Lower Chattahoochee, Ga; Tri County, Ga; Calhoun County, Ga; Montgomery County, Ga; Berrien County, Ga; Irwin County, Ga"
+DOC-405893A1,Helene,2024-09-28,NC,affected (any),0,none statement,
+DOC-405893A1,Helene,2024-09-28,SC,operational without location,2,named,Greenville County Sheriff’s Office; Spartanburg Communications Center
+DOC-405893A1,Helene,2024-09-28,SC,rerouted without location,1,named,Pickens Law Enforcement Center – South Carolina
+DOC-405893A1,Helene,2024-09-28,TN,affected (any),0,none statement,
+DOC-405893A1,Helene,2024-09-28,VA,operational without location,1,named,VA-Smyth County E911
+DOC-405897A1,Helene,2024-09-29,FL,operational without location,3,named,Columbia County; Panama City Police Department; Washington County Sheriff’s Office
+DOC-405897A1,Helene,2024-09-29,GA,operational without location,17,named,Bacon County; Brooks County; Bryan County; Bulloch County; Camden County; Catoosa County; Coffee County; College Park Police Department; Hall County; Houston County; Lowndes County; Oconee County; Rabun County; Telfair Wheeler County; Toombs County; Turner County; Tybee Island Police Department
+DOC-405897A1,Helene,2024-09-29,GA,rerouted without location,5,named,Berrien County; Calhoun County; Irwin County; Lower Chattahoochee County; Montgomery County
+DOC-405897A1,Helene,2024-09-29,NC,operational without location,1,named,Yancey County
+DOC-405897A1,Helene,2024-09-29,SC,operational without location,2,named,Greenville County Sheriff’s Office; Spartanburg Communications Center
+DOC-405897A1,Helene,2024-09-29,SC,rerouted without location,1,named,Pickens Law Enforcement Center
+DOC-405897A1,Helene,2024-09-29,TN,affected (any),0,none statement,
+DOC-405897A1,Helene,2024-09-29,VA,operational without location,1,named,Smyth County E911
+DOC-405943A1,Helene,2024-09-30,FL,affected (any),0,none statement,
+DOC-405943A1,Helene,2024-09-30,GA,operational without location,7,named,Bacon County; Brooks County; Bulloch County; Coffee County; Hall County; Toombs County; Tri-County
+DOC-405943A1,Helene,2024-09-30,GA,rerouted without location,3,named,Berrien County; Calhoun County; Montgomery County
+DOC-405943A1,Helene,2024-09-30,NC,operational without location,1,named,Yancey County
+DOC-405943A1,Helene,2024-09-30,SC,operational without location,1,named,Spartanburg Communications Center
+DOC-405943A1,Helene,2024-09-30,TN,affected (any),0,none statement,
+DOC-405943A1,Helene,2024-09-30,VA,operational without location,1,named,Smyth County E911
+DOC-406055A1,Helene,2024-10-01,FL,affected (any),0,none statement,
+DOC-406055A1,Helene,2024-10-01,GA,operational without location,3,named,Bacon County; Toombs County; Tri County (Lakeland)
+DOC-406055A1,Helene,2024-10-01,GA,rerouted without location,2,named,Berrien County; Montgomery County
+DOC-406055A1,Helene,2024-10-01,NC,rerouted with location,7,named,Beech Mountain Police Department; Cherokee County; Clay County; Eastern Band Of Cherokee Indians Primary; Madison County; Mitchell County 911; Swain County
+DOC-406055A1,Helene,2024-10-01,NC,rerouted without location,1,named,Yancey County
+DOC-406055A1,Helene,2024-10-01,SC,operational without location,1,named,Spartanburg Communications Center
+DOC-406055A1,Helene,2024-10-01,TN,affected (any),0,none statement,
+DOC-406055A1,Helene,2024-10-01,VA,operational without location,1,named,Smyth County E911
+DOC-406099A1,Helene,2024-10-02,FL,affected (any),0,none statement,
+DOC-406099A1,Helene,2024-10-02,GA,operational without location,4,named,Bacon County; Brooks; Toombs County; Tri County (Lakeland)
+DOC-406099A1,Helene,2024-10-02,GA,rerouted without location,2,named,Berrien County; Montgomery County
+DOC-406099A1,Helene,2024-10-02,NC,rerouted with location,7,named,Beech Mountain Police Department; Cherokee County; Clay County; Eastern Band Of Cherokee Indians Primary; Madison County; Mitchell County 911; Swain County
+DOC-406099A1,Helene,2024-10-02,NC,rerouted without location,1,named,Yancey County
+DOC-406099A1,Helene,2024-10-02,SC,operational without location,1,named,Spartanburg Communications Center
+DOC-406099A1,Helene,2024-10-02,TN,affected (any),0,none statement,
+DOC-406099A1,Helene,2024-10-02,VA,operational without location,1,named,Smyth County E911
+DOC-406144A1,Helene,2024-10-03,FL,affected (any),0,none statement,
+DOC-406144A1,Helene,2024-10-03,GA,rerouted with location,2,named,Jefferson County; Johnson County
+DOC-406144A1,Helene,2024-10-03,GA,rerouted without location,2,named,Berrien County; Tri County (Lakeland)
+DOC-406144A1,Helene,2024-10-03,NC,rerouted with location,7,named,Beech Mountain Police Department; Cherokee County; Clay County; Jackson County; Madison County; Mitchell County 911; Swain County
+DOC-406144A1,Helene,2024-10-03,NC,rerouted without location,1,named,Yancey County
+DOC-406144A1,Helene,2024-10-03,SC,operational with location,1,named,Greer County
+DOC-406144A1,Helene,2024-10-03,TN,affected (any),0,none statement,
+DOC-406144A1,Helene,2024-10-03,VA,affected (any),0,none statement,
+DOC-406197A1,Helene,2024-10-04,GA,rerouted with location,1,named,Jefferson County
+DOC-406197A1,Helene,2024-10-04,GA,rerouted without location,2,named,Berrien County; Tri County (Lakeland)
+DOC-406197A1,Helene,2024-10-04,NC,rerouted with location,4,named,Beech Mountain Police Department; Cherokee County; Madison County; Mitchell County 911
+DOC-406197A1,Helene,2024-10-04,NC,rerouted without location,1,named,Yancey County
+DOC-406197A1,Helene,2024-10-04,SC,rerouted with location,1,named,Greer County
+DOC-406197A1,Helene,2024-10-04,TN,affected (any),0,none statement,
+DOC-406202A1,Helene,2024-10-05,GA,rerouted with location,1,named,Jefferson County
+DOC-406202A1,Helene,2024-10-05,GA,rerouted without location,1,named,Tri County (Lakeland)
+DOC-406202A1,Helene,2024-10-05,NC,rerouted with location,2,named,Madison County; Mitchell County 911
+DOC-406202A1,Helene,2024-10-05,NC,rerouted without location,1,named,Yancey County
+DOC-406202A1,Helene,2024-10-05,SC,affected (any),0,none statement,
+DOC-406202A1,Helene,2024-10-05,TN,affected (any),0,none statement,
+DOC-406206A1,Helene,2024-10-06,GA,rerouted with location,1,named,Jefferson County
+DOC-406206A1,Helene,2024-10-06,GA,rerouted without location,1,named,Tri County (Lakeland)
+DOC-406206A1,Helene,2024-10-06,NC,rerouted with location,2,named,Madison County; Mitchell County 911
+DOC-406206A1,Helene,2024-10-06,NC,rerouted without location,1,named,Yancey County
+DOC-406206A1,Helene,2024-10-06,SC,affected (any),0,none statement,
+DOC-406206A1,Helene,2024-10-06,TN,affected (any),0,none statement,
+DOC-406257A1,Helene,2024-10-07,GA,rerouted with location,1,named,Jefferson County
+DOC-406257A1,Helene,2024-10-07,GA,rerouted without location,1,named,Tri County (Lakeland)
+DOC-406257A1,Helene,2024-10-07,NC,rerouted with location,2,named,Madison County; Mitchell County 911
+DOC-406257A1,Helene,2024-10-07,NC,rerouted without location,1,named,Yancey County
+DOC-406257A1,Helene,2024-10-07,SC,affected (any),0,none statement,
+DOC-406257A1,Helene,2024-10-07,TN,affected (any),0,none statement,
+DOC-406312A1,Helene,2024-10-08,NC,rerouted with location,2,named,Madison County; Mitchell County 911
+DOC-406312A1,Helene,2024-10-08,TN,affected (any),0,none statement,
+DOC-406403A1,Helene,2024-10-09,NC,rerouted with location,1,named,Madison County
+DOC-406403A1,Helene,2024-10-09,TN,affected (any),0,none statement,
+DOC-406461A1,Helene,2024-10-10,NC,rerouted with location,1,named,Madison County
+DOC-406461A1,Helene,2024-10-10,TN,affected (any),0,none statement,
+DOC-406468A1,Milton,2024-10-10,FL,affected (any),0,none statement,
+DOC-406495A1,Helene,2024-10-11,NC,rerouted with location,1,named,Madison County
+DOC-406495A1,Helene,2024-10-11,TN,affected (any),0,none statement,
+DOC-406503A1,Milton,2024-10-11,FL,rerouted with location,1,named,The Indian River Emergency Operations Center
+DOC-406511A1,Helene,2024-10-12,NC,rerouted with location,1,named,Madison County
+DOC-406511A1,Helene,2024-10-12,TN,affected (any),0,none statement,
+DOC-406515A1,Milton,2024-10-12,FL,rerouted with location,1,named,The Indian River Emergency Operations Center
+DOC-406521A1,Helene,2024-10-13,NC,rerouted with location,1,named,Madison County
+DOC-406521A1,Helene,2024-10-13,TN,affected (any),0,none statement,
+DOC-406525A1,Milton,2024-10-13,FL,rerouted with location,1,named,The Indian River Emergency Operations Center
+DOC-406529A1,Helene,2024-10-14,NC,rerouted with location,1,named,Madison County
+DOC-406529A1,Helene,2024-10-14,TN,affected (any),0,none statement,
+DOC-406535A1,Milton,2024-10-14,FL,rerouted with location,1,named,The Indian River Emergency Operations Center
+DOC-406585A1,Helene,2024-10-15,NC,rerouted with location,1,named,Madison County
+DOC-406585A1,Helene,2024-10-15,TN,affected (any),0,none statement,
+DOC-406641A1,Helene,2024-10-16,NC,rerouted with location,1,named,Madison County
+DOC-406641A1,Helene,2024-10-16,TN,affected (any),0,none statement,
+DOC-406692A1,Helene,2024-10-17,NC,rerouted with location,1,named,Madison County
+DOC-406692A1,Helene,2024-10-17,TN,affected (any),0,none statement,
+DOC-406759A1,Helene,2024-10-18,NC,rerouted with location,1,named,Madison County
+DOC-406759A1,Helene,2024-10-18,TN,affected (any),0,none statement,
+DOC-406771A1,Helene,2024-10-19,NC,rerouted with location,1,named,Madison County
+DOC-406771A1,Helene,2024-10-19,TN,affected (any),0,none statement,
+DOC-425790A1,Isaias,2026-10-10,disaster area,affected (any),0,none statement,
+DOC-425794A1,Isaias,2026-10-11,disaster area,affected (any),0,none statement,
+DOC-425795A1,Isaias,2026-10-12,disaster area,affected (any),0,none statement,
