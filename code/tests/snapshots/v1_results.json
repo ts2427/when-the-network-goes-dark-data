@@ -2811,6 +2811,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 11
    },
@@ -2868,6 +2869,7 @@
      "area_includes_out_of_scope": true,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 8
    },
@@ -2925,6 +2927,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 1
    },
@@ -2973,15 +2976,16 @@
      "method": "snapshot time; true peak lies between the neighbouring snapshots"
     },
     "cable_wireline_subs_out_at_peak": {
-     "value": null,
+     "value": 74622.0,
      "ci_low": null,
      "ci_high": null,
      "n": 1,
      "unit": "subscribers out (report area)",
-     "method": "as printed; no interval",
+     "method": "sum of the printed state figures; no interval",
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "sum of printed states",
     "max_pct_report_differs": false,
     "n_reports": 11
    },
@@ -3030,15 +3034,16 @@
      "method": "snapshot time; true peak lies between the neighbouring snapshots"
     },
     "cable_wireline_subs_out_at_peak": {
-     "value": null,
+     "value": 264169.0,
      "ci_low": null,
      "ci_high": null,
      "n": 1,
      "unit": "subscribers out (report area)",
-     "method": "as printed; no interval",
+     "method": "sum of the printed state figures; no interval",
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "sum of printed states",
     "max_pct_report_differs": false,
     "n_reports": 16,
     "jefferson_fl_flag": {
@@ -3129,15 +3134,16 @@
      "method": "snapshot time; true peak lies between the neighbouring snapshots"
     },
     "cable_wireline_subs_out_at_peak": {
-     "value": null,
+     "value": 44249.0,
      "ci_low": null,
      "ci_high": null,
      "n": 1,
      "unit": "subscribers out (report area)",
-     "method": "as printed; no interval",
+     "method": "sum of the printed state figures; no interval",
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "sum of printed states",
     "max_pct_report_differs": false,
     "n_reports": 2
    },
@@ -3186,15 +3192,16 @@
      "method": "snapshot time; true peak lies between the neighbouring snapshots"
     },
     "cable_wireline_subs_out_at_peak": {
-     "value": null,
+     "value": 147772.0,
      "ci_low": null,
      "ci_high": null,
      "n": 1,
      "unit": "subscribers out (report area)",
-     "method": "as printed; no interval",
+     "method": "sum of the printed state figures; no interval",
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "sum of printed states",
     "max_pct_report_differs": false,
     "n_reports": 5
    },
@@ -3252,6 +3259,7 @@
      "area_includes_out_of_scope": true,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": true,
     "n_reports": 14
    },
@@ -3309,6 +3317,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 7
    },
@@ -3366,6 +3375,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": true,
     "n_reports": 5
    },
@@ -3423,6 +3433,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 4
    },
@@ -3471,15 +3482,16 @@
      "method": "snapshot time; true peak lies between the neighbouring snapshots"
     },
     "cable_wireline_subs_out_at_peak": {
-     "value": null,
+     "value": 354699.0,
      "ci_low": null,
      "ci_high": null,
      "n": 1,
      "unit": "subscribers out (report area)",
-     "method": "as printed; no interval",
+     "method": "sum of the printed state figures; no interval",
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "sum of printed states",
     "max_pct_report_differs": false,
     "n_reports": 22
    },
@@ -3501,7 +3513,8 @@
      "ci_high": 311.0,
      "n": 15,
      "unit": "cell sites out",
-     "method": "county bootstrap 95%, 2000 draws"
+     "method": "county bootstrap 95%, 2000 draws",
+     "report_shared_by_storms": true
     },
     "peak_pct_out": {
      "value": 2.401951586,
@@ -3509,7 +3522,8 @@
      "ci_high": 3.166306213,
      "n": 15,
      "unit": "% of sites served",
-     "method": "county bootstrap 95%, 2000 draws"
+     "method": "county bootstrap 95%, 2000 draws",
+     "report_shared_by_storms": true
     },
     "sites_served_at_peak": {
      "value": 5329.0,
@@ -3517,7 +3531,8 @@
      "ci_high": null,
      "n": 15,
      "unit": "cell sites served",
-     "method": "as printed"
+     "method": "as printed",
+     "report_shared_by_storms": true
     },
     "peak_days_since_landfall": {
      "value": 1.822916667,
@@ -3525,18 +3540,20 @@
      "ci_high": 2.822916667,
      "n": 2,
      "unit": "days",
-     "method": "snapshot time; true peak lies between the neighbouring snapshots"
+     "method": "snapshot time; true peak lies between the neighbouring snapshots",
+     "report_shared_by_storms": true
     },
     "cable_wireline_subs_out_at_peak": {
-     "value": null,
+     "value": 12461.0,
      "ci_low": null,
      "ci_high": null,
      "n": 1,
      "unit": "subscribers out (report area)",
-     "method": "as printed; no interval",
+     "method": "the printed state figures attributed to this storm in a shared report; no interval",
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": true
     },
+    "cable_peak_basis": "Texas only; Louisiana figure covers both storms and stays with Ida",
     "max_pct_report_differs": false,
     "n_reports": 2
    },
@@ -3594,6 +3611,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 13
    },
@@ -3651,6 +3669,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 2
    },
@@ -3708,6 +3727,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": true,
     "n_reports": 6
    },
@@ -3765,6 +3785,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 6
    },
@@ -3822,6 +3843,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": true,
     "n_reports": 5
    },
@@ -3879,6 +3901,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 3
    },
@@ -3936,6 +3959,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": true,
     "n_reports": 24
    },
@@ -3993,6 +4017,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 5
    },
@@ -4050,6 +4075,7 @@
      "area_includes_out_of_scope": false,
      "report_shared_by_storms": false
     },
+    "cable_peak_basis": "area total",
     "max_pct_report_differs": false,
     "n_reports": 3
    }
@@ -6082,7 +6108,8 @@
      "ci_high": null,
      "n": 15,
      "unit": "sites out at the peak",
-     "method": "as printed"
+     "method": "as printed",
+     "report_shared_by_storms": true
     },
     "n_reports_after_peak": 1,
     "curve": [
@@ -6119,7 +6146,8 @@
      "best_case": null,
      "best_case_censored": true,
      "first_crossing": null,
-     "first_crossing_censored": true
+     "first_crossing_censored": true,
+     "report_shared_by_storms": true
     },
     "time_to_90pct_restored": {
      "value": null,
@@ -6135,7 +6163,8 @@
      "best_case": null,
      "best_case_censored": true,
      "first_crossing": null,
-     "first_crossing_censored": true
+     "first_crossing_censored": true,
+     "report_shared_by_storms": true
     },
     "site_days_lost": {
      "value": 114.5,
@@ -6147,7 +6176,8 @@
      "lower_bound": 101.0,
      "upper_bound": 128.0,
      "gaps_over_one_day": 0,
-     "days_covered": 1.0
+     "days_covered": 1.0,
+     "report_shared_by_storms": true
     }
    },
    {
@@ -9376,7 +9406,8 @@
       "ci_high": 32.58442615,
       "n": 15,
       "unit": "% of sites out",
-      "method": "county bootstrap 95%, 2000 draws"
+      "method": "county bootstrap 95%, 2000 draws",
+      "report_shared_by_storms": true
      },
      "transport": {
       "value": 35.80786026,
@@ -9384,7 +9415,8 @@
       "ci_high": 47.95193249,
       "n": 15,
       "unit": "% of sites out",
-      "method": "county bootstrap 95%, 2000 draws"
+      "method": "county bootstrap 95%, 2000 draws",
+      "report_shared_by_storms": true
      },
      "power": {
       "value": 37.11790393,
@@ -9392,7 +9424,8 @@
       "ci_high": 68.89285714,
       "n": 15,
       "unit": "% of sites out",
-      "method": "county bootstrap 95%, 2000 draws"
+      "method": "county bootstrap 95%, 2000 draws",
+      "report_shared_by_storms": true
      },
      "unattributed": {
       "value": 0.0,
@@ -9400,7 +9433,8 @@
       "ci_high": 0.0,
       "n": 15,
       "unit": "% of sites out",
-      "method": "county bootstrap 95%, 2000 draws"
+      "method": "county bootstrap 95%, 2000 draws",
+      "report_shared_by_storms": true
      },
      "overattributed": {
       "value": 0.4366812227,
@@ -9408,7 +9442,8 @@
       "ci_high": 0.5931286102,
       "n": 15,
       "unit": "% of sites out",
-      "method": "county bootstrap 95%, 2000 draws"
+      "method": "county bootstrap 95%, 2000 draws",
+      "report_shared_by_storms": true
      },
      "sites_out_report_sum": {
       "value": 229.0,
@@ -9416,7 +9451,8 @@
       "ci_high": null,
       "n": 2,
       "unit": "sites out, summed over reports",
-      "method": "as printed"
+      "method": "as printed",
+      "report_shared_by_storms": true
      }
     },
     "at_peak_report": {
@@ -9428,7 +9464,8 @@
       "ci_high": null,
       "n": 15,
       "unit": "% of sites out",
-      "method": "as printed"
+      "method": "as printed",
+      "report_shared_by_storms": true
      },
      "transport": {
       "value": 38.28125,
@@ -9436,7 +9473,8 @@
       "ci_high": null,
       "n": 15,
       "unit": "% of sites out",
-      "method": "as printed"
+      "method": "as printed",
+      "report_shared_by_storms": true
      },
      "power": {
       "value": 41.40625,
@@ -9444,7 +9482,8 @@
       "ci_high": null,
       "n": 15,
       "unit": "% of sites out",
-      "method": "as printed"
+      "method": "as printed",
+      "report_shared_by_storms": true
      },
      "unattributed": {
       "value": 0.0,
@@ -9452,7 +9491,8 @@
       "ci_high": null,
       "n": 15,
       "unit": "% of sites out",
-      "method": "as printed"
+      "method": "as printed",
+      "report_shared_by_storms": true
      },
      "overattributed": {
       "value": 0.78125,
@@ -9460,7 +9500,8 @@
       "ci_high": null,
       "n": 15,
       "unit": "% of sites out",
-      "method": "as printed"
+      "method": "as printed",
+      "report_shared_by_storms": true
      }
     },
     "by_report": [
@@ -19907,7 +19948,7 @@
    "Descriptive only: no regression, test, p-value, hazard ratio or adjusted difference between periods.",
    "With few storms per period, this is association, not proof.",
    "Times to 90% are given under both treatments of counties that leave the reports.",
-   "Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's changes from June 30, 2026 (Federal Register publication). Checked 2026-11-22."
+   "Rule periods: MDRI from May 1, 2024; mandatory DIRS from February 20, 2025 (DA 25-74); FCC 26-34's exemption and end of the final report from June 30, 2026 (Federal Register 2026-13155; its revised reporting list is delayed indefinitely). Checked 2026-11-22."
   ]
  }
 }

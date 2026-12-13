@@ -69,9 +69,20 @@ def test_ncei_tables_match_published_when_built(built_path, published):
 # byte. The Delta/Zeta PDF re-read needs poppler's pdftotext, so it is compared only when step 21 could run it.
 DERIVED_FILES = ["cause_carryover_check.csv", "cause_quality_flags.csv", "cause_shares_sensitivity.csv",
                  "external_headline_check.csv", "sensitivity_helene_milton_overlap.csv"]
-DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv"]
+DOCS_FILES = ["sensitivity_single_report_counties.csv", "storm_inventory.csv", "STORM_COVERAGE.md", "dirs_activations.csv",
+              "wireline_psap_inventory.csv"]
+# 5.0.0: the cable/wireline and PSAP module (steps 25 to 27), every published file, the second extraction's included
+MODULE_FILES = sorted(p.relative_to(REPO / "data").as_posix() for p in (REPO / "data" / "modules").rglob("*.csv"))
 PAIRS_4 = ([(f"derived/{n}", REPO / "data" / "derived" / n) for n in DERIVED_FILES]
-           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES])
+           + [(f"docs/{n}", REPO / "docs" / n) for n in DOCS_FILES]
+           + [(n, REPO / "data" / n) for n in MODULE_FILES])
+
+
+def test_the_module_is_published_and_checked():
+    """5.0.0: the module's files are there, and none of its checks or comparisons was left unread (step 27 stops)."""
+    names = {p.split("/")[-1] for p in MODULE_FILES}
+    assert {"cable_wireline.csv", "psap_status.csv", "psap_printed_totals.csv", "checks.csv",
+            "second_extraction_comparison.csv", "fcc_inconsistencies.csv", "external_check.csv"} <= names, names
 
 
 @built

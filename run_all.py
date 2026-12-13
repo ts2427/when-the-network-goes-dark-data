@@ -30,13 +30,17 @@ STEPS = [
     ('07_nhc.py', []),
     ('08_fema_svi_bdc.py', []),
     ('09_build_panel.py', []),
+    ('25_wireline_psap.py', []),
+    ('26_wireline_psap_second.py', []),
+    ('27_wireline_psap_check.py', []),
+    ('17_cable_wireline.py', []),
+    ('28_cable_sweep.py', []),
     ('10_analysis.py', ['3', '4', '5', '6', '7', '8', '9']),
     ('10_analysis.py', ['1', '2']),
     ('12_v2_analysis.py', ['v2_1', 'v2_2', 'v2_3', 'v2_5_groups', 'v2_5', 'report_card']),
     ('12b_analysis_ready.py', []),
     ('15_external_validation.py', []),
     ('16_fema_ia.py', []),
-    ('17_cable_wireline.py', []),
     ('18_hazard_ncei.py', []),
     ('15b_external_michael_olukola.py', []),
     ('19_activations.py', []),
@@ -45,6 +49,8 @@ STEPS = [
     ('22_single_report_sensitivity.py', []),
     ('23_storm_inventory.py', []),
     ('24_external_headline_check.py', []),
+    ('29_footprint_eaglei.py', []),
+    ('30_cable_power_lag.py', []),
 ]
 
 

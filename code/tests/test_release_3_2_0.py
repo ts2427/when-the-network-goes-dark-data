@@ -9,75 +9,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-cable = importlib.import_module("17_cable_wireline")
 hazard = importlib.import_module("18_hazard_ncei")
 fema = importlib.import_module("16_fema_ia")
 from config import INTERIM, MANIFEST, OUTPUT, PROCESSED  # noqa: E402
 
-HEAD = "Cable Systems and Wireline (Combined) "
-
-
-# ---- step 17: the four printed forms (wording from the reports, as read 2026-11-25)
-def test_sentence_with_next_sentence_previous_day():  # Beryl 2024-07-13 (DOC-403935A1)
-    rows = cable.parse(HEAD + "Cable and wireline companies reported in the DIRS that there are 471,792 subscribers out "
-                       "of service in the disaster area for Hurricane Beryl. This is down from 497,793 yesterday. "
-                       "Broadcast: ...")
-    assert rows == [{"area": "disaster area", "subscribers_out": 471792, "printed": "471,792", "form": "sentence",
-                     "previous_day_printed": 497793}]
-
-
-def test_sentence_naming_one_state_is_that_state():  # Michael 2018-10-21 (DOC-354668A1)
-    text = ("In Florida, for example, the number of cable system and wireline subscribers out of service in the affected "
-            "areas fell from 103,811 to 56,334 over the last three days. " + HEAD + "There are 56,334 cable system and "
-            "wireline outage subscribers out of service in the affected areas in Florida. This is down from 60,300 "
-            "yesterday. This number reflects outages.")
-    [r] = cable.parse(text)
-    assert (r["area"], r["subscribers_out"], r["previous_day_printed"]) == ("FL", 56334, 60300)  # not the 103,811
-
-
-def test_sentence_naming_several_states_is_the_area_and_mid_sentence_previous_day():  # Irma 2017-09-12
-    [r] = cable.parse(HEAD + "There are at least 7,184,909 (down from 7,597,945 yesterday) subscribers out of service in "
-                      "the affected areas in Alabama, Florida, and Georgia. There are a total of 819 (up from 390 "
-                      "yesterday) non-mobile switching centers out in Florida.")
-    assert (r["area"], r["subscribers_out"], r["previous_day_printed"]) == ("disaster area", 7184909, 7597945)
-
-
-def test_switching_centre_previous_day_is_not_taken():  # Harvey-style: the next "up from N yesterday" is not ours
-    [r] = cable.parse(HEAD + "There are 189,487 subscribers out of service in the affected areas. There are 5 "
-                      "switching centers out (up from 11 yesterday).")
-    assert r["previous_day_printed"] is None
-
-
-def test_code_table():  # Michael 2018-10-11 (DOC-354510A1)
-    rows = cable.parse(HEAD + "The cable system and wireline outage table reflects outages. ... TOTAL 3,910 554 14.2% "
-                       "State Subscribers Out of Service AL 14,855 FL 185,841 GA 63,473 P a ge | 7 Broadcast")
-    assert [(r["area"], r["subscribers_out"]) for r in rows] == [("AL", 14855), ("FL", 185841), ("GA", 63473)]
-
-
-def test_code_table_with_page_number():  # Zeta 2020-10-30 (DOC-367882A1)
-    rows = cable.parse(HEAD + "The cable system and wireline outage table reflects outages. Subscribers Out of State "
-                       "Service 10 AL 110,054 Broadcast:")
-    assert [(r["area"], r["subscribers_out"]) for r in rows] == [("AL", 110054)]
-
-
-def test_name_list():  # Ida 2021-08-30 (DOC-375318A1)
-    rows = cable.parse(HEAD + "Cable and wireline companies reported the following number of subscribers out of service "
-                       "by state in the disaster area; this may include the loss of telephone, television, and/or "
-                       "Internet services: Alabama Louisiana Mississippi 478 338,115 16,106 Broadcast:")
-    assert [(r["area"], r["subscribers_out"]) for r in rows] == [("AL", 478), ("LA", 338115), ("MS", 16106)]
-
-
-def test_colon_list_keeps_none_and_ignores_page_numbers():  # Ian 2022-10-01 (DOC-387810A1, PDF order)
-    rows = cable.parse(HEAD + "Florida: 441,799 Georgia: None South Carolina: 36,620 The following chart illustrates "
-                       "... 9 Cable and wireline companies reported the following number of subscribers out of "
-                       "service by state in the disaster area")
-    assert [(r["area"], r["subscribers_out"], r["printed"]) for r in rows] == [
-        ("FL", 441799, "441,799"), ("GA", None, "None"), ("SC", 36620, "36,620")]
-
-
-def test_no_figure_printed():  # Irma 2017-09-07
-    assert cable.parse(HEAD + "Since there are widespread power outages over Puerto Rico, large percentages of "
-                       "consumers are without either cable services or wireline service. Broadcast") == []
+# step 17's own parser (the four printed forms) is gone since 5.0.0: step 17 builds its table from the module
+# (step 25), and those forms are tested on the module's extractor in tests/test_release_5_0_0.py
 
 
 # ---- step 18

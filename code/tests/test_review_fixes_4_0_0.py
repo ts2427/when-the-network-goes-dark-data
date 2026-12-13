@@ -102,7 +102,8 @@ def test_every_page_visible_change_is_in_errata():
         pytest.skip("needs the site (with its deployed branch) and the data repository beside this project")
     changes = __import__("pandas").read_csv(ROOT / "docs" / "changes_4_0_0_results.csv", dtype=str,
                                             keep_default_na=False)
-    v = ec.page_visible_changes(ec.previous_page(site), page.read_text(encoding="utf-8"), changes)
+    # the 4.0.0 changes as printed on the released 4.0.1 page (pinned in 5.0.0, as step 14 does)
+    v = ec.page_visible_changes(ec.previous_page(site), ec.previous_page(site, ec.PAGE_4_0_1), changes)
     errata = (data / "ERRATA.md").read_text(encoding="utf-8")
     missing = [(r.before, r.after, r.passage[:80]) for r in v.itertuples() if not ec.listed(errata, r.after)]
     assert len(v) > 100 and not missing, missing[:10]

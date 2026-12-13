@@ -20,6 +20,8 @@ DOWNLOADS_LOG = ROOT / "manifest" / "downloads.csv"  # every download; a rerun a
 # steps 20 to 24 (4.0.0): built into build/; tests/test_reproduction.py compares them with data/derived and docs/
 DERIVED = BUILD / "derived"
 DOCS_BUILT = BUILD / "docs"
+# data modules (5.0.0): built into build/modules/<name>/; the reproduction test compares them with data/modules/<name>/
+MODULES = BUILD / "modules"
 STORM_LISTING = RAW / "storm_pages" / "fcc_past_response_efforts_2026-11-27.txt"
 # MCC.csv and coverage_history.csv only (the year files are not redistributed); EAGLEI_RAW_DIR overrides it
 EAGLEI_RAW_DIR = Path(os.environ.get("EAGLEI_RAW_DIR", str(RAW / "eaglei")))
@@ -28,7 +30,7 @@ EAGLEI_EXTRACT = RAW / "eaglei" / "eaglei_extract.parquet"
 NCEI_RAW_DIR = Path(os.environ.get("NCEI_RAW_DIR", str(RAW / "ncei")))
 BDC_COUNTS = RAW / "bdc" / "bdc_county_provider_counts.csv"
 BDC_COUNTS_META = RAW / "bdc" / "bdc_county_provider_counts_meta.json"
-for _d in (INTERIM, PROCESSED, OUTPUT, DERIVED, DOCS_BUILT):
+for _d in (INTERIM, PROCESSED, OUTPUT, DERIVED, DOCS_BUILT, MODULES):
     _d.mkdir(parents=True, exist_ok=True)
 
 
