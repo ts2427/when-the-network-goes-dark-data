@@ -9,7 +9,9 @@ Major: corrections to published values, with the planned 4.1.0 additions in the 
 reports and left 16 printed previous-day figures blank; since this version step 17 builds it from the module's checked
 extraction (`data/modules/wireline_psap/cable_wireline.csv`, the main table; the context file is kept for
 continuity). Where a storm's peak report prints the cable and wireline figure by state only, `results.json` chapter_3
-`cable_wireline_subs_out_at_peak` is now the sum of the printed state figures, with a new field `cable_peak_basis`.
+`cable_wireline_subs_out_at_peak` is now the sum of the printed state figures (for Nicholas, whose peak report is
+shared with Ida, the Texas figure only: every Texas county in it is Nicholas's, and the Louisiana figure covers both
+storms and stays with Ida), with a new field `cable_peak_basis`.
 Nothing else under `data/analysis/` or `data/derived/` changes (the version guard's snapshot for major version 5 lists
 every file's hash); the citations log changes in the rows listed under Fixed (documentation only). Every correction,
 with its report, the PDF line, before and after, and why, is below, in `ERRATA.md` and in `CODEBOOK.md`.
